@@ -61,7 +61,7 @@
           "@type": "Offer",
           "price": {{ product.price.current | json | safe }},
           "priceCurrency": {{ product.price.currency | json | safe }},
-          "availability": "https://schema.org/InStock",
+          "availability": "https://schema.org/{% if product.status == 'release-candidate' %}OutOfStock{% else %}InStock{% endif %}",
           "url": {{ product.storeUrl | json | safe }},
           "seller": { "@id": "https://3thousand30.com/#organization" }
         },
@@ -104,7 +104,7 @@
         "headline": {{ useCase.title | json | safe }},
         "description": {{ useCase.summary | json | safe }},
         "url": {{ (site.url + useCase.url) | json | safe }},
-        "datePublished": "2026-08-07",
+        "datePublished": {{ (useCase.published or '2026-08-07') | json | safe }},
         "dateModified": {{ useCase.lastmod | json | safe }},
         "author": { "@type": "Organization", "name": "3thousand30", "url": "https://3thousand30.com/" },
         "publisher": { "@type": "Organization", "name": "3thousand30", "url": "https://3thousand30.com/", "logo": { "@type": "ImageObject", "url": "https://3thousand30.com/3030-300x300.png" } }

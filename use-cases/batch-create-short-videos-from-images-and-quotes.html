@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en" class="bg-black">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <script>document.documentElement.classList.add('js');</script>
+  <title>How to Create a Batch of Short Videos From Images and Quotes on Windows | 3thousand30</title>
+  <meta name="description" content="Turn prepared quote images into separate social videos with optional narration, music, and a consistent closing slide.">
+  <meta name="author" content="3thousand30">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://3thousand30.com/use-cases/batch-create-short-videos-from-images-and-quotes.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="3thousand30">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://3thousand30.com/use-cases/batch-create-short-videos-from-images-and-quotes.html">
+  <meta property="og:title" content="How to Create a Batch of Short Videos From Images and Quotes on Windows | 3thousand30">
+  <meta property="og:description" content="Turn prepared quote images into separate social videos with optional narration, music, and a consistent closing slide.">
+  <meta property="og:image" content="https://3thousand30.com/3030-300x300.png">
+  <meta property="og:image:alt" content="How to Create a Batch of Short Videos From Images and Quotes on Windows | 3thousand30">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@3thousand30HQ">
+  <meta name="twitter:creator" content="@3thousand30HQ">
+  <meta name="twitter:title" content="How to Create a Batch of Short Videos From Images and Quotes on Windows | 3thousand30">
+  <meta name="twitter:description" content="Turn prepared quote images into separate social videos with optional narration, music, and a consistent closing slide.">
+  <meta name="twitter:image" content="https://3thousand30.com/3030-300x300.png">
+
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Create a Batch of Short Videos From Images and Quotes",
+        "description": "Turn prepared quote images into separate social videos with optional narration, music, and a consistent closing slide.",
+        "url": "https://3thousand30.com/use-cases/batch-create-short-videos-from-images-and-quotes.html",
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "author": { "@type": "Organization", "name": "3thousand30", "url": "https://3thousand30.com/" },
+        "publisher": { "@type": "Organization", "name": "3thousand30", "url": "https://3thousand30.com/", "logo": { "@type": "ImageObject", "url": "https://3thousand30.com/3030-300x300.png" } }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://3thousand30.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://3thousand30.com/use-cases/" },
+          { "@type": "ListItem", "position": 3, "name": "Create a Batch of Short Videos From Images and Quotes", "item": "https://3thousand30.com/use-cases/batch-create-short-videos-from-images-and-quotes.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [{
+          "@type": "Question",
+          "name": "Can I create videos without AI?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use recorded narration or Windows text-to-speech, or leave narration off. Cloud narration is optional." }
+        },{
+          "@type": "Question",
+          "name": "Can I add the same closing slide to each video?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Include the approved end-card image in each video folder and check its order and timing. Exact per-slide timing can be specified in each folder’s video.yaml." }
+        },{
+          "@type": "Question",
+          "name": "Can I choose different music for each video?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use music files in individual video folders, or choose a shared music library with one-track, rotation, or random assignment." }
+        }]
+      }
+    ]
+  }
+  </script>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/tailwind.min.css">
+</head>
+<body class="min-h-screen overflow-x-hidden bg-black font-mono text-white antialiased" data-page-type="use_case">
+  <a href="#main-content" class="fixed left-4 top-4 z-[70] -translate-y-24 bg-retro-green px-4 py-3 text-xs font-semibold text-black transition-transform focus:translate-y-0">skip to content</a>
+  <div class="pointer-events-none fixed inset-0 z-10 opacity-[0.035]" aria-hidden="true" style="background:repeating-linear-gradient(0deg,transparent,transparent 2px,#00ff41 2px,#00ff41 3px)"></div>
+
+  <header class="site-header sticky top-0 z-50 border-b border-white/10 bg-black/95 backdrop-blur" data-site-header>
+  <div class="site-shell flex min-h-16 items-center justify-between gap-4">
+    <a href="/" class="site-brand flex items-center gap-3 text-sm text-white transition-colors hover:text-retro-green" aria-label="3thousand30 home">
+      <img src="/3030-logo.webp" alt="" class="h-9 w-9 object-cover" width="36" height="36">
+      <span class="hidden sm:block"><b>3thousand30</b><small>built with intent</small></span>
+    </a>
+
+    <nav class="hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
+      <a href="/products/" class="text-xs transition-colors hover:text-retro-green text-gray-400"><span aria-hidden="true">./</span>products</a>
+      <a href="/games/" class="text-xs transition-colors hover:text-retro-green text-gray-400"><span aria-hidden="true">./</span>games</a>
+      <a href="/use-cases/" class="text-xs transition-colors hover:text-retro-green text-retro-green" aria-current="page"><span aria-hidden="true">./</span>use cases</a>
+      <a href="/showcase/" class="text-xs transition-colors hover:text-retro-green text-gray-400"><span aria-hidden="true">./</span>showcase</a>
+    </nav>
+
+    <button type="button" class="inline-flex min-h-11 min-w-11 items-center justify-center border border-white/20 text-retro-green lg:hidden" aria-expanded="false" aria-controls="mobile-navigation" data-menu-toggle>
+      <span class="sr-only">Open navigation</span>
+      <span aria-hidden="true" data-menu-icon>☰</span>
+    </button>
+  </div>
+
+  <nav id="mobile-navigation" class="site-shell hidden border-t border-white/10 py-4 lg:hidden" aria-label="Mobile navigation" data-mobile-menu>
+    <div class="grid gap-2">
+      <a href="/products/" class="min-h-11 px-2 py-3 text-sm text-gray-300 hover:text-retro-green">products</a>
+      <a href="/games/" class="min-h-11 px-2 py-3 text-sm text-gray-300 hover:text-retro-green">games</a>
+      <a href="/use-cases/" class="min-h-11 px-2 py-3 text-sm text-gray-300 hover:text-retro-green">use cases</a>
+      <a href="/showcase/" class="min-h-11 px-2 py-3 text-sm text-gray-300 hover:text-retro-green">showcase</a>
+      <a href="/privacy.html" class="min-h-11 px-2 py-3 text-sm text-gray-300 hover:text-retro-green">privacy</a>
+    </div>
+  </nav>
+</header>
+
+
+  <main id="main-content" class="relative z-20">
+
+
+
+
+
+<section class="site-shell py-10 sm:py-14">
+  <nav class="mb-8 text-[11px] text-gray-600" aria-label="Breadcrumb">
+    <a href="/" class="hover:text-retro-green">home</a> /
+    <a href="/use-cases/" class="hover:text-retro-green">use cases</a> /
+    <span class="text-gray-400">UC-41</span>
+  </nav>
+
+  <div class="max-w-5xl">
+    <div class="mb-5 flex flex-wrap gap-2">
+      <span class="tag text-retro-green">Social &amp; video production</span>
+      <span class="tag">practical workflow</span>
+    </div>
+    <h1 class="text-4xl font-light leading-tight text-white sm:text-6xl">Create a Batch of Short Videos From Images and Quotes</h1>
+    <p class="mt-6 max-w-4xl text-lg leading-8 text-retro-green">Turn prepared quote images into separate social videos with optional narration, music, and a consistent closing slide.</p>
+  </div>
+</section>
+
+<section class="site-shell grid gap-5 pb-12 lg:grid-cols-2">
+  <div class="panel p-6 sm:p-8 reveal-item" data-reveal>
+    <p class="eyebrow mb-4">real_life_scenario</p>
+    <p class="text-sm leading-7 text-gray-300">An author or creator has a series of quote images and wants a separate vertical video for each one. The videos should feel related, but each should have the right wording, a suitable music bed, and a consistent book or brand end card.</p>
+  </div>
+  <div class="panel-green p-6 sm:p-8 reveal-item" data-reveal>
+    <p class="eyebrow mb-4">finished_outcome</p>
+    <p class="text-sm leading-7 text-gray-300">A folder of separate MP4 videos made from the approved images, ready for a final playback review before publishing.</p>
+  </div>
+</section>
+
+<section class="border-y border-white/10 bg-white/[0.015]">
+  <div class="site-shell py-10">
+    <p class="eyebrow mb-5">recommended_stack</p>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+
+      <a href="/batchgen-video.html" class="panel group flex items-center gap-4 p-4 transition-colors hover:border-retro-green" data-analytics-event="product_click" data-analytics-name="Batch Generate Video from Create a Batch of Short Videos From Images and Quotes">
+        <img src="/Logos/BGV.png" alt="" class="h-11 w-11 rounded-lg object-cover" width="44" height="44" loading="lazy">
+        <span>
+          <span class="block text-[10px] text-gray-600">BGV</span>
+          <span class="block text-xs text-white group-hover:text-retro-green">Batch Generate Video</span>
+        </span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div class="site-shell grid gap-12 py-12 sm:py-16 lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start">
+  <aside class="panel p-5 lg:sticky lg:top-24" aria-label="On this page">
+    <p class="eyebrow mb-4">on_this_page</p>
+    <nav class="grid gap-3 text-xs text-gray-500">
+      <a href="#inputs" class="hover:text-retro-green">What you need</a>
+      <a href="#workflow" class="hover:text-retro-green">Workflow</a>
+      <a href="#review" class="hover:text-retro-green">Review checklist</a>
+      <a href="#limits" class="hover:text-retro-green">Limits & privacy</a>
+
+
+      <a href="#faq" class="hover:text-retro-green">FAQ</a>
+    </nav>
+  </aside>
+
+  <article class="min-w-0">
+    <section id="inputs" class="scroll-mt-24">
+      <p class="eyebrow mb-3">what_you_need</p>
+      <h2 class="section-heading">Prepare the inputs before opening the apps</h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        <li class="panel flex gap-3 p-4 text-sm leading-6 text-gray-400"><span class="text-retro-green" aria-hidden="true">✓</span><span>A set of approved images, ideally already composed for the intended aspect ratio</span></li><li class="panel flex gap-3 p-4 text-sm leading-6 text-gray-400"><span class="text-retro-green" aria-hidden="true">✓</span><span>One narration script per image or video, if narration is wanted</span></li><li class="panel flex gap-3 p-4 text-sm leading-6 text-gray-400"><span class="text-retro-green" aria-hidden="true">✓</span><span>Music that you are licensed or otherwise permitted to use</span></li><li class="panel flex gap-3 p-4 text-sm leading-6 text-gray-400"><span class="text-retro-green" aria-hidden="true">✓</span><span>An optional end-card image with approved book or brand details</span></li><li class="panel flex gap-3 p-4 text-sm leading-6 text-gray-400"><span class="text-retro-green" aria-hidden="true">✓</span><span>A separate destination folder for finished MP4 files</span></li>
+      </ul>
+    </section>
+
+    <section id="workflow" class="scroll-mt-24 pt-14">
+      <p class="eyebrow mb-3">step_by_step</p>
+      <h2 class="section-heading">The working process</h2>
+      <ol class="mt-7 space-y-5">
+
+        <li class="panel grid gap-4 p-5 sm:grid-cols-[44px_1fr] sm:p-6 reveal-item" data-reveal>
+          <span class="flex h-11 w-11 items-center justify-center border border-retro-green/40 text-sm text-retro-green">1</span>
+          <div>
+            <h3 class="text-base font-normal text-white">Prepare one source folder for each video</h3>
+            <p class="mt-3 text-sm leading-7 text-gray-400">Place each approved image in its own video subfolder under a common source folder. If every video needs a closing slide, put the approved end-card image in each video folder too. Use clear filenames to establish the slide order.</p>
+          </div>
+        </li>
+
+        <li class="panel grid gap-4 p-5 sm:grid-cols-[44px_1fr] sm:p-6 reveal-item" data-reveal>
+          <span class="flex h-11 w-11 items-center justify-center border border-retro-green/40 text-sm text-retro-green">2</span>
+          <div>
+            <h3 class="text-base font-normal text-white">Add narration and music when wanted</h3>
+            <p class="mt-3 text-sm leading-7 text-gray-400">Add script.txt with one non-empty line per image, or use matching text files. Alternatively add narration.mp3 for recorded voice-over. Put music.mp3 in each video folder or choose a shared music library in the app. Use audio you have permission to publish.</p>
+          </div>
+        </li>
+
+        <li class="panel grid gap-4 p-5 sm:grid-cols-[44px_1fr] sm:p-6 reveal-item" data-reveal>
+          <span class="flex h-11 w-11 items-center justify-center border border-retro-green/40 text-sm text-retro-green">3</span>
+          <div>
+            <h3 class="text-base font-normal text-white">Select the batch and choose its shape</h3>
+            <p class="mt-3 text-sm leading-7 text-gray-400">Open the parent source folder in Batch Generate Video, check the video list, and choose a separate output folder. Select vertical, square, or wide output for the intended placement. Confirm current platform requirements before publishing.</p>
+          </div>
+        </li>
+
+        <li class="panel grid gap-4 p-5 sm:grid-cols-[44px_1fr] sm:p-6 reveal-item" data-reveal>
+          <span class="flex h-11 w-11 items-center justify-center border border-retro-green/40 text-sm text-retro-green">4</span>
+          <div>
+            <h3 class="text-base font-normal text-white">Choose framing, captions, and a voice</h3>
+            <p class="mt-3 text-sm leading-7 text-gray-400">Use Fit when the entire image must remain visible, or Fill when a full frame matters more than retaining every edge. If the image already contains the quote, turn on-screen captions off to avoid duplicating it. Choose recorded narration, a local Windows voice, an optional cloud profile, or no voice.</p>
+          </div>
+        </li>
+
+        <li class="panel grid gap-4 p-5 sm:grid-cols-[44px_1fr] sm:p-6 reveal-item" data-reveal>
+          <span class="flex h-11 w-11 items-center justify-center border border-retro-green/40 text-sm text-retro-green">5</span>
+          <div>
+            <h3 class="text-base font-normal text-white">Set timing and preview a representative video</h3>
+            <p class="mt-3 text-sm leading-7 text-gray-400">Preview the start and end frames, including any text near the edges. For a folder-based video, Generate YAML can create a manifest with per-slide durations; add or prepare a manifest per folder when you need explicit timing throughout the batch. Generated speech can extend a slide.</p>
+          </div>
+        </li>
+
+        <li class="panel grid gap-4 p-5 sm:grid-cols-[44px_1fr] sm:p-6 reveal-item" data-reveal>
+          <span class="flex h-11 w-11 items-center justify-center border border-retro-green/40 text-sm text-retro-green">6</span>
+          <div>
+            <h3 class="text-base font-normal text-white">Make a small test before the full batch</h3>
+            <p class="mt-3 text-sm leading-7 text-gray-400">Render a small representative set first. Play the MP4s with sound to check voice delivery, music level, caption visibility, image framing, transition, and end-card readability. Adjust the sources or settings before making the rest.</p>
+          </div>
+        </li>
+
+        <li class="panel grid gap-4 p-5 sm:grid-cols-[44px_1fr] sm:p-6 reveal-item" data-reveal>
+          <span class="flex h-11 w-11 items-center justify-center border border-retro-green/40 text-sm text-retro-green">7</span>
+          <div>
+            <h3 class="text-base font-normal text-white">Render and review the delivery folder</h3>
+            <p class="mt-3 text-sm leading-7 text-gray-400">Make the full batch, check the activity log for any failures, and play a selection across the outputs. Keep the approved source files separate from the finished copies, and upload only the videos you have reviewed.</p>
+          </div>
+        </li>
+
+      </ol>
+    </section>
+
+    <section id="review" class="scroll-mt-24 pt-14">
+      <p class="eyebrow mb-3">human_checkpoint</p>
+      <h2 class="section-heading">Review before you call it finished</h2>
+      <ul class="mt-6 space-y-3">
+        <li class="panel flex gap-4 p-4 text-sm leading-6 text-gray-300"><span class="text-retro-amber" aria-hidden="true">□</span><span>Is the quote readable without being cropped or duplicated?</span></li><li class="panel flex gap-4 p-4 text-sm leading-6 text-gray-300"><span class="text-retro-amber" aria-hidden="true">□</span><span>Does each narration match its intended image and finish naturally?</span></li><li class="panel flex gap-4 p-4 text-sm leading-6 text-gray-300"><span class="text-retro-amber" aria-hidden="true">□</span><span>Is background music licensed and quiet enough beneath speech?</span></li><li class="panel flex gap-4 p-4 text-sm leading-6 text-gray-300"><span class="text-retro-amber" aria-hidden="true">□</span><span>Can viewers read the end card at its chosen duration?</span></li><li class="panel flex gap-4 p-4 text-sm leading-6 text-gray-300"><span class="text-retro-amber" aria-hidden="true">□</span><span>Were representative finished videos played with sound?</span></li>
+      </ul>
+    </section>
+
+    <section id="limits" class="scroll-mt-24 pt-14">
+      <p class="eyebrow mb-3">honest_boundaries</p>
+      <h2 class="section-heading">Limits and privacy</h2>
+      <div class="mt-6 grid gap-4">
+        <div class="panel-amber p-6">
+          <h3 class="text-sm text-retro-amber">Practical limitation</h3>
+          <p class="mt-3 text-sm leading-7 text-gray-400">The app assembles prepared images and audio; it does not create images or moving footage from prompts. A slide may run longer than its specified hold if generated narration needs more time, so inspect the finished MP4 when timing is important.</p>
+        </div>
+        <div class="panel-green p-6">
+          <h3 class="text-sm text-retro-green">Privacy boundary</h3>
+          <p class="mt-3 text-sm leading-7 text-gray-400">Normal image-to-video rendering and saved outputs are local. If cloud narration is selected, the chosen provider receives the narration text, request settings, and API credentials; images and finished videos stay on the PC.</p>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+    <section id="faq" class="scroll-mt-24 pt-14">
+      <p class="eyebrow mb-3">faq</p>
+      <h2 class="section-heading mb-7">Questions worth answering</h2>
+      <div class="space-y-3">
+
+        <details class="faq-item panel group">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 p-5 text-sm text-white"><span>Can I create videos without AI?</span><span class="text-retro-green transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+          <p class="border-t border-white/10 px-5 py-5 text-sm leading-7 text-gray-400">Yes. Use recorded narration or Windows text-to-speech, or leave narration off. Cloud narration is optional.</p>
+        </details>
+
+        <details class="faq-item panel group">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 p-5 text-sm text-white"><span>Can I add the same closing slide to each video?</span><span class="text-retro-green transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+          <p class="border-t border-white/10 px-5 py-5 text-sm leading-7 text-gray-400">Yes. Include the approved end-card image in each video folder and check its order and timing. Exact per-slide timing can be specified in each folder’s video.yaml.</p>
+        </details>
+
+        <details class="faq-item panel group">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 p-5 text-sm text-white"><span>Can I choose different music for each video?</span><span class="text-retro-green transition-transform group-open:rotate-45" aria-hidden="true">+</span></summary>
+          <p class="border-t border-white/10 px-5 py-5 text-sm leading-7 text-gray-400">Yes. Use music files in individual video folders, or choose a shared music library with one-track, rotation, or random assignment.</p>
+        </details>
+
+      </div>
+    </section>
+
+  </article>
+</div>
+
+<section class="site-shell pb-4 pt-2 sm:pb-8">
+  <div class="panel flex flex-wrap items-center justify-between gap-5 p-5 sm:p-6">
+    <div>
+      <p class="eyebrow mb-2">pass_it_on</p>
+      <p class="text-sm leading-6 text-gray-400">Share this workflow with someone preparing the same kind of work.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button type="button" class="button-secondary" data-share-button aria-controls="share-dialog" aria-haspopup="dialog" data-analytics-event="share_click" data-analytics-name="Create a Batch of Short Videos From Images and Quotes">share workflow</button>
+    </div>
+  </div>
+</section>
+
+
+<section class="border-y border-white/10 bg-white/[0.015]">
+  <div class="site-shell py-12 sm:py-16">
+    <div class="mb-8 flex items-end justify-between gap-5">
+      <div><p class="eyebrow mb-3">continue_the_work</p><h2 class="section-heading">Related workflows</h2></div>
+      <a href="/use-cases/" class="text-link text-xs">all use cases →</a>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+
+<article class="catalog-card reveal-item" data-reveal data-catalog-item data-kind="social" data-categories="bgt bgi bri bwi image-tools" data-search="Plan and Create Social Media Content in Batches Build a reviewed campaign pack containing text, images, platform sizes, and optional marked preview copies. Social &amp; image production BGT BGI BRI BWI">
+  <div class="card-address">
+    <span>workflow://UC-2</span>
+    <span class="card-status"><i aria-hidden="true"></i>6 steps</span>
+  </div>
+  <p class="eyebrow mb-2 mt-5">Social &amp; image production</p>
+  <h3 class="text-base font-normal leading-7 text-white">Plan and Create Social Media Content in Batches</h3>
+  <p class="mt-3 flex-1 text-xs leading-6 text-gray-500">Build a reviewed campaign pack containing text, images, platform sizes, and optional marked preview copies.</p>
+  <div class="mt-5 flex flex-wrap gap-2">
+    <span class="tag">BGT</span><span class="tag">BGI</span><span class="tag">BRI</span><span class="tag">BWI</span>
+  </div>
+  <div class="mt-5 border-t border-white/10 pt-4 text-right text-xs">
+    <a href="/use-cases/mass-create-social-media-content.html" class="after:absolute after:inset-0 text-retro-green" data-analytics-event="use_case_click" data-analytics-name="Plan and Create Social Media Content in Batches">open workflow →</a>
+  </div>
+</article>
+
+<article class="catalog-card reveal-item" data-reveal data-catalog-item data-kind="social" data-categories="brv bwv bcv video-tools" data-search="Prepare Videos for Social Media Platforms Turn one approved video set into vertical, square, and landscape delivery copies, with optional ownership marks and smaller sharing files, without recreating the workflow for every clip. Social &amp; video production BRV BWV BCV">
+  <div class="card-address">
+    <span>workflow://UC-39</span>
+    <span class="card-status"><i aria-hidden="true"></i>8 steps</span>
+  </div>
+  <p class="eyebrow mb-2 mt-5">Social &amp; video production</p>
+  <h3 class="text-base font-normal leading-7 text-white">Prepare Videos for Social Media Platforms</h3>
+  <p class="mt-3 flex-1 text-xs leading-6 text-gray-500">Turn one approved video set into vertical, square, and landscape delivery copies, with optional ownership marks and smaller sharing files, without recreating the workflow for every clip.</p>
+  <div class="mt-5 flex flex-wrap gap-2">
+    <span class="tag">BRV</span><span class="tag">BWV</span><span class="tag">BCV</span>
+  </div>
+  <div class="mt-5 border-t border-white/10 pt-4 text-right text-xs">
+    <a href="/use-cases/resize-videos-for-social-media-platforms.html" class="after:absolute after:inset-0 text-retro-green" data-analytics-event="use_case_click" data-analytics-name="Prepare Videos for Social Media Platforms">open workflow →</a>
+  </div>
+</article>
+
+    </div>
+  </div>
+</section>
+
+
+  </main>
+  <dialog id="share-dialog" class="share-dialog" data-share-dialog aria-labelledby="share-dialog-title">
+    <div class="p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-5">
+        <div>
+          <p class="eyebrow mb-3">share</p>
+          <h2 id="share-dialog-title" class="text-xl font-light text-white">Pass this page on</h2>
+          <p class="mt-3 text-sm leading-6 text-gray-400">Choose where to share it.</p>
+        </div>
+        <button type="button" class="text-2xl leading-none text-gray-500 transition-colors hover:text-white" data-share-close aria-label="Close share options">×</button>
+      </div>
+      <div class="mt-7 grid gap-3 sm:grid-cols-2">
+        <a class="button-secondary" data-share-x target="_blank" rel="noopener">share on X ↗</a>
+        <a class="button-secondary" data-share-reddit target="_blank" rel="noopener">share on Reddit ↗</a>
+        <a class="button-secondary" data-share-whatsapp target="_blank" rel="noopener">share on WhatsApp ↗</a>
+        <a class="button-secondary" data-share-email>share by email</a>
+      </div>
+      <div class="mt-3 flex flex-wrap gap-3">
+        <button type="button" class="button-primary" data-share-copy>copy link</button>
+        <button type="button" class="button-secondary" data-share-native hidden>more sharing options</button>
+      </div>
+      <p class="mt-4 min-h-5 text-xs text-gray-500" data-share-status aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <footer class="relative z-20 mt-14 border-t border-white/10 bg-black">
+  <div class="site-shell grid gap-5 py-6 md:grid-cols-[1fr_auto] md:items-center">
+    <div>
+      <p class="text-xs leading-5 text-gray-600">Privacy-first Windows apps. Buy once.</p>
+      <p class="eyebrow mt-2"><span class="footer-copyright" aria-hidden="true">©</span><span>2026 3thousand30</span></p>
+    </div>
+    <div class="grid gap-3 text-xs md:justify-items-end">
+      <nav class="flex flex-wrap gap-x-5 gap-y-2 text-gray-500 md:justify-end" aria-label="Footer navigation">
+        <a href="/manifesto.html" class="hover:text-white">manifesto</a>
+        <a href="/privacy.html" class="hover:text-white">privacy</a>
+      </nav>
+      <div class="flex flex-wrap gap-x-6 gap-y-2">
+        <a href="mailto:hello@3thousand30.com" class="text-link">hello@3thousand30.com</a>
+        <a href="https://x.com/3thousand30HQ" target="_blank" rel="noopener" class="text-link">@3thousand30HQ on X</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+  <script src="/site.js"></script>
+  <script src="/cookie-banner.js"></script>
+</body>
+</html>

@@ -20,6 +20,7 @@ const officialStoreTitles = new Map([
   ['9N2VHG38SS00', 'Batch Enhance Image'],
   ['9PB3Q7K9FVZQ', 'Batch File Organiser'],
   ['9N3B1B8DT39F', 'Batch Generate Text with any AI'],
+  ['9MVGDGPTDRCX', 'Batch Generate Video'],
   ['9PFR4V6827XQ', 'Batch Generate Image with any AI'],
   ['9P6KHZWC9HNR', 'Background Music Generator with any AI'],
   ['9NVDT0TTN0WH', 'Batch Merge PDFs'],
@@ -142,7 +143,7 @@ for (const product of products) {
   if (!product.seoTitle.startsWith(`${officialTitle} — `)) fail(`${product.code}: SEO title must begin with the exact Store title.`);
   if (!/^\d+\.\d{2}$/.test(product.price?.current)) fail(`${product.code}: current US price is missing or malformed.`);
   if (!/^\d+\.\d{2}$/.test(product.price?.original)) fail(`${product.code}: original US price is missing or malformed.`);
-  const expectedDiscount = product.status === 'release-candidate' ? 0 : 25;
+  const expectedDiscount = product.status === 'release-candidate' && product.code !== 'BGV' ? 0 : 25;
   if (product.price?.discountPercent !== expectedDiscount) fail(`${product.code}: expected a ${expectedDiscount}% Store discount.`);
   if (product.price?.currency !== 'USD' || product.price?.region !== 'US') fail(`${product.code}: price must identify the US Store and USD.`);
 

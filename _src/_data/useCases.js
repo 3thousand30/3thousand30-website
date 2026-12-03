@@ -2,7 +2,7 @@ function useCase(data) {
   const productGroups = [];
   if (data.products.some((code) => ['BTP', 'BMP', 'BSP', 'BCP', 'BWP', 'BPP', 'BESP'].includes(code))) productGroups.push('pdf-tools');
   if (data.products.some((code) => ['BRI', 'BWI', 'BCI', 'BEI'].includes(code))) productGroups.push('image-tools');
-  if (data.products.some((code) => ['BCV', 'BWV', 'BRV'].includes(code))) productGroups.push('video-tools');
+  if (data.products.some((code) => ['BGV', 'BCV', 'BWV', 'BRV'].includes(code))) productGroups.push('video-tools');
 
   return Object.assign({
     status: 'published',
@@ -15,6 +15,39 @@ function useCase(data) {
 }
 
 module.exports = [
+  useCase({
+    id: 41,
+    slug: 'batch-create-short-videos-from-images-and-quotes',
+    title: 'Create a Batch of Short Videos From Images and Quotes',
+    shortTitle: 'Image and quote video batch',
+    category: 'social',
+    categoryLabel: 'Social & video production',
+    summary: 'Turn prepared quote images into separate social videos with optional narration, music, and a consistent closing slide.',
+    scenario: 'An author or creator has a series of quote images and wants a separate vertical video for each one. The videos should feel related, but each should have the right wording, a suitable music bed, and a consistent book or brand end card.',
+    outcome: 'A folder of separate MP4 videos made from the approved images, ready for a final playback review before publishing.',
+    products: ['BGV'],
+    inputs: ['A set of approved images, ideally already composed for the intended aspect ratio', 'One narration script per image or video, if narration is wanted', 'Music that you are licensed or otherwise permitted to use', 'An optional end-card image with approved book or brand details', 'A separate destination folder for finished MP4 files'],
+    steps: [
+      { title: 'Prepare one source folder for each video', body: 'Place each approved image in its own video subfolder under a common source folder. If every video needs a closing slide, put the approved end-card image in each video folder too. Use clear filenames to establish the slide order.' },
+      { title: 'Add narration and music when wanted', body: 'Add script.txt with one non-empty line per image, or use matching text files. Alternatively add narration.mp3 for recorded voice-over. Put music.mp3 in each video folder or choose a shared music library in the app. Use audio you have permission to publish.' },
+      { title: 'Select the batch and choose its shape', body: 'Open the parent source folder in Batch Generate Video, check the video list, and choose a separate output folder. Select vertical, square, or wide output for the intended placement. Confirm current platform requirements before publishing.' },
+      { title: 'Choose framing, captions, and a voice', body: 'Use Fit when the entire image must remain visible, or Fill when a full frame matters more than retaining every edge. If the image already contains the quote, turn on-screen captions off to avoid duplicating it. Choose recorded narration, a local Windows voice, an optional cloud profile, or no voice.' },
+      { title: 'Set timing and preview a representative video', body: 'Preview the start and end frames, including any text near the edges. For a folder-based video, Generate YAML can create a manifest with per-slide durations; add or prepare a manifest per folder when you need explicit timing throughout the batch. Generated speech can extend a slide.' },
+      { title: 'Make a small test before the full batch', body: 'Render a small representative set first. Play the MP4s with sound to check voice delivery, music level, caption visibility, image framing, transition, and end-card readability. Adjust the sources or settings before making the rest.' },
+      { title: 'Render and review the delivery folder', body: 'Make the full batch, check the activity log for any failures, and play a selection across the outputs. Keep the approved source files separate from the finished copies, and upload only the videos you have reviewed.' }
+    ],
+    review: ['Is the quote readable without being cropped or duplicated?', 'Does each narration match its intended image and finish naturally?', 'Is background music licensed and quiet enough beneath speech?', 'Can viewers read the end card at its chosen duration?', 'Were representative finished videos played with sound?'],
+    limitation: 'The app assembles prepared images and audio; it does not create images or moving footage from prompts. A slide may run longer than its specified hold if generated narration needs more time, so inspect the finished MP4 when timing is important.',
+    privacy: 'Normal image-to-video rendering and saved outputs are local. If cloud narration is selected, the chosen provider receives the narration text, request settings, and API credentials; images and finished videos stay on the PC.',
+    relatedUseCases: ['mass-create-social-media-content', 'resize-videos-for-social-media-platforms'],
+    lastmod: '2026-12-03',
+    published: '2026-12-03',
+    faq: [
+      { q: 'Can I create videos without AI?', a: 'Yes. Use recorded narration or Windows text-to-speech, or leave narration off. Cloud narration is optional.' },
+      { q: 'Can I add the same closing slide to each video?', a: 'Yes. Include the approved end-card image in each video folder and check its order and timing. Exact per-slide timing can be specified in each folder’s video.yaml.' },
+      { q: 'Can I choose different music for each video?', a: 'Yes. Use music files in individual video folders, or choose a shared music library with one-track, rotation, or random assignment.' }
+    ]
+  }),
   useCase({
     id: 1,
     slug: 'create-a-photobook-with-ai-for-gifting',

@@ -27,10 +27,16 @@ function storeIdFromUrl(storeUrl) {
   const localById = new Map(products.map((product) => [storeIdFromUrl(product.storeUrl), product]));
   const storeById = new Map(storeProducts.map((product) => [product.productId.toUpperCase(), product]));
   const failures = [];
+  let deferred = 0;
 
   for (const [storeId, product] of localById) {
     const storeProduct = storeById.get(storeId);
     if (!storeProduct) {
+      if (product.status === 'release-candidate') {
+        deferred += 1;
+        console.log(`${product.code}: Store listing not yet in publisher catalog; title and price remain unverified.`);
+        continue;
+      }
       failures.push(`${product.code}: Store product ${storeId} is missing from the 3thousand30 publisher catalog.`);
       continue;
     }
@@ -62,7 +68,7 @@ function storeIdFromUrl(storeUrl) {
     process.exit(1);
   }
 
-  console.log(`Microsoft Store checks passed: ${products.length} product titles and US prices exactly match the publisher catalog.`);
+  console.log(`Microsoft Store checks passed: ${products.length - deferred} product titles and US prices match the publisher catalog; ${deferred} release-candidate listing(s) deferred.`);
 })().catch((error) => {
   console.error(error);
   process.exit(1);

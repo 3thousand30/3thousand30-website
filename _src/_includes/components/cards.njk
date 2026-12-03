@@ -4,7 +4,7 @@
     <span class="card-identity"><span class="card-kind {% if item.type == 'game' %}card-kind--game{% else %}card-kind--tool{% endif %}"><img src="{% if item.type == 'game' %}/Logos/category-game.svg{% else %}/Logos/category-tool.svg{% endif %}" class="card-kind-icon" alt="" aria-hidden="true">{% if item.type == 'game' %}game{% else %}tool{% endif %}</span><span>app://{{ item.code | lower }}</span></span>
     <span class="card-price">
       {% if item.price.discountPercent > 0 %}
-      <span class="sr-only">US Store price ${{ item.price.current }}, {{ item.price.discountPercent }}% off the original ${{ item.price.original }}</span>
+      <span class="sr-only">{% if item.status == 'release-candidate' %}Planned US launch price{% else %}US Store price{% endif %} ${{ item.price.current }}, {{ item.price.discountPercent }}% off the original ${{ item.price.original }}</span>
       <span class="card-discount" aria-hidden="true">-{{ item.price.discountPercent }}%</span>
       <span class="card-price-values" aria-hidden="true"><s>${{ item.price.original }}</s><strong>${{ item.price.current }}</strong></span>
       {% else %}
@@ -16,7 +16,7 @@
   <div class="mb-4 mt-5 flex items-start gap-4">
     <img src="{{ item.logo }}" alt="{{ item.name }} logo" class="product-mark" width="56" height="56" loading="lazy" decoding="async">
     <div class="min-w-0 pt-0.5">
-      <p class="eyebrow mb-2">{{ item.typeLabel }}</p>
+      <p class="eyebrow mb-2">{{ item.typeLabel }}{% if item.status == 'release-candidate' %} · coming soon{% endif %}</p>
       <h3 class="text-base font-normal leading-6 text-white">{{ item.name }}</h3>
     </div>
   </div>

@@ -10,6 +10,7 @@ function screenshots(folder, files) {
 // Keep pricing centralized so cards, product pages, and structured data agree.
 const usdPrices = {
   BGT: { current: '14.99', original: '19.99', discountPercent: 25 },
+  BGV: { current: '14.99', original: '19.99', discountPercent: 25 },
   BGI: { current: '14.99', original: '19.99', discountPercent: 25 },
   BMG: { current: '14.99', original: '19.99', discountPercent: 25 },
   BT: { current: '14.99', original: '19.99', discountPercent: 25 },
@@ -34,6 +35,54 @@ const usdPrices = {
 };
 
 const products = [
+  {
+    code: 'BGV',
+    slug: 'batchgen-video',
+    url: '/batchgen-video.html',
+    name: 'Batch Generate Video',
+    seoTitle: 'Batch Generate Video — Batch Image-to-Video Maker for Windows | 3thousand30',
+    shortName: 'Batch Generate Video',
+    type: 'utility',
+    typeLabel: 'Batch video creation',
+    categories: ['video', 'social', 'publishing'],
+    status: 'release-candidate',
+    featured: false,
+    tagline: 'Turn prepared images, captions, music, and narration into a batch of separate videos.',
+    description: 'Create multiple image-based social videos on Windows with local rendering, captions, music, recorded narration, Windows voices, or your own cloud TTS provider.',
+    intro: 'Batch Generate Video assembles your prepared content into separate MP4 videos without building each one on a timeline. Choose a source folder, preview the framing and captions, then render the batch on your PC. Use optional AI narration with your own provider, or work without it.',
+    logo: '/Logos/BGV.png',
+    storeId: '9MVGDGPTDRCX',
+    storeIdentity: '3thousand30.AIShortsMaker',
+    storeUrl: 'https://apps.microsoft.com/detail/9MVGDGPTDRCX',
+    docsUrl: 'https://3thousand30.github.io/batchgenvideo-docs/',
+    privacyLabel: 'Local video creation · optional cloud narration',
+    privacyText: 'Images, source files, and finished videos stay on your PC. If you choose cloud narration, the narration text, selected request settings, and API credentials are sent to the provider you configure. API keys are protected locally with Windows DPAPI.',
+    features: [
+      'Create separate H.264/AAC MP4 videos from one folder of prepared image sets',
+      'Use one subfolder per video or named image groups in a shared folder',
+      'Choose vertical, square, or wide output, framing, motion, and transitions',
+      'Add captions and preview a real rendered frame before processing the batch',
+      'Use recorded narration, local Windows text-to-speech, or your own cloud TTS profile',
+      'Add per-video music or select a shared library, with optional music ducking under narration',
+      'Generate an optional YAML manifest for per-slide timing and source order'
+    ],
+    audiences: ['Authors and creators turning quotes or prepared artwork into a video series', 'Small businesses and social media teams making repeatable image-based campaigns', 'People who prefer local batch rendering without a video-rendering subscription'],
+    screenshotItems: screenshots('bgv', [
+      ['01.png', 'Batch Generate Video source folders, style controls, and preview', 'Load a folder and preview one video from the batch.'],
+      ['02.png', 'Caption controls in Batch Generate Video', 'Adjust caption placement, size, and backing.'],
+      ['04.png', 'Cloud narration profile in Batch Generate Video', 'Configure and test your own cloud narration provider.'],
+      ['06.png', 'Generate video YAML dialog in Batch Generate Video', 'Optionally set slide durations in a generated manifest.']
+    ]),
+    faq: [
+      { q: 'Does the app generate images or footage from a prompt?', a: 'No. Prepare or obtain your images and text first; the app assembles them into videos. Optional cloud AI can provide narration.' },
+      { q: 'Do I need AI or an API key?', a: 'No. Use recorded narration, a local Windows voice, or no narration. Cloud text-to-speech is optional and requires your own provider profile and key.' },
+      { q: 'Are cloud voice costs included?', a: 'No. If you choose a cloud provider, you pay that provider separately according to its pricing.' },
+      { q: 'Can I choose exact slide durations?', a: 'Yes. For a video folder, generate or supply a video.yaml manifest with per-slide durations. Generated speech can extend a slide to avoid cutting off narration.' }
+    ],
+    relatedProducts: ['BGT', 'BGI', 'BCV'],
+    relatedUseCases: ['batch-create-short-videos-from-images-and-quotes'],
+    lastmod: '2026-12-03'
+  },
   {
     code: 'BGT',
     slug: 'batchgen-text',
@@ -965,6 +1014,6 @@ module.exports = products.map((product) => ({
     ...usdPrices[product.code],
     currency: 'USD',
     region: 'US',
-    verifiedOn: '2026-08-08'
+    verifiedOn: product.status === 'release-candidate' ? null : '2026-08-08'
   }
 }));
