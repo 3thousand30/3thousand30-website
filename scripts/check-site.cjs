@@ -21,6 +21,7 @@ const officialStoreTitles = new Map([
   ['9PB3Q7K9FVZQ', 'Batch File Organiser'],
   ['9N3B1B8DT39F', 'Batch Generate Text with any AI'],
   ['9MVGDGPTDRCX', 'Batch Generate Video'],
+  ['9MVQZQ55W9DT', 'Batch Folder Color and Icon'],
   ['9PFR4V6827XQ', 'Batch Generate Image with any AI'],
   ['9P6KHZWC9HNR', 'Background Music Generator with any AI'],
   ['9NVDT0TTN0WH', 'Batch Merge PDFs'],
@@ -140,7 +141,8 @@ for (const product of products) {
   }
   if (product.name !== officialTitle) fail(`${product.code}: product name must be "${officialTitle}", found "${product.name}".`);
   if (product.shortName !== officialTitle) fail(`${product.code}: short name must preserve the exact Store title "${officialTitle}".`);
-  if (!product.seoTitle.startsWith(`${officialTitle} — `)) fail(`${product.code}: SEO title must begin with the exact Store title.`);
+  const titleSeparators = [' | ', ': ', ` ${String.fromCharCode(0x2014)} `];
+  if (!titleSeparators.some((separator) => product.seoTitle.startsWith(officialTitle + separator))) fail(`${product.code}: SEO title must begin with the exact Store title.`);
   if (!/^\d+\.\d{2}$/.test(product.price?.current)) fail(`${product.code}: current US price is missing or malformed.`);
   if (!/^\d+\.\d{2}$/.test(product.price?.original)) fail(`${product.code}: original US price is missing or malformed.`);
   const expectedDiscount = product.status === 'release-candidate' && product.code !== 'BGV' ? 0 : 25;

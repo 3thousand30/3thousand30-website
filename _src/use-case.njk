@@ -43,7 +43,28 @@ eleventyComputed:
   </div>
 </section>
 
-<section class="border-y border-white/10 bg-white/[0.015]">
+{% if useCase.folderLegend %}<section class="site-shell pb-12">
+  <p class="eyebrow mb-3">one_simple_system</p>
+  <h2 class="section-heading">Three looks. A clearer next step.</h2>
+  <div class="panel mt-6 overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <caption class="sr-only">An example color and icon system for three client project folders</caption>
+      <thead class="border-b border-white/10 text-white">
+        <tr><th scope="col" class="p-4 font-normal">Project folder</th><th scope="col" class="p-4 font-normal">Saved look</th><th scope="col" class="p-4 font-normal">What it means</th></tr>
+      </thead>
+      <tbody class="text-gray-400">
+        {% for look in useCase.folderLegend %}
+        <tr class="border-b border-white/10 last:border-b-0">
+          <th scope="row" class="p-4 font-normal text-gray-300">{{ look.folder }}</th>
+          <td class="p-4"><span class="mb-2 block h-3 w-6 rounded-sm" style="background-color: {{ look.color }}" aria-hidden="true"></span>{{ look.look }}</td>
+          <td class="p-4 leading-6">{{ look.meaning }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}<section class="border-y border-white/10 bg-white/[0.015]">
   <div class="site-shell py-10">
     <p class="eyebrow mb-5">recommended_stack</p>
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

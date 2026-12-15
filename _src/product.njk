@@ -9,8 +9,8 @@ pageType: product
 eleventyComputed:
   title: "{{ product.seoTitle }}"
   description: "{{ product.description }}"
-  image: "{{ product.logo }}"
-  imageAlt: "{{ product.name }} logo"
+  image: "{{ product.heroImage or product.logo }}"
+  imageAlt: "{{ product.heroImageAlt or (product.name ~ ' logo') }}"
 ---
 {% from "components/cards.njk" import productCard, useCaseCard %}
 {% set relatedProducts = products | filterByCodes(product.relatedProducts) %}
@@ -74,7 +74,12 @@ eleventyComputed:
   </div>
 </section>
 
-<section class="site-shell py-12 sm:py-16">
+{% if product.heroImage %}<section class="site-shell pb-4" aria-label="{{ product.name }} artwork">
+  <figure class="panel overflow-hidden">
+    <img src="{{ product.heroImage }}" alt="{{ product.heroImageAlt }}" width="1920" height="1080" class="h-auto w-full" decoding="async" fetchpriority="high">
+  </figure>
+</section>
+{% endif %}<section class="site-shell py-12 sm:py-16">
   <div class="mb-8">
     <p class="eyebrow mb-3">what_it_does</p>
     <h2 class="section-heading">A focused workflow, not a suite you have to rent.</h2>
@@ -120,7 +125,8 @@ eleventyComputed:
   <div class="panel-green p-6 sm:p-8 reveal-item" data-reveal>
     <p class="eyebrow mb-4">privacy_and_control</p>
     <h2 class="text-xl font-light text-white">{{ product.privacyLabel }}</h2>
-    <p class="mt-4 text-sm leading-7 text-gray-400">{{ product.privacyText }}</p>
+    <p class="mt-4 text-sm leading-7 text-gray-400">{{ product.privacyText }}</p>{% if product.privacyUrl %}
+    <a href="{{ product.privacyUrl }}" target="_blank" rel="noopener" class="text-link mt-5 inline-block text-sm" data-analytics-event="outbound_click" data-analytics-name="{{ product.name }} privacy policy">Read the app privacy policy</a>{% endif %}
   </div>
 </section>
 

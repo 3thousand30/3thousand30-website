@@ -15,6 +15,7 @@ const usdPrices = {
   BMG: { current: '14.99', original: '19.99', discountPercent: 25 },
   BT: { current: '14.99', original: '19.99', discountPercent: 25 },
   BFO: { current: '3.74', original: '4.99', discountPercent: 25 },
+  BFCI: { current: '2.99', original: '3.99', discountPercent: 25 },
   BEI: { current: '3.74', original: '4.99', discountPercent: 25 },
   BRI: { current: '3.74', original: '4.99', discountPercent: 25 },
   BWI: { current: '3.74', original: '4.99', discountPercent: 25 },
@@ -35,6 +36,62 @@ const usdPrices = {
 };
 
 const products = [
+  {
+    code: 'BFCI',
+    slug: 'folder-color-icon',
+    url: '/folder-color-icon.html',
+    name: 'Batch Folder Color and Icon',
+    seoTitle: 'Batch Folder Color and Icon | Folder Color Changer for Windows | 3thousand30',
+    shortName: 'Batch Folder Color and Icon',
+    type: 'utility',
+    typeLabel: 'Local folder customization',
+    categories: ['files', 'productivity', 'personalization'],
+    status: 'released',
+    featured: false,
+    tagline: 'Find the right folder at a glance.',
+    description: 'Change folder colors and icons in batches on Windows. Choose from 256 icons, add your own artwork, save favorite looks, and restore the original style.',
+    intro: 'Give active projects a familiar blue, make finished work green, or add a birthday icon to a photo collection. Preview a look, apply it to one folder or a whole group, and reuse it across your next project. Your files stay in place, and the icons remain after the app closes.',
+    logo: '/Logos/BFCI.png',
+    heroImage: '/screenshots/bfci/hero.png',
+    heroImageAlt: 'Batch Folder Color and Icon logo with the 3030 wheel beside a spectrum of colorful folders',
+    storeId: '9MVQZQ55W9DT',
+    storeIdentity: '3thousand30.BatchFileColorandIcon',
+    storeUrl: 'https://apps.microsoft.com/detail/9MVQZQ55W9DT',
+    docsUrl: 'https://3thousand30.github.io/folderglam-docs/',
+    privacyUrl: 'https://3thousand30.github.io/folderglam-docs/privacy/',
+    privacyLabel: 'Local styling · no account needed',
+    privacyText: 'Folder styling, saved looks, and icon files stay on your PC. Your folder contents are not uploaded to a 3thousand30 service. Once a look is applied, you can close the app and keep using your custom icons.',
+    features: [
+      'Change one folder or apply a matching look to a whole batch',
+      'Find a design for work, photos, celebrations, and everyday folders among 256 searchable icons',
+      'Choose a color or gradient, add a badge, or bring your own PNG or ICO artwork',
+      'Preview your look and review subfolders before applying it to a folder tree',
+      'Save favorite looks and reuse them across new projects',
+      'Restore a folder\'s original icon or undo the last change'
+    ],
+    audiences: [
+      'People juggling client projects, reviews, and finished work',
+      'Photographers and families giving photo collections a personal touch',
+      'Anyone who wants everyday Windows folders to be easier to recognize'
+    ],
+    screenshotItems: screenshots('bfci', [
+      ['01-folders-your-way.png', 'Batch Folder Color and Icon previewing a gradient and badge for three project folders', 'Give related folders a matching color, gradient, or badge.'],
+      ['02-find-your-icon.png', 'Searchable built-in icon collection in Batch Folder Color and Icon', 'Find an icon for work, photos, celebrations, and everyday folders.'],
+      ['03-bring-your-artwork.png', 'Batch Folder Color and Icon using custom artwork on a folder', 'Add your own artwork for a personal touch.'],
+      ['04-save-it-reuse-it.png', 'Saved looks in Batch Folder Color and Icon', 'Save a favorite look and reuse it on your next project.'],
+      ['05-a-way-back.png', 'Restore and Undo controls in Batch Folder Color and Icon', 'Bring back the original icon when you want to go back.']
+    ]),
+    faq: [
+      { q: 'Will it move or rename my files?', a: 'No. The app changes folder icon settings. Your file contents and folder names stay in place.' },
+      { q: 'Do I need to leave the app running?', a: 'No. Applied icons remain after you close the app. You only need to reopen it when you want to change a look or restore the original icon.' },
+      { q: 'Can I choose my own folder icons?', a: 'Choose from 256 built-in designs and customize their colors. You can also use your own PNG or ICO artwork on a colored folder.' },
+      { q: 'Can I change subfolders too?', a: 'Yes. Include subfolders, review the affected folders, then apply the look to that group.' },
+      { q: 'Which Windows folders can I use?', a: 'Use local folders on 64-bit Windows 11. Protected system locations, links, and cloud placeholder folders are skipped.' }
+    ],
+    relatedProducts: ['BFO', 'PW'],
+    relatedUseCases: ['organize-project-folders-with-colors-and-icons'],
+    lastmod: '2026-12-15'
+  },
   {
     code: 'BGV',
     slug: 'batchgen-video',
@@ -1014,6 +1071,6 @@ module.exports = products.map((product) => ({
     ...usdPrices[product.code],
     currency: 'USD',
     region: 'US',
-    verifiedOn: product.status === 'release-candidate' ? null : '2026-08-08'
+    verifiedOn: product.code === 'BFCI' ? '2026-12-15' : product.status === 'release-candidate' ? null : '2026-08-08'
   }
 }));

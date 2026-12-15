@@ -16,6 +16,43 @@ function useCase(data) {
 
 module.exports = [
   useCase({
+    id: 42,
+    slug: 'organize-project-folders-with-colors-and-icons',
+    title: 'Organize Project Folders With Colors and Icons',
+    shortTitle: 'Find active projects at a glance',
+    category: 'files',
+    categoryLabel: 'PDF & file workflows',
+    summary: 'Give active work, projects awaiting review, and finished jobs a recognizable look in Windows Explorer. Build a simple visual system you can reuse without moving your files.',
+    scenario: 'You open your Client Projects folder on Monday morning and see a wall of similar folder names. One website needs work, a brand kit is waiting for feedback, and a photo shoot is finished. A consistent color and icon for each stage makes it easier to choose the right project before opening anything.',
+    outcome: 'The same project folders and files, with a visual guide to what needs attention: blue for active work, gold for review, and green for finished work. Folder names and icons provide a second cue alongside color.',
+    products: ['BFCI'],
+    inputs: ['Local Windows project folders you already use', 'A short list of stages that mean something to you', 'One folder from each stage to try first', 'Batch Folder Color and Icon on a 64-bit Windows 11 PC'],
+    folderLegend: [
+      { folder: 'Northstar Website', color: '#317AF1', look: 'Blue + Projects icon', meaning: 'In progress. This is work to open next.' },
+      { folder: 'Juniper Brand Kit', color: '#E2A52C', look: 'Gold + To-do icon', meaning: 'Ready for review. Waiting for feedback.' },
+      { folder: 'Maple Product Photos', color: '#33A374', look: 'Green + Done icon', meaning: 'Finished. Approved work to keep or deliver.' }
+    ],
+    steps: [
+      { title: 'Choose three stages you can remember', body: 'Start with In progress, Review, and Finished. Use blue, gold, and green, or choose your own palette. Pair each color with a distinct icon so the system is useful even when color alone is hard to distinguish.' },
+      { title: 'Style one example from each group', body: 'Add an active project in Batch Folder Color and Icon. Choose blue and a Projects icon, inspect the preview, and apply it. Repeat with a review folder in gold and a finished folder in green. Keep the existing folder names.' },
+      { title: 'Save the three looks', body: 'Save each combination with a useful name such as Active project, Review, or Finished. Those names become your reusable visual rules for the next client or project.' },
+      { title: 'Apply each look to the matching projects', body: 'Select the other active folders and apply the saved Active project look as one batch. Repeat for the other stages. When using Include subfolders, review the targets first and choose folders where the same meaning applies throughout.' },
+      { title: 'Check the system in Explorer', body: 'Open your project folder in Explorer and check that each color and icon is easy to recognize at the size you normally use. Keep the project names clear. Change any combination that is too similar to another stage.' },
+      { title: 'Make a new look part of finishing a task', body: 'When a project moves into review, apply your Review look. When it is approved, apply Finished. These are choices you make as work progresses. If you change your mind, Undo the last change or Restore the original folder icon.' }
+    ],
+    review: ['Can you tell active, review, and finished folders apart at a glance?', 'Do folder names and icon shapes explain the stage alongside color?', 'Were subfolders reviewed before sharing a look across a tree?', 'Are the saved look names clear enough to reuse next month?'],
+    limitation: 'Folder colors and icons are visual labels. They do not automatically track project status, sort files, move documents, or control access. Apply a new look when the real project stage changes. Keep the app-created .folder-glam resources with a styled folder when moving or copying it.',
+    privacy: 'Styling is processed locally. Your project contents stay in their existing folders, and the icons remain after the app closes. No account or file upload is needed for this workflow.',
+    relatedUseCases: ['organise-and-prepare-a-working-file-collection'],
+    faq: [
+      { q: 'Can I use the same idea for personal folders?', a: 'Yes. Use a Birthday icon for party photos, a Wedding icon for an event collection, or a favorite color for a hobby project. Save the looks you want to reuse.' },
+      { q: 'Will the colors change when I switch the app theme?', a: 'No. The applied icon colors are independent of the app theme and remain until you change and apply the folder look again.' },
+      { q: 'Does the app decide when a project is finished?', a: 'No. You decide the stage and apply its saved look. The visual system reflects your choices.' }
+    ],
+    published: '2026-12-15',
+    lastmod: '2026-12-15'
+  }),
+  useCase({
     id: 41,
     slug: 'batch-create-short-videos-from-images-and-quotes',
     title: 'Create a Batch of Short Videos From Images and Quotes',
