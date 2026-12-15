@@ -22,6 +22,7 @@ const officialStoreTitles = new Map([
   ['9N3B1B8DT39F', 'Batch Generate Text with any AI'],
   ['9MVGDGPTDRCX', 'Batch Generate Video'],
   ['9MVQZQ55W9DT', 'Batch Folder Color and Icon'],
+  ['9N052LR4S1VD', 'Desktop Snow and Rain'],
   ['9PFR4V6827XQ', 'Batch Generate Image with any AI'],
   ['9P6KHZWC9HNR', 'Background Music Generator with any AI'],
   ['9NVDT0TTN0WH', 'Batch Merge PDFs'],

@@ -6,8 +6,9 @@
     </a>
 
     <nav class="hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
-      <a href="/products/" class="text-xs transition-colors hover:text-retro-green {% if catalogKind == 'products' or (pageType == 'product' and product.type != 'game') %}text-retro-green{% else %}text-gray-400{% endif %}"{% if catalogKind == 'products' or (pageType == 'product' and product.type != 'game') %} aria-current="page"{% endif %}><span aria-hidden="true">./</span>products</a>
+      <a href="/products/" class="text-xs transition-colors hover:text-retro-green {% if catalogKind == 'products' or (pageType == 'product' and product.type != 'game' and product.type != 'desktop') %}text-retro-green{% else %}text-gray-400{% endif %}"{% if catalogKind == 'products' or (pageType == 'product' and product.type != 'game' and product.type != 'desktop') %} aria-current="page"{% endif %}><span aria-hidden="true">./</span>products</a>
       <a href="/games/" class="text-xs transition-colors hover:text-retro-green {% if catalogKind == 'games' or (pageType == 'product' and product.type == 'game') %}text-retro-green{% else %}text-gray-400{% endif %}"{% if catalogKind == 'games' or (pageType == 'product' and product.type == 'game') %} aria-current="page"{% endif %}><span aria-hidden="true">./</span>games</a>
+      <a href="/desktop/" class="text-xs transition-colors hover:text-retro-green {% if catalogKind == 'desktop' or (pageType == 'product' and product.type == 'desktop') %}text-retro-green{% else %}text-gray-400{% endif %}"{% if catalogKind == 'desktop' or (pageType == 'product' and product.type == 'desktop') %} aria-current="page"{% endif %}><span aria-hidden="true">./</span>desktop</a>
       <a href="/use-cases/" class="text-xs transition-colors hover:text-retro-green {% if pageType == 'use_case' or catalogKind == 'use-cases' %}text-retro-green{% else %}text-gray-400{% endif %}"{% if pageType == 'use_case' or catalogKind == 'use-cases' %} aria-current="page"{% endif %}><span aria-hidden="true">./</span>use cases</a>
       <a href="/showcase/" class="text-xs transition-colors hover:text-retro-green {% if pageType == 'works' or pageType == 'album' %}text-retro-green{% else %}text-gray-400{% endif %}"{% if pageType == 'works' or pageType == 'album' %} aria-current="page"{% endif %}><span aria-hidden="true">./</span>showcase</a>
     </nav>
@@ -22,6 +23,7 @@
     <div class="grid gap-2">
       <a href="/products/" class="min-h-11 px-2 py-3 text-sm text-gray-300 hover:text-retro-green">products</a>
       <a href="/games/" class="min-h-11 px-2 py-3 text-sm text-gray-300 hover:text-retro-green">games</a>
+      <a href="/desktop/" class="min-h-11 px-2 py-3 text-sm text-gray-300 hover:text-retro-green">desktop</a>
       <a href="/use-cases/" class="min-h-11 px-2 py-3 text-sm text-gray-300 hover:text-retro-green">use cases</a>
       <a href="/showcase/" class="min-h-11 px-2 py-3 text-sm text-gray-300 hover:text-retro-green">showcase</a>
       <a href="/privacy.html" class="min-h-11 px-2 py-3 text-sm text-gray-300 hover:text-retro-green">privacy</a>

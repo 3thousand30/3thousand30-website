@@ -27,7 +27,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter('productsForCollection', function (items, collection) {
     if (!Array.isArray(items)) return [];
     if (collection === 'games') return items.filter((item) => item.type === 'game');
-    if (collection === 'products') return items.filter((item) => item.type !== 'game');
+    if (collection === 'desktop') return items.filter((item) => item.type === 'desktop');
+    if (collection === 'products') return items.filter((item) => item.type !== 'game' && item.type !== 'desktop');
     return items;
   });
 

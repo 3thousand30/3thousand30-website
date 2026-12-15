@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+permalink: desktop/index.html
+title: "Buy-Once Windows Desktop Extras: Weather and Ambience | 3thousand30"
+description: "Browse buy-once Windows desktop extras from 3thousand30: calm weather and ambience for the desktop you work at, running locally with no account."
+pageType: catalog
+analyticsPageType: desktop_index
+catalogKind: desktop
+---
+{% from "components/cards.njk" import productCard %}
+{% set desktopApps = products | productsForCollection('desktop') %}
+
+<section class="site-shell py-12 sm:py-16">
+  <nav class="mb-8 text-[11px] text-gray-600" aria-label="Breadcrumb"><a href="/" class="hover:text-retro-green">home</a> / <span class="text-gray-400">desktop</span></nav>
+  <div class="max-w-3xl">
+    <p class="eyebrow mb-4">{{ desktopApps.length }} desktop {% if desktopApps.length == 1 %}app{% else %}apps{% endif %}</p>
+    <h1 class="text-3xl font-light leading-tight text-white sm:text-5xl">Make the desktop you work at a nicer place.</h1>
+    <p class="mt-6 max-w-3xl text-base leading-8 text-gray-400">Desktop extras are small Windows apps that live alongside your work: weather and ambience that stay out of the way, run on your PC, and need no account. For work tools, <a href="/products/" class="text-link">browse products →</a> For play, <a href="/games/" class="text-link">browse games →</a></p>
+  </div>
+</section>
+
+<section class="site-shell pb-20">
+  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    {% for item in desktopApps %}{{ productCard(item) }}{% endfor %}
+  </div>
+</section>

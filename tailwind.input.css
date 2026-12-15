@@ -177,6 +177,10 @@
     @apply border-purple-400/50 bg-purple-400/10 text-purple-400;
   }
 
+  .card-kind--desktop {
+    @apply border-sky-300/50 bg-sky-300/10 text-sky-300;
+  }
+
   .footer-copyright {
     @apply mr-1 inline-block font-sans text-sm leading-none tracking-normal;
   }

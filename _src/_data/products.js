@@ -16,6 +16,7 @@ const usdPrices = {
   BT: { current: '14.99', original: '19.99', discountPercent: 25 },
   BFO: { current: '3.74', original: '4.99', discountPercent: 25 },
   BFCI: { current: '2.99', original: '3.99', discountPercent: 25 },
+  DSR: { current: '2.99', original: '3.99', discountPercent: 25 },
   BEI: { current: '3.74', original: '4.99', discountPercent: 25 },
   BRI: { current: '3.74', original: '4.99', discountPercent: 25 },
   BWI: { current: '3.74', original: '4.99', discountPercent: 25 },
@@ -1062,6 +1063,60 @@ const products = [
     relatedProducts: ['KR', 'BGT'],
     relatedUseCases: [],
     lastmod: '2026-08-27'
+  },
+  {
+    code: 'DSR',
+    slug: 'desktop-snow-rain',
+    url: '/desktop-snow-rain.html',
+    name: 'Desktop Snow and Rain',
+    seoTitle: 'Desktop Snow and Rain | Snow and Rain on Your Windows Desktop | 3thousand30',
+    shortName: 'Desktop Snow and Rain',
+    type: 'desktop',
+    typeLabel: 'Desktop weather',
+    categories: ['snow', 'rain', 'ambience'],
+    status: 'released',
+    featured: false,
+    tagline: 'Gentle snow and rain on your Windows desktop.',
+    description: 'Gentle snow and rain on your Windows desktop. Snow settles on your windows, rain trickles down their edges, and a thunderstorm brings soft lightning and distant thunder.',
+    intro: 'Set the mood while you work. On a winter evening, let light snow drift past your open windows and pile up on their tops. On a gray afternoon, turn the Rain slider up to a steady downpour, or all the way to a thunderstorm with soft flashes and thunder that arrives later when the strike is far away.',
+    logo: '/Logos/DSR.png',
+    heroImage: '/screenshots/dsr/hero.png',
+    heroImageAlt: 'Desktop Snow and Rain logo with the 3030 wheel beside a snowy scene and a rainy scene',
+    storeId: '9N052LR4S1VD',
+    storeIdentity: '3thousand30.DesktopSnowandRain',
+    storeUrl: 'https://apps.microsoft.com/detail/9N052LR4S1VD',
+    docsUrl: 'https://3thousand30.github.io/desktopsnowandrain-docs/',
+    privacyUrl: 'https://3thousand30.github.io/desktopsnowandrain-docs/privacy',
+    privacyLabel: 'Offline · no account needed',
+    privacyText: 'Everything runs on your PC. No account is needed, and the app does not use the internet.',
+    features: [
+      'Snow slider from light snow through heavy snow to a blizzard',
+      'Rain slider from drizzle through heavy rain to a thunderstorm with optional soft lightning',
+      'Snow settles on window tops and the taskbar, and shakes off when you move a window',
+      'Raindrops gather on window edges, run down the sides and drip',
+      'Optional real recorded rain, wind and thunder, soft like white noise, with a volume control',
+      'Choose which displays and Windows desktops show the weather, such as only a second monitor'
+    ],
+    audiences: [
+      'Anyone who likes a winter or rainy mood while they work',
+      'People who focus better with soft rain or wind in the background',
+      'Second-monitor setups that want the weather on the side screen only'
+    ],
+    screenshotItems: screenshots('dsr', [
+      ['01-snow-settles.png', 'Heavy snow settled on two window tops and along the bottom of the screen, with flakes falling in front', 'Snow drifts down and settles on your windows and taskbar.'],
+      ['02-rain-runs-down.png', 'Heavy rain on two light windows, with beads along the top edges and water running down the sides', 'Rain gathers along window edges and trickles down the sides.'],
+      ['03-thunderstorm.png', 'Thunderstorm on the desktop captured during a soft lightning flash', 'A thunderstorm brings soft lightning and distant thunder.'],
+      ['04-one-small-panel.png', 'Desktop Snow and Rain panel open over a snowy desktop with Snow and Rain sliders, sound, lightning, mouse, displays and desktops', 'Pick snow or rain and how strong, plus sound, displays and desktops.']
+    ]),
+    faq: [
+      { q: 'Can I still click my windows?', a: 'Yes. Clicks always pass through the weather, so you keep working as normal.' },
+      { q: 'Does it play sound?', a: 'Only if you turn it on. Sound uses real recordings of rain, wind and thunder, kept soft, with a volume control.' },
+      { q: 'Will it get in the way of games or videos?', a: 'No. It pauses by itself on a display showing a full-screen game or video and while your PC is locked, and runs more lightly in battery saver.' },
+      { q: 'Does it need the internet?', a: 'No. Everything runs on your PC, and no account is needed.' }
+    ],
+    relatedProducts: ['BFCI', 'KR'],
+    relatedUseCases: [],
+    lastmod: '2026-12-15'
   }
 ];
 
@@ -1071,6 +1126,6 @@ module.exports = products.map((product) => ({
     ...usdPrices[product.code],
     currency: 'USD',
     region: 'US',
-    verifiedOn: product.code === 'BFCI' ? '2026-12-15' : product.status === 'release-candidate' ? null : '2026-08-08'
+    verifiedOn: product.code === 'BFCI' ? '2026-12-15' : product.code === 'DSR' || product.status === 'release-candidate' ? null : '2026-08-08'
   }
 }));

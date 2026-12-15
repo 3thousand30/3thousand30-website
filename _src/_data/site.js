@@ -7,7 +7,7 @@ module.exports = {
   analyticsId: 'G-8N64KW0ELL',
   defaultImage: '/3030-300x300.png',
   releaseDate: '2026-08-07',
-  featuredProductCodes: ['BGT', 'BGI', 'BT', 'BPP', 'BWI', 'CWAI'],
+  featuredProductCodes: ['BGT', 'BGI', 'BT', 'BPP', 'DSR', 'CWAI'],
   priorityUseCaseSlugs: [
     'compress-pdfs-without-uploading-them',
     'reduce-scanned-pdfs-for-email-and-archiving',
@@ -32,6 +32,7 @@ module.exports = {
     { url: '/', lastmod: '2026-08-27', priority: '1.0' },
     { url: '/products/', lastmod: '2026-08-27', priority: '0.9' },
     { url: '/games/', lastmod: '2026-08-27', priority: '0.8' },
+    { url: '/desktop/', lastmod: '2026-12-15', priority: '0.8' },
     { url: '/showcase/', lastmod: '2026-11-05', priority: '0.7' },
     { url: '/showcase/moods/', lastmod: '2026-11-05', priority: '0.7' },
     { url: '/use-cases/', lastmod: '2026-08-10', priority: '0.9' },
