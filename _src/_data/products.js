@@ -57,8 +57,8 @@ const products = [
     storeId: '9MVQZQ55W9DT',
     storeIdentity: '3thousand30.BatchFileColorandIcon',
     storeUrl: 'https://apps.microsoft.com/detail/9MVQZQ55W9DT',
-    docsUrl: 'https://3thousand30.github.io/folderglam-docs/',
-    privacyUrl: 'https://3thousand30.github.io/folderglam-docs/privacy/',
+    docsUrl: 'https://3thousand30.github.io/batchfoldercolorandicon-docs/',
+    privacyUrl: 'https://3thousand30.github.io/batchfoldercolorandicon-docs/privacy.html',
     privacyLabel: 'Local styling · no account needed',
     privacyText: 'Folder styling, saved looks, and icon files stay on your PC. Your folder contents are not uploaded to a 3thousand30 service. Once a look is applied, you can close the app and keep using your custom icons.',
     features: [
