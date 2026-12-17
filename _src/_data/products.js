@@ -1082,6 +1082,12 @@ const products = [
     logo: '/Logos/DSR.png',
     heroImage: '/screenshots/dsr/hero.png',
     heroImageAlt: 'Desktop Snow and Rain logo with the 3030 wheel beside a snowy scene and a rainy scene',
+    trailer: {
+      src: '/videos/dsr/trailer.mp4',
+      poster: '/videos/dsr/poster.png',
+      captions: '/videos/dsr/captions.vtt',
+      title: 'Snow, rain and thunderstorms on your desktop'
+    },
     storeId: '9N052LR4S1VD',
     storeIdentity: '3thousand30.DesktopSnowandRain',
     storeUrl: 'https://apps.microsoft.com/detail/9N052LR4S1VD',
@@ -1116,7 +1122,7 @@ const products = [
     ],
     relatedProducts: ['BFCI', 'KR'],
     relatedUseCases: [],
-    lastmod: '2026-12-15'
+    lastmod: '2026-12-17'
   }
 ];
 
