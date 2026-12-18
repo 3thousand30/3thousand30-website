@@ -7,7 +7,7 @@ module.exports = {
   analyticsId: 'G-8N64KW0ELL',
   defaultImage: '/3030-300x300.png',
   releaseDate: '2026-08-07',
-  featuredProductCodes: ['BGT', 'BGI', 'BT', 'BPP', 'DSR', 'CWAI'],
+  featuredProductCodes: ['BGT', 'BGI', 'BT', 'BPP', 'DSR', 'NHFa'],
   priorityUseCaseSlugs: [
     'compress-pdfs-without-uploading-them',
     'reduce-scanned-pdfs-for-email-and-archiving',

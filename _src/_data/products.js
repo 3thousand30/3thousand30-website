@@ -33,7 +33,8 @@ const usdPrices = {
   BESP: { current: '3.75', original: '5.00', discountPercent: 25 },
   KR: { current: '3.74', original: '4.99', discountPercent: 25 },
   CWAI: { current: '11.24', original: '14.99', discountPercent: 25 },
-  PW: { current: '7.49', original: '9.99', discountPercent: 25 }
+  PW: { current: '7.49', original: '9.99', discountPercent: 25 },
+  NHFa: { current: '3.74', original: '4.99', discountPercent: 25 }
 };
 
 const products = [
@@ -1123,6 +1124,70 @@ const products = [
     relatedProducts: ['BFCI', 'KR'],
     relatedUseCases: [],
     lastmod: '2026-12-17'
+  },
+  {
+    code: 'NHFa',
+    slug: 'night-hunter-farm',
+    url: '/night-hunter-farm.html',
+    name: 'Night Hunter: Farm',
+    seoTitle: 'Night Hunter: Farm | Night Vision Hunting Game for Windows | 3thousand30',
+    shortName: 'Night Hunter: Farm',
+    type: 'game',
+    typeLabel: 'Night hunting game',
+    categories: ['game', 'hunting', 'arcade', 'offline'],
+    status: 'released',
+    featured: true,
+    tagline: 'Rats, mice and wild boar after dark.',
+    description: 'Clear rats, mice and wild boar from a farm at night. Each job has its own gear: air rifle and night-vision scope, air pistol and goggles, rifle and thermal scope. Story levels, timed modes and local top tens. Offline.',
+    intro: 'When the lights go out on the farm, the night shift starts. Rats come out round the grain barn, mice creep across the farmhouse kitchen, and wild boar push out of the wood to root up the field. Take your place with the right gear for each job, wait for the right moment, steady your aim and take the shot.',
+    logo: '/Logos/NHFa.png',
+    heroImage: '/screenshots/nhfa/hero.png',
+    heroImageAlt: 'Night Hunter: Farm icon and title beside two scope views: a rat through the night-vision scope and a wild boar through the thermal scope',
+    trailer: {
+      src: '/videos/nhfa/trailer.mp4',
+      poster: '/videos/nhfa/poster.png',
+      captions: '/videos/nhfa/captions.vtt',
+      title: 'Rats, mice and wild boar after dark'
+    },
+    storeId: '9NWQFGC2VS2J',
+    storeIdentity: '3thousand30.NightHunterFarm',
+    storeUrl: 'https://apps.microsoft.com/detail/9NWQFGC2VS2J',
+    docsUrl: 'https://3thousand30.github.io/nighthunterfarm-docs/',
+    privacyUrl: 'https://3thousand30.github.io/nighthunterfarm-docs/privacy',
+    privacyLabel: 'Offline · local scores',
+    privacyText: 'Progress, settings and top-ten scores stay on your PC. No account, no ads, no in-app purchases and no telemetry.',
+    features: [
+      'Three scenarios on one farm at night: rats in the yard, mice in the kitchen, wild boar in the field',
+      'Night-vision scope, night-vision goggles and a thermal scope, each with its own look and zoom',
+      'Animals that feed, freeze, startle and bolt for cover when a shot lands close',
+      'Deer and foxes share the field: know your target or lose points',
+      'A three-level Story in every scenario, plus Night Shift, Until Dawn and Quiet Watch',
+      'Local top tens for Night Shift and Until Dawn in each scenario, and practice on cardboard rats'
+    ],
+    audiences: [
+      'Players who like a patient, steady-aim shooting game',
+      'Anyone who wants a short night-time session with one more go',
+      'Score chasers sharing one Windows PC, with no account'
+    ],
+    screenshotItems: screenshots('nhfa', [
+      ['01-rats-in-the-yard.png', 'A rat at 19 metres in the farmyard through the night-vision scope during Story level 1', 'Watch the farmyard through a digital night-vision scope with an air rifle.'],
+      ['02-inside-the-kitchen.png', 'The farmhouse kitchen, its table, chairs and dresser seen through night-vision goggles', 'Take a seat in the kitchen doorway and watch through night-vision goggles.'],
+      ['03-spot-the-mice.png', 'A mouse on the kitchen floor at 6.5 metres through night-vision goggles, with an enlarged detail', 'Find mice through the goggles: an air pistol and a smaller target.'],
+      ['04-boar-by-their-heat.png', 'A wild boar glowing white at 176 metres through the thermal scope, by the edge of the wood', 'Find wild boar in the farm field through a white-hot thermal scope.'],
+      ['05-know-your-target.png', 'A roe deer glowing white in the farm field through the thermal scope', 'Deer share the field. Shooting the wrong animal costs points and breaks the streak.'],
+      ['06-practise-your-aim.png', 'A cardboard rat target at 9 metres through the night-vision scope in Practice', 'Practise on cardboard rats in the yard with no clock and no fail.'],
+      ['07-choose-a-scenario.png', 'Night Hunter: Farm start screen with the farmyard, indoors and farm field scenarios', 'Choose the farmyard, indoors or farm field.'],
+      ['08-choose-your-night.png', 'Farmyard menu with three Story levels and the Night Shift, Until Dawn and Quiet Watch modes', 'Each scenario has Story, Night Shift, Until Dawn and Quiet Watch.']
+    ]),
+    faq: [
+      { q: 'Can I play offline?', a: 'Yes. The whole game is offline. No account or sign-in is needed.' },
+      { q: 'Is there blood?', a: 'No. A hit animal simply drops.' },
+      { q: 'What does the silencer do?', a: 'Every gun has one. Take it off and the shot rings out, but the bang can send every animal in view running.' },
+      { q: 'Are there ads or in-app purchases?', a: 'No. You buy the game once and that is it.' }
+    ],
+    relatedProducts: ['KR', 'CWAI'],
+    relatedUseCases: [],
+    lastmod: '2026-12-18'
   }
 ];
 
@@ -1132,6 +1197,6 @@ module.exports = products.map((product) => ({
     ...usdPrices[product.code],
     currency: 'USD',
     region: 'US',
-    verifiedOn: product.code === 'BFCI' ? '2026-12-15' : product.code === 'DSR' || product.status === 'release-candidate' ? null : '2026-08-08'
+    verifiedOn: product.code === 'BFCI' ? '2026-12-15' : product.code === 'DSR' || product.code === 'NHFa' || product.status === 'release-candidate' ? null : '2026-08-08'
   }
 }));

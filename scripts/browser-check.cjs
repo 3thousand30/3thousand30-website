@@ -89,7 +89,7 @@ async function auditAccessibility(page, label) {
   await auditAccessibility(page, 'Product directory');
 
   await page.goto(`${baseUrl}/games/`, { waitUntil: 'networkidle' });
-  assert(await visibleCatalogItems(page) === 2, 'Games directory does not show both games.');
+  assert(await visibleCatalogItems(page) === 3, 'Games directory does not show all three games.');
   await page.loc('[data-catalog-search]').fill('Chess');
   assert(await visibleCatalogItems(page) === 1, 'Games search does not isolate Chess with any AI.');
   await page.loc('[data-catalog-search]').fill('');
