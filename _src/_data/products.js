@@ -34,7 +34,8 @@ const usdPrices = {
   KR: { current: '3.74', original: '4.99', discountPercent: 25 },
   CWAI: { current: '11.24', original: '14.99', discountPercent: 25 },
   PW: { current: '7.49', original: '9.99', discountPercent: 25 },
-  NHFa: { current: '3.74', original: '4.99', discountPercent: 25 }
+  NHFa: { current: '3.74', original: '4.99', discountPercent: 25 },
+  LDP: { current: '2.24', original: '2.99', discountPercent: 25 }
 };
 
 const products = [
@@ -1188,6 +1189,72 @@ const products = [
     relatedProducts: ['KR', 'CWAI'],
     relatedUseCases: [],
     lastmod: '2026-12-18'
+  },
+  {
+    code: 'LDP',
+    slug: 'little-desktop-pals',
+    url: '/little-desktop-pals.html',
+    name: 'Little Desktop Pals',
+    seoTitle: 'Little Desktop Pals | Pixel Art Desktop Pets for Windows | 3thousand30',
+    shortName: 'Little Desktop Pals',
+    type: 'desktop',
+    typeLabel: 'Desktop companions',
+    categories: ['pets', 'pixel art', 'personalization'],
+    status: 'released',
+    featured: false,
+    tagline: 'A little company for the desktop you work at.',
+    description: 'Little pixel pals walk your taskbar and windows. Pet them, pick them up, dress them and watch them dance to your music. Fifteen kinds, all included. Windows 11.',
+    intro: 'A cat curls up on your taskbar. A dog rolls over for a belly rub on top of a window. A rabbit hangs from your pointer when you pick it up. Choose up to ten pals in any mix, give each a name, coat, outfit and personality, and let them keep you company while you work.',
+    logo: '/Logos/LDP.png',
+    heroImage: '/screenshots/ldp/hero.png',
+    heroImageAlt: 'Little Desktop Pals badge and title beside genuine desktop scenes showing a group of pixel pals and a dog being petted',
+    trailer: {
+      src: '/videos/ldp/trailer.mp4',
+      poster: '/screenshots/ldp/hero.png',
+      captions: '/videos/ldp/captions.vtt',
+      title: 'Little pixel pals for your Windows desktop'
+    },
+    storeId: '9N97B3HMR2GG',
+    storeIdentity: '3thousand30.LittleDesktopPals',
+    storeUrl: 'https://apps.microsoft.com/detail/9N97B3HMR2GG',
+    docsUrl: 'https://3thousand30.github.io/littledesktoppals-docs/',
+    privacyUrl: 'https://3thousand30.github.io/littledesktoppals-docs/privacy',
+    privacyLabel: 'Offline · no account needed',
+    privacyText: 'Everything runs on your PC. No account is needed, and the app does not use the internet. Pals notice music and new notifications without reading what is playing or what a notification says.',
+    features: [
+      '15 kinds: cat, dog, rabbit, parrot, robot, Santa, gingerbread man, fox, frog, teddy bear, raccoon, owl, ghost, snowman and alien',
+      'Up to 10 pals at once, in any mix, each with its own name, coat, outfit and personality',
+      'Pals walk the taskbar and window tops, nap and play together, with little bubbles showing how they feel',
+      'Click to pet a pal, drag to carry it, and let go to drop or throw it',
+      'Santa hats, party hats, scarves, bell collars and pink bows to dress your pals',
+      'Pals dance to your music and notice new notifications without reading their content',
+      'Optional little voices for every kind of pal, with a volume slider',
+      'Choose displays and Windows desktops, and start your pals with Windows'
+    ],
+    audiences: [
+      'Anyone who would like a little company while working at their PC',
+      'Pixel art fans who want cats, dogs and other pals on their desktop',
+      'People who want an offline desktop companion with no account or subscription'
+    ],
+    screenshotItems: screenshots('ldp', [
+      ['01-little-pals-move-in.png', 'A group of pixel pals along the taskbar and on a window, including a robot, cat, rabbit, frog, alien and raccoon', 'Up to ten pals at once walk your taskbar and windows.'],
+      ['02-click-to-pet.png', 'A dog lying belly-up on a window while being petted, with hearts rising', 'Click a pal to pet it. This dog rolled over for a belly rub.'],
+      ['03-pick-them-up.png', 'A rabbit hanging from the pointer above a window', 'Drag to pick a pal up, then let go to drop it.'],
+      ['04-they-show-feelings.png', 'A dog with a sweat drop and a rabbit with an exclamation bubble', 'Little bubbles show how your pals feel.'],
+      ['05-dress-them-up.png', 'Napping pals in different outfits, including a Santa hat, bow and bell collar', 'Dress your pals up. Tired pals nap, and Dreamy ones dream.'],
+      ['06-they-dance-to-music.png', 'Pixel pals dancing beside a music bar, with little music notes', 'Play some music and your pals dance along.'],
+      ['07-curious-pals.png', 'A dog showing a question bubble beside the still pointer, with a rabbit nearby', 'Leave the pointer still near a pal and it wonders about it.']
+    ]),
+    faq: [
+      { q: 'Which Windows version does it need?', a: 'Little Desktop Pals requires 64-bit Windows 11.' },
+      { q: 'Are all the pals included?', a: 'Yes. Buy once for every kind of pal, with no subscription or ads. Pals added in later updates come free too.' },
+      { q: 'Can I keep working as normal?', a: 'Yes. Clicks pass through everywhere except on a pal. Pals wait while a full-screen game or video plays and stop while your PC is locked.' },
+      { q: 'Does it need the internet?', a: 'No. Everything runs on your PC, with no account and no internet connection needed.' },
+      { q: 'Do they make sounds?', a: 'Only if you turn sound on. Each kind has a little voice, such as a meow, woof, hoot or beep, with a volume slider.' }
+    ],
+    relatedProducts: ['DSR', 'BFCI'],
+    relatedUseCases: [],
+    lastmod: '2026-12-19'
   }
 ];
 
@@ -1197,6 +1264,6 @@ module.exports = products.map((product) => ({
     ...usdPrices[product.code],
     currency: 'USD',
     region: 'US',
-    verifiedOn: product.code === 'BFCI' ? '2026-12-15' : product.code === 'DSR' || product.code === 'NHFa' || product.status === 'release-candidate' ? null : '2026-08-08'
+    verifiedOn: product.code === 'BFCI' ? '2026-12-15' : product.code === 'DSR' || product.code === 'NHFa' || product.code === 'LDP' || product.status === 'release-candidate' ? null : '2026-08-08'
   }
 }));

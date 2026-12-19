@@ -35,7 +35,8 @@ const officialStoreTitles = new Map([
   ['9N4L59QNL7P2', 'Personal Workspace'],
   ['9MW7722B1026', 'Key Rush'],
   ['9PG2KT0L8FQS', 'Chess with any AI'],
-  ['9NWQFGC2VS2J', 'Night Hunter: Farm']
+  ['9NWQFGC2VS2J', 'Night Hunter: Farm'],
+  ['9N97B3HMR2GG', 'Little Desktop Pals']
 ]);
 
 const highIntentUseCaseSlugs = [
