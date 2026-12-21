@@ -1243,7 +1243,8 @@ const products = [
       ['04-they-show-feelings.png', 'A dog with a sweat drop and a rabbit with an exclamation bubble', 'Little bubbles show how your pals feel.'],
       ['05-dress-them-up.png', 'Napping pals in different outfits, including a Santa hat, bow and bell collar', 'Dress your pals up. Tired pals nap, and Dreamy ones dream.'],
       ['06-they-dance-to-music.png', 'Pixel pals dancing beside a music bar, with little music notes', 'Play some music and your pals dance along.'],
-      ['07-curious-pals.png', 'A dog showing a question bubble beside the still pointer, with a rabbit nearby', 'Leave the pointer still near a pal and it wonders about it.']
+      ['07-curious-pals.png', 'A dog showing a question bubble beside the still pointer, with a rabbit nearby', 'Leave the pointer still near a pal and it wonders about it.'],
+      ['08-they-notice-notifications.png', 'A dog beside a genuine example Windows notification during its recorded reaction', 'When a Windows notification arrives, a pal reacts and comes over, without reading the message.']
     ]),
     faq: [
       { q: 'Which Windows version does it need?', a: 'Little Desktop Pals requires 64-bit Windows 11.' },

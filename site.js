@@ -190,8 +190,9 @@
 
   function updateConsentUI() {
     var status = window.analyticsConsent ? window.analyticsConsent.getStatus() : null;
+    var advertisingStatus = window.analyticsConsent ? window.analyticsConsent.getAdvertisingStatus() : null;
     Array.prototype.forEach.call(document.querySelectorAll('[data-consent-status]'), function (element) {
-      element.textContent = status === 'granted' ? 'accepted' : status === 'denied' ? 'declined' : 'not chosen';
+      element.textContent = status === 'granted' ? (advertisingStatus === 'granted' ? 'accepted' : 'analytics accepted; ad measurement not chosen') : status === 'denied' ? 'declined' : 'not chosen';
     });
   }
 

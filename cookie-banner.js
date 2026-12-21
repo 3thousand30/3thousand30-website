@@ -1,8 +1,14 @@
 (function () {
     var MEASUREMENT_ID = 'G-8N64KW0ELL';
+    var TAG_MANAGER_ID = 'GTM-NZHRGSB4';
     var CONSENT_KEY = 'cookie_consent';
+    var AD_CONSENT_KEY = 'advertising_consent';
+    var AD_CONSENT_VERSION_KEY = 'advertising_consent_version';
+    var AD_CONSENT_VERSION = 'google-microsoft-2026-12-22';
     var analyticsStarted = false;
     var analyticsDisabled = false;
+    var uetStarted = false;
+    var tagManagerStarted = false;
 
     function readConsent() {
         try {
@@ -15,7 +21,36 @@
     function writeConsent(status) {
         try {
             window.localStorage.setItem(CONSENT_KEY, status);
+            window.localStorage.setItem(AD_CONSENT_KEY, status);
+            window.localStorage.setItem(AD_CONSENT_VERSION_KEY, AD_CONSENT_VERSION);
         } catch (e) {}
+    }
+
+    function readAdvertisingConsent() {
+        try {
+            var status = window.localStorage.getItem(AD_CONSENT_KEY);
+            if (status === 'granted' && window.localStorage.getItem(AD_CONSENT_VERSION_KEY) !== AD_CONSENT_VERSION) {
+                return null;
+            }
+            return status;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function canTrackAdvertising() {
+        return !analyticsDisabled && readConsent() === 'granted' && readAdvertisingConsent() === 'granted';
+    }
+
+    function loadUet() {
+        if (uetStarted || !canTrackAdvertising()) return;
+        uetStarted = true;
+        window.uetq = window.uetq || [];
+        window.uetq.push('consent', 'default', { ad_storage: 'denied' });
+        window.uetq.push('consent', 'update', { ad_storage: 'granted' });
+
+        // Owner-provided tag. Load only after the updated consent prompt is accepted.
+        (function(w, d, t, u, o) {w[u] = w[u] || [], o.ts = (new Date).getTime();var n = d.createElement(t);n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),n.async = 1, n.onload = n.onreadystatechange = function() {var s = this.readyState;s && "loaded" !== s && "complete" !== s ||(o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),n.onload = n.onreadystatechange = null)};var i = d.getElementsByTagName(t)[0];i.parentNode.insertBefore(n, i);})(window, document, "script", "uetq", {ti: "343294288",enableAutoSpaTracking: true});
     }
 
     function defineGtag() {
@@ -25,6 +60,32 @@
                 window.dataLayer.push(arguments);
             };
         }
+    }
+
+    function updateGoogleConsent() {
+        window.gtag('consent', 'update', {
+            analytics_storage: readConsent() === 'granted' && !analyticsDisabled ? 'granted' : 'denied',
+            ad_storage: canTrackAdvertising() ? 'granted' : 'denied',
+            ad_user_data: canTrackAdvertising() ? 'granted' : 'denied',
+            ad_personalization: 'denied'
+        });
+    }
+
+    function loadTagManager() {
+        if (tagManagerStarted || !canTrackAdvertising()) return;
+        tagManagerStarted = true;
+        defineGtag();
+
+        // Share the existing dataLayer and gtag('js') bootstrap with Analytics.
+        var script = document.createElement('script');
+        script.id = 'google-tag-manager';
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(TAG_MANAGER_ID);
+        script.onerror = function () {
+            tagManagerStarted = false;
+            script.remove();
+        };
+        document.head.appendChild(script);
     }
 
     function getPageType() {
@@ -58,12 +119,7 @@
             ad_user_data: 'denied',
             ad_personalization: 'denied'
         });
-        window.gtag('consent', 'update', {
-            analytics_storage: 'granted',
-            ad_storage: 'denied',
-            ad_user_data: 'denied',
-            ad_personalization: 'denied'
-        });
+        updateGoogleConsent();
         window.gtag('js', new Date());
         window.gtag('config', MEASUREMENT_ID, {
             page_type: getPageType()
@@ -84,7 +140,7 @@
         return document.cookie.split(';').map(function (part) {
             return part.split('=')[0].trim();
         }).filter(function (name) {
-            return /^(_ga|_gid|_gat)/.test(name);
+            return /^(_ga|_gid|_gat|_gcl_|_gac_)/.test(name) || /^_uet(?:vid|sid|msclkid)(?:_exp)?$/.test(name);
         });
     }
 
@@ -98,6 +154,9 @@
                 if (domain) cookie += '; domain=' + domain;
                 document.cookie = cookie;
             });
+        });
+        ['_uetvid', '_uetvid_exp', '_uetsid', '_uetsid_exp', '_uetmsclkid', '_uetmsclkid_exp'].forEach(function (name) {
+            try { window.localStorage.removeItem(name); } catch (e) {}
         });
     }
 
@@ -115,7 +174,11 @@
     function grantConsent() {
         writeConsent('granted');
         analyticsDisabled = false;
+        if (analyticsStarted || tagManagerStarted) updateGoogleConsent();
         loadAnalytics();
+        loadTagManager();
+        if (uetStarted) window.uetq.push('consent', 'update', { ad_storage: 'granted' });
+        loadUet();
         closeBanner();
         notifyConsentUI();
     }
@@ -124,13 +187,22 @@
         writeConsent('denied');
         analyticsDisabled = true;
 
-        if (analyticsStarted && typeof window.gtag === 'function') {
+        if ((analyticsStarted || tagManagerStarted) && typeof window.gtag === 'function') {
             window.gtag('consent', 'update', {
                 analytics_storage: 'denied',
                 ad_storage: 'denied',
                 ad_user_data: 'denied',
                 ad_personalization: 'denied'
             });
+        }
+
+        if (uetStarted) {
+            // Drop unsent click events if consent is withdrawn while bat.js is loading.
+            if (Array.isArray(window.uetq)) {
+                window.uetq.length = 0;
+                window.uetq.push('consent', 'default', { ad_storage: 'denied' });
+            }
+            window.uetq.push('consent', 'update', { ad_storage: 'denied' });
         }
 
         deleteAnalyticsCookies();
@@ -165,8 +237,30 @@
         return label.replace(/\s+/g, ' ').trim().slice(0, 120);
     }
 
+    function trackStoreLinkClick(url) {
+        if (!canTrackAdvertising()) return;
+
+        var action;
+        var product;
+        if (url.hostname === 'apps.microsoft.com') {
+            product = url.pathname.match(/\/detail\/(?:[^/]+\/)?([a-z0-9]{12})(?:\/|$)/i);
+            if (product) action = 'microsoft_store_click';
+        } else if (['amazon.com', 'www.amazon.com', 'amazon.de', 'www.amazon.de'].indexOf(url.hostname) !== -1) {
+            product = url.pathname.match(/\/(?:dp|gp\/product)\/([a-z0-9]{10})(?:\/|$)/i);
+            if (product) action = 'amazon_click';
+        }
+        if (!action) return;
+
+        loadUet();
+        window.uetq.push('event', action, {
+            event_category: 'outbound',
+            event_label: product[1].toUpperCase()
+        });
+    }
+
     function initLinkTracking() {
-        document.addEventListener('click', function (event) {
+        function trackLink(event) {
+            if (event.defaultPrevented || (event.type === 'auxclick' ? event.button !== 1 : event.button !== 0)) return;
             var link = event.target.closest && event.target.closest('a[href]');
             if (!link) return;
 
@@ -178,6 +272,7 @@
             }
 
             if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+            trackStoreLinkClick(url);
 
             var sameOrigin = url.origin === window.location.origin;
             var path = url.pathname.toLowerCase();
@@ -207,7 +302,9 @@
             } else if (!sameOrigin) {
                 sendAnalyticsEvent('outbound_click', parameters);
             }
-        });
+        }
+        document.addEventListener('click', trackLink);
+        document.addEventListener('auxclick', trackLink);
     }
 
     function initCookieBanner() {
@@ -220,7 +317,9 @@
         var consent = readConsent();
         if (consent === 'granted') {
             loadAnalytics();
-            return;
+            loadTagManager();
+            loadUet();
+            if (readAdvertisingConsent() !== null) return;
         }
         if (consent === 'denied' || document.getElementById('cookie-banner')) {
             return;
@@ -234,8 +333,8 @@
             '<div class="max-w-4xl mx-auto pointer-events-auto">' +
                 '<div class="border bg-black p-4 md:p-5 flex flex-col md:flex-row md:items-center gap-4" style="border-color: rgba(0,255,65,0.3);">' +
                     '<div class="flex-1">' +
-                        '<span class="text-retro-green text-xs opacity-60 block mb-1">&gt; analytics_consent.prompt</span>' +
-                        '<p class="text-gray-400 text-xs leading-relaxed">We use Google Analytics to understand which pages and product links are useful. Analytics loads only if you accept. <a href="/privacy.html" class="text-retro-amber hover:text-white transition-colors underline decoration-dotted underline-offset-2">privacy policy →</a></p>' +
+                        '<span class="text-retro-green text-xs opacity-60 block mb-1">&gt; measurement_consent.prompt</span>' +
+                        '<p class="text-gray-400 text-xs leading-relaxed">We use Google Analytics for site usage, and Google Ads and Microsoft Advertising for ad measurement. We also measure clicks to Microsoft Store and Amazon. Accept to allow these tools and their cookies. Decline to use the site without them. <a href="/privacy.html" class="text-retro-amber hover:text-white transition-colors underline decoration-dotted underline-offset-2">privacy policy →</a></p>' +
                     '</div>' +
                     '<div class="flex gap-3 shrink-0">' +
                         '<button id="cookie-accept" class="border border-retro-green text-retro-green text-xs px-4 py-2 hover:bg-retro-green hover:text-black transition-colors duration-200">accept</button>' +
@@ -252,6 +351,7 @@
 
     window.analyticsConsent = {
         getStatus: readConsent,
+        getAdvertisingStatus: readAdvertisingConsent,
         grant: grantConsent,
         deny: denyConsent,
         track: sendAnalyticsEvent

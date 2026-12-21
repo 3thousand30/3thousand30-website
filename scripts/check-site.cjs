@@ -215,7 +215,8 @@ for (const file of htmlFiles) {
   if (h1Count !== 1) fail(`${relative}: expected one h1, found ${h1Count}.`);
   if (!html.includes('<script src="/site.js"></script>')) fail(`${relative}: site.js missing.`);
   if (!html.includes('<script src="/cookie-banner.js"></script>')) fail(`${relative}: analytics consent script missing.`);
-  if (/googletagmanager\.com\/gtag\/js/i.test(html)) fail(`${relative}: Google tag embedded before consent.`);
+  if (/googletagmanager\.com\/(?:gtag\/js|gtm\.js|ns\.html)/i.test(html)) fail(`${relative}: Google tag embedded before consent.`);
+  if (/bat\.bing\.(?:com|net)\/bat\.js/i.test(html)) fail(`${relative}: Microsoft UET embedded before consent.`);
   if (/max-h-\[72vh\]|overflow-y-auto[^"\n]*scrollbar-hide|auto-expand/i.test(html)) fail(`${relative}: legacy nested-scroll or auto-expand architecture found.`);
 
   const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), (match) => match[1]);
@@ -286,10 +287,21 @@ if (!productCards.includes('<span class="card-license"><i>//</i> buy once</span>
 const analytics = fs.readFileSync(path.join(root, 'cookie-banner.js'), 'utf8');
 for (const required of [
   "MEASUREMENT_ID = 'G-8N64KW0ELL'",
+  "TAG_MANAGER_ID = 'GTM-NZHRGSB4'",
   "readConsent() !== 'granted'",
   "script.src = 'https://www.googletagmanager.com/gtag/js?id='",
+  "script.src = 'https://www.googletagmanager.com/gtm.js?id='",
   "window.gtag('config', MEASUREMENT_ID",
   "window.gtag('consent', 'update'",
+  "AD_CONSENT_KEY = 'advertising_consent'",
+  "AD_CONSENT_VERSION_KEY = 'advertising_consent_version'",
+  "AD_CONSENT_VERSION = 'google-microsoft-2026-12-22'",
+  "readAdvertisingConsent() === 'granted'",
+  'ti: "343294288",enableAutoSpaTracking: true',
+  "window.uetq.push('consent', 'default', { ad_storage: 'denied' })",
+  "window.uetq.push('consent', 'update', { ad_storage: 'denied' })",
+  "action = 'microsoft_store_click'",
+  "action = 'amazon_click'",
   'deleteAnalyticsCookies()',
   "sendAnalyticsEvent('store_click'"
 ]) {
