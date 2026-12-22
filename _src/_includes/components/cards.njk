@@ -8,7 +8,7 @@
       <span class="card-discount" aria-hidden="true">-{{ item.price.discountPercent }}%</span>
       <span class="card-price-values" aria-hidden="true"><s>${{ item.price.original }}</s><strong>${{ item.price.current }}</strong></span>
       {% else %}
-      <span class="sr-only">Recommended US Store price ${{ item.price.current }}</span>
+      <span class="sr-only">{% if item.status == 'coming-soon' %}Planned US launch price{% else %}Recommended US Store price{% endif %} ${{ item.price.current }}</span>
       <span class="card-price-values" aria-hidden="true"><strong>${{ item.price.current }}</strong></span>
       {% endif %}
     </span>
@@ -16,7 +16,7 @@
   <div class="mb-4 mt-5 flex items-start gap-4">
     <img src="{{ item.logo }}" alt="{{ item.name }} logo" class="product-mark" width="56" height="56" loading="lazy" decoding="async">
     <div class="min-w-0 pt-0.5">
-      <p class="eyebrow mb-2">{{ item.typeLabel }}{% if item.status == 'release-candidate' %} · coming soon{% endif %}</p>
+      <p class="eyebrow mb-2">{{ item.typeLabel }}{% if item.status == 'release-candidate' or item.status == 'coming-soon' %} · coming soon{% endif %}</p>
       <h3 class="text-base font-normal leading-6 text-white">{{ item.name }}</h3>
     </div>
   </div>

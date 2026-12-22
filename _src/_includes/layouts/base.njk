@@ -61,7 +61,7 @@
           "@type": "Offer",
           "price": {{ product.price.current | json | safe }},
           "priceCurrency": {{ product.price.currency | json | safe }},
-          "availability": "https://schema.org/{% if product.status == 'release-candidate' %}OutOfStock{% else %}InStock{% endif %}",
+          "availability": "https://schema.org/{% if product.status == 'release-candidate' or product.status == 'coming-soon' %}OutOfStock{% else %}InStock{% endif %}",
           "url": {{ product.storeUrl | json | safe }},
           "seller": { "@id": "https://3thousand30.com/#organization" }
         },

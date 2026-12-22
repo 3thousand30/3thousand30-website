@@ -6,7 +6,7 @@ function screenshots(folder, files) {
   }));
 }
 
-// US Microsoft Store pricing, verified against the publisher catalog.
+// US pricing from the publisher catalog or owner-confirmed plans for coming-soon products.
 // Keep pricing centralized so cards, product pages, and structured data agree.
 const usdPrices = {
   BGT: { current: '14.99', original: '19.99', discountPercent: 25 },
@@ -35,6 +35,7 @@ const usdPrices = {
   CWAI: { current: '11.24', original: '14.99', discountPercent: 25 },
   PW: { current: '7.49', original: '9.99', discountPercent: 25 },
   NHFa: { current: '3.74', original: '4.99', discountPercent: 25 },
+  NHFo: { current: '4.99', original: '4.99', discountPercent: 0 },
   LDP: { current: '2.24', original: '2.99', discountPercent: 25 }
 };
 
@@ -1191,6 +1192,75 @@ const products = [
     lastmod: '2026-12-18'
   },
   {
+    code: 'NHFo',
+    slug: 'night-hunter-forest',
+    url: '/night-hunter-forest.html',
+    name: 'Night Hunter: Forest',
+    seoTitle: 'Night Hunter: Forest | Forest Hunting Game for Windows | 3thousand30',
+    shortName: 'Night Hunter: Forest',
+    type: 'game',
+    typeLabel: 'Night hunting game',
+    categories: ['game', 'hunting', 'simulation', 'offline'],
+    status: 'coming-soon',
+    featured: false,
+    tagline: 'Three hunts in the forest after dark.',
+    description: 'Hunt wild boar by their heat, foxes in the infrared lamp and red deer by moonlight. Three forest hunts, Story levels, timed challenges and Quiet Watch. Buy once for full access forever. Coming soon for Windows.',
+    intro: 'Wild boar push out of the trees into the clearing. A fox crosses the woodland ride. Red deer step onto a snowy meadow under the full moon. Settle into your seat with the right scope, watch what comes out and choose your shot. Chase a score in a ninety-second Night Shift, or take your time in Quiet Watch.',
+    logo: '/Logos/NHFo.png',
+    heroImage: '/screenshots/nhfo/hero.png',
+    heroImageAlt: 'Night Hunter: Forest with the approved tusked-boar icon beside genuine thermal boar and moonlit red deer gameplay',
+    trailer: {
+      src: '/videos/nhfo/trailer.mp4',
+      poster: '/screenshots/nhfo/hero.png',
+      captions: '/videos/nhfo/captions.vtt',
+      title: 'Boar, foxes and red deer after dark'
+    },
+    storeId: '9NCBXLVLR8J4',
+    storeIdentity: '3thousand30.NightHunterForest',
+    storeUrl: 'https://apps.microsoft.com/detail/9NCBXLVLR8J4',
+    docsUrl: 'https://3thousand30.github.io/nighthunterforest-docs/',
+    privacyUrl: 'https://3thousand30.github.io/nighthunterforest-docs/privacy',
+    privacyLabel: 'Fully offline. Local progress and scores.',
+    privacyText: 'Your Story progress, settings and top-ten scores stay on your PC. No account, no ads, no in-app purchases and no telemetry. The game runs without an internet connection.',
+    featureHeading: 'Buy once. Full access forever.',
+    screenshotHeading: 'See the hunts and modes',
+    features: [
+      'Every hunt and mode included in one purchase, with free app updates',
+      'Wild boar from a high seat through white-hot thermal, foxes through night vision with an infrared lamp, red deer by moonlight',
+      'Three Story levels per hunt, ninety-second Night Shift, Until Dawn and relaxed Quiet Watch',
+      'Animals that feed, freeze and bolt for cover. Other animals pass through, so know your target',
+      'Clean-shot bonuses, growing streaks, bigger animals and the rare big tusker, old dog fox or big stag',
+      'Local top tens for Night Shift and Until Dawn in each hunt',
+      'A forest practice range with life-size boar, fox and deer cut-outs and every scope',
+      'Xbox controller, mouse or touchpad controls, and a remembered volume setting'
+    ],
+    audiences: [
+      'Players who enjoy watching, choosing a target and steadying their aim',
+      'Anyone after a short score challenge or an unhurried watch in the woods',
+      'Hunting-game fans who want a complete offline game with no subscription'
+    ],
+    screenshotItems: screenshots('nhfo', [
+      ['01-boar-by-their-heat.png', 'Wild boar seen from the high seat through the white-hot thermal scope', 'Watch a forest clearing from a high seat and find wild boar by their heat through a thermal scope.'],
+      ['02-foxes-in-the-lamp.png', 'A fox crossing the woodland ride in a digital night-vision scope with its infrared lamp', 'Pick out foxes on a woodland ride with a night-vision scope and its infrared lamp.'],
+      ['03-deer-by-moonlight.png', 'A red deer on the snowy winter meadow through a plain glass scope', 'Red deer on a snowy meadow under a full moon, through a plain glass scope.'],
+      ['04-know-your-target.png', 'Deer passing through the high-seat boar hunt, visible in the thermal scope', 'Other animals pass through. Shoot the wrong one and it costs points and breaks your streak.'],
+      ['05-the-big-one.png', 'The big tusker in the forest clearing beside a passing deer', 'Now and then the big one comes out: larger, warier and worth 500 points more.'],
+      ['06-until-dawn.png', 'Until Dawn with deer and a boar in the clearing and the message to hold your fire', 'Hold out from 22:00 to 06:00. Mist, rain or snow, and the rush before first light, change every night.'],
+      ['07-practise-your-aim.png', 'A life-size boar cut-out on the forest practice range through the thermal scope', 'Practise on life-size cut-outs of boar, fox and deer, and try every scope. No clock, no fail.'],
+      ['08-choose-your-hunt.png', 'The genuine start screen with High seat, Woodland ride, Winter meadow and the forest practice range', 'Choose the high seat, the woodland ride or the winter meadow, then a Story level or a free-play mode.']
+    ]),
+    faq: [
+      { q: 'When can I get it?', a: 'Night Hunter: Forest is coming soon to Microsoft Store. This page will be updated when it is released.' },
+      { q: 'What does one purchase include?', a: 'Full access forever to every hunt and mode, with free app updates. No subscription, ads or in-app purchases.' },
+      { q: 'Can I play offline?', a: 'Yes. The complete game works offline, with no account or sign-in. Progress and scores stay on your PC.' },
+      { q: 'Can I use a controller?', a: 'Yes. You can play with an Xbox controller, a mouse or a touchpad. The on-screen hints follow the controls you use.' },
+      { q: 'What does it need?', a: 'A 64-bit Windows PC with Microsoft Edge WebView2 Runtime.' }
+    ],
+    relatedProducts: ['NHFa', 'KR', 'CWAI'],
+    relatedUseCases: [],
+    lastmod: '2026-12-22'
+  },
+  {
     code: 'LDP',
     slug: 'little-desktop-pals',
     url: '/little-desktop-pals.html',
@@ -1265,6 +1335,6 @@ module.exports = products.map((product) => ({
     ...usdPrices[product.code],
     currency: 'USD',
     region: 'US',
-    verifiedOn: product.code === 'BFCI' ? '2026-12-15' : product.code === 'DSR' || product.code === 'NHFa' || product.code === 'LDP' || product.status === 'release-candidate' ? null : '2026-08-08'
+    verifiedOn: product.code === 'BFCI' ? '2026-12-15' : product.code === 'DSR' || product.code === 'NHFa' || product.code === 'LDP' || product.status === 'release-candidate' || product.status === 'coming-soon' ? null : '2026-08-08'
   }
 }));

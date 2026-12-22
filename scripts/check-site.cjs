@@ -8,7 +8,7 @@ const site = require(path.join(root, '_src', '_data', 'site.js'));
 const failures = [];
 let softwareSchemaCount = 0;
 
-// Canonical display names from the Microsoft Store publisher catalog.
+// Canonical display names from the Store catalog or owner-recorded Partner Center identity.
 const officialStoreTitles = new Map([
   ['9N75DWR9X2S7', 'Batch Translate Text with any AI'],
   ['9N3S7ZRPXGPH', 'Batch Watermark Image'],
@@ -36,7 +36,8 @@ const officialStoreTitles = new Map([
   ['9MW7722B1026', 'Key Rush'],
   ['9PG2KT0L8FQS', 'Chess with any AI'],
   ['9NWQFGC2VS2J', 'Night Hunter: Farm'],
-  ['9N97B3HMR2GG', 'Little Desktop Pals']
+  ['9N97B3HMR2GG', 'Little Desktop Pals'],
+  ['9NCBXLVLR8J4', 'Night Hunter: Forest']
 ]);
 
 const highIntentUseCaseSlugs = [
@@ -148,7 +149,7 @@ for (const product of products) {
   if (!titleSeparators.some((separator) => product.seoTitle.startsWith(officialTitle + separator))) fail(`${product.code}: SEO title must begin with the exact Store title.`);
   if (!/^\d+\.\d{2}$/.test(product.price?.current)) fail(`${product.code}: current US price is missing or malformed.`);
   if (!/^\d+\.\d{2}$/.test(product.price?.original)) fail(`${product.code}: original US price is missing or malformed.`);
-  const expectedDiscount = product.status === 'release-candidate' && product.code !== 'BGV' ? 0 : 25;
+  const expectedDiscount = product.code === 'NHFo' || (product.status === 'release-candidate' && product.code !== 'BGV') ? 0 : 25;
   if (product.price?.discountPercent !== expectedDiscount) fail(`${product.code}: expected a ${expectedDiscount}% Store discount.`);
   if (product.price?.currency !== 'USD' || product.price?.region !== 'US') fail(`${product.code}: price must identify the US Store and USD.`);
 
@@ -161,7 +162,7 @@ for (const product of products) {
     if (product.price.discountPercent > 0 && !productHtml.includes(`$${product.price.original}`)) fail(`${product.code}: generated page is missing the original US price.`);
     if (product.price.discountPercent > 0 && !productHtml.includes(`-${product.price.discountPercent}%`)) fail(`${product.code}: generated page is missing the Store discount.`);
     if (product.price.discountPercent === 0 && /-0%/.test(productHtml)) fail(`${product.code}: generated page shows a false zero-percent promotion.`);
-    if (product.status === 'release-candidate' && (product.storeId !== storeId || !product.storeIdentity)) fail(`${product.code}: release-candidate Store identity metadata is incomplete.`);
+    if ((product.status === 'release-candidate' || product.status === 'coming-soon') && (product.storeId !== storeId || !product.storeIdentity)) fail(`${product.code}: release-candidate Store identity metadata is incomplete.`);
     if (!productHtml.includes(`"priceCurrency": "${product.price.currency}"`)) fail(`${product.code}: generated SoftwareApplication offer is missing its price currency.`);
     if (/priceValidUntil/i.test(productHtml)) fail(`${product.code}: generated price offer must not publish an end date.`);
 
@@ -179,6 +180,7 @@ for (const product of products) {
       if (software.operatingSystem !== 'Windows') fail(`${product.code}: SoftwareApplication operating system is missing.`);
       if (software.installUrl !== product.storeUrl || software.downloadUrl !== product.storeUrl) fail(`${product.code}: SoftwareApplication Store identity is incomplete.`);
       if (software.offers?.price !== product.price.current || software.offers?.priceCurrency !== product.price.currency) fail(`${product.code}: SoftwareApplication Offer price is incorrect.`);
+      if (product.status === 'coming-soon' && software.offers?.availability !== 'https://schema.org/OutOfStock') fail(`${product.code}: coming-soon product is advertised as available.`);
       if (software.offers?.seller?.['@id'] !== 'https://3thousand30.com/#organization') fail(`${product.code}: SoftwareApplication Offer seller is missing.`);
       if (!Array.isArray(software.screenshot) || software.screenshot.length !== product.screenshotItems.length) fail(`${product.code}: SoftwareApplication screenshots do not match the product page.`);
       if (software.aggregateRating && (Number(software.aggregateRating.ratingValue) <= 0 || Number(software.aggregateRating.ratingCount || software.aggregateRating.reviewCount) <= 0)) fail(`${product.code}: invalid or fabricated aggregate rating.`);
