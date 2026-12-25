@@ -35,7 +35,7 @@ const usdPrices = {
   CWAI: { current: '11.24', original: '14.99', discountPercent: 25 },
   PW: { current: '7.49', original: '9.99', discountPercent: 25 },
   NHFa: { current: '3.74', original: '4.99', discountPercent: 25 },
-  NHFo: { current: '4.99', original: '4.99', discountPercent: 0 },
+  NHFo: { current: '3.74', original: '4.99', discountPercent: 25 },
   LDP: { current: '2.24', original: '2.99', discountPercent: 25 }
 };
 
@@ -106,7 +106,7 @@ const products = [
     type: 'utility',
     typeLabel: 'Batch video creation',
     categories: ['video', 'social', 'publishing'],
-    status: 'release-candidate',
+    status: 'released',
     featured: false,
     tagline: 'Turn prepared images, captions, music, and narration into a batch of separate videos.',
     description: 'Create multiple image-based social videos on Windows with local rendering, captions, music, recorded narration, Windows voices, or your own cloud TTS provider.',
@@ -142,7 +142,7 @@ const products = [
     ],
     relatedProducts: ['BGT', 'BGI', 'BCV'],
     relatedUseCases: ['batch-create-short-videos-from-images-and-quotes'],
-    lastmod: '2026-12-03'
+    lastmod: '2026-12-26'
   },
   {
     code: 'BGT',
@@ -302,7 +302,7 @@ const products = [
     relatedWorks: ['moods'],
     relatedProducts: ['BGT', 'BGI', 'BT'],
     relatedUseCases: ['prepare-a-narration-video-script-and-background-music', 'make-game-music-for-cut-scenes-and-levels', 'write-and-practice-new-songs-over-original-music'],
-    lastmod: '2026-12-25'
+    lastmod: '2026-12-26'
   },
   {
     code: 'BT',
@@ -1152,7 +1152,7 @@ const products = [
     ],
     relatedProducts: ['BFCI', 'KR'],
     relatedUseCases: [],
-    lastmod: '2026-12-25'
+    lastmod: '2026-12-26'
   },
   {
     code: 'NHFa',
@@ -1218,7 +1218,7 @@ const products = [
     ],
     relatedProducts: ['KR', 'CWAI'],
     relatedUseCases: [],
-    lastmod: '2026-12-25'
+    lastmod: '2026-12-26'
   },
   {
     code: 'NHFo',
@@ -1230,10 +1230,10 @@ const products = [
     type: 'game',
     typeLabel: 'Night hunting game',
     categories: ['game', 'hunting', 'simulation', 'offline'],
-    status: 'coming-soon',
+    status: 'released',
     featured: false,
     tagline: 'Three hunts in the forest after dark.',
-    description: 'Hunt wild boar by their heat, foxes in the infrared lamp and red deer by moonlight. Three forest hunts, Story levels, timed challenges and Quiet Watch. Buy once for full access forever. Coming soon for Windows.',
+    description: 'Hunt wild boar by their heat, foxes in the infrared lamp and red deer by moonlight. Three forest hunts, Story levels, timed challenges and Quiet Watch. Buy once for full access forever. Out now for Windows.',
     intro: 'Wild boar push out of the trees into the clearing. A fox crosses the woodland ride. Red deer step onto a snowy meadow under the full moon. Settle into your seat with the right scope, watch what comes out and choose your shot. Chase a score in a ninety-second Night Shift, or take your time in Quiet Watch.',
     logo: '/Logos/NHFo.png',
     heroImage: '/screenshots/nhfo/hero.png',
@@ -1281,7 +1281,7 @@ const products = [
       ['08-choose-your-hunt.png', 'The genuine start screen with High seat, Woodland ride, Winter meadow and the forest practice range', 'Choose the high seat, the woodland ride or the winter meadow, then a Story level or a free-play mode.']
     ]),
     faq: [
-      { q: 'When can I get it?', a: 'Night Hunter: Forest is coming soon to Microsoft Store. This page will be updated when it is released.' },
+      { q: 'Where can I get it?', a: 'Night Hunter: Forest is available now from Microsoft Store for Windows.' },
       { q: 'What does one purchase include?', a: 'Full access forever to every hunt and mode, with free app updates. No subscription, ads or in-app purchases.' },
       { q: 'Can I play offline?', a: 'Yes. The complete game works offline, with no account or sign-in. Progress and scores stay on your PC.' },
       { q: 'Can I use a controller?', a: 'Yes. You can play with an Xbox controller, a mouse or a touchpad. The on-screen hints follow the controls you use.' },
@@ -1289,7 +1289,7 @@ const products = [
     ],
     relatedProducts: ['NHFa', 'KR', 'CWAI'],
     relatedUseCases: [],
-    lastmod: '2026-12-25'
+    lastmod: '2026-12-26'
   },
   {
     code: 'LDP',
@@ -1358,7 +1358,7 @@ const products = [
     ],
     relatedProducts: ['DSR', 'BFCI'],
     relatedUseCases: [],
-    lastmod: '2026-12-25'
+    lastmod: '2026-12-26'
   }
 ];
 
@@ -1368,6 +1368,6 @@ module.exports = products.map((product) => ({
     ...usdPrices[product.code],
     currency: 'USD',
     region: 'US',
-    verifiedOn: product.code === 'BFCI' ? '2026-12-15' : product.code === 'DSR' || product.code === 'NHFa' || product.code === 'LDP' || product.status === 'release-candidate' || product.status === 'coming-soon' ? null : '2026-08-08'
+    verifiedOn: product.code === 'NHFo' || product.code === 'BGV' ? '2026-12-26' : product.code === 'BFCI' ? '2026-12-15' : product.code === 'DSR' || product.code === 'NHFa' || product.code === 'LDP' || product.status === 'release-candidate' || product.status === 'coming-soon' ? null : '2026-08-08'
   }
 }));

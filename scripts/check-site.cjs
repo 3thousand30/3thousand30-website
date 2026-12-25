@@ -149,7 +149,7 @@ for (const product of products) {
   if (!titleSeparators.some((separator) => product.seoTitle.startsWith(officialTitle + separator))) fail(`${product.code}: SEO title must begin with the exact Store title.`);
   if (!/^\d+\.\d{2}$/.test(product.price?.current)) fail(`${product.code}: current US price is missing or malformed.`);
   if (!/^\d+\.\d{2}$/.test(product.price?.original)) fail(`${product.code}: original US price is missing or malformed.`);
-  const expectedDiscount = product.code === 'NHFo' || (product.status === 'release-candidate' && product.code !== 'BGV') ? 0 : 25;
+  const expectedDiscount = 25;
   if (product.price?.discountPercent !== expectedDiscount) fail(`${product.code}: expected a ${expectedDiscount}% Store discount.`);
   if (product.price?.currency !== 'USD' || product.price?.region !== 'US') fail(`${product.code}: price must identify the US Store and USD.`);
 
