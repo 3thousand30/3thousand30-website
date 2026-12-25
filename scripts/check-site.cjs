@@ -289,15 +289,15 @@ if (!productCards.includes('<span class="card-license"><i>//</i> buy once</span>
 const analytics = fs.readFileSync(path.join(root, 'cookie-banner.js'), 'utf8');
 for (const required of [
   "MEASUREMENT_ID = 'G-8N64KW0ELL'",
-  "TAG_MANAGER_ID = 'GTM-NZHRGSB4'",
+  "GOOGLE_ADS_ID = 'AW-18647123848'",
   "readConsent() !== 'granted'",
   "script.src = 'https://www.googletagmanager.com/gtag/js?id='",
-  "script.src = 'https://www.googletagmanager.com/gtm.js?id='",
+  "window.gtag('config', GOOGLE_ADS_ID",
   "window.gtag('config', MEASUREMENT_ID",
   "window.gtag('consent', 'update'",
   "AD_CONSENT_KEY = 'advertising_consent'",
   "AD_CONSENT_VERSION_KEY = 'advertising_consent_version'",
-  "AD_CONSENT_VERSION = 'google-microsoft-2026-12-22'",
+  "AD_CONSENT_VERSION = 'google-microsoft-clarity-2026-12-25'",
   "readAdvertisingConsent() === 'granted'",
   'ti: "343294288",enableAutoSpaTracking: true',
   "window.uetq.push('consent', 'default', { ad_storage: 'denied' })",
@@ -305,7 +305,7 @@ for (const required of [
   "action = 'microsoft_store_click'",
   "action = 'amazon_click'",
   'deleteAnalyticsCookies()',
-  "sendAnalyticsEvent('store_click'"
+  "if (url.hostname === 'apps.microsoft.com') return;"
 ]) {
   if (!analytics.includes(required)) fail(`cookie-banner.js: missing analytics safeguard ${required}.`);
 }

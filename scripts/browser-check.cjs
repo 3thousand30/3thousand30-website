@@ -124,7 +124,7 @@ async function auditAccessibility(page, label) {
   assert(btpText.includes('-25%'), 'BTP current Store discount is missing.');
   assert(!/6 August 2027|launch discount through/i.test(btpText), 'BTP contains an obsolete promotion end date.');
   assert(!/coming soon|certification|preparing for release/i.test(btpText), 'BTP contains pre-release wording.');
-  assert(await page.locator(`a[href="https://apps.microsoft.com/detail/9NS1L0DK0FQL"]`).count() >= 1, 'BTP Store product-identity link is missing.');
+  assert(await page.locator(`a[href="https://apps.microsoft.com/detail/9NS1L0DK0FQL?cid=web-btp"]`).count() >= 1, 'BTP Store product-identity link is missing.');
   const btpSchema = await page.locator('script[type="application/ld+json"]').first().evaluate((script) => JSON.parse(script.textContent));
   const btpSchemaNodes = btpSchema['@graph'] || [];
   const btpSoftware = btpSchemaNodes.find((node) => node['@type'] === 'SoftwareApplication');
@@ -169,7 +169,7 @@ async function auditAccessibility(page, label) {
     const body = await page.locator('body').textContent();
     assert(await page.locator('h1').textContent() === product.name, `${product.code} product heading is incorrect.`);
     assert(body.includes('$4.99') && !body.includes('-0%'), `${product.code} recommended price presentation is incorrect.`);
-    assert(await page.locator(`a[href="https://apps.microsoft.com/detail/${product.storeId}"]`).count() >= 1, `${product.code} Store ID link is missing.`);
+    assert(await page.locator(`a[href="https://apps.microsoft.com/detail/${product.storeId}?cid=web-${product.code.toLowerCase()}"]`).count() >= 1, `${product.code} Store ID link is missing.`);
     assert(body.includes('release candidate'), `${product.code} release-candidate disclosure is missing from the local page.`);
     const schema = await page.locator('script[type="application/ld+json"]').first().evaluate((script) => JSON.parse(script.textContent));
     const software = (schema['@graph'] || []).find((node) => node['@type'] === 'SoftwareApplication');

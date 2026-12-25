@@ -1,14 +1,14 @@
 (function () {
     var MEASUREMENT_ID = 'G-8N64KW0ELL';
-    var TAG_MANAGER_ID = 'GTM-NZHRGSB4';
+    var GOOGLE_ADS_ID = 'AW-18647123848';
     var CONSENT_KEY = 'cookie_consent';
     var AD_CONSENT_KEY = 'advertising_consent';
     var AD_CONSENT_VERSION_KEY = 'advertising_consent_version';
-    var AD_CONSENT_VERSION = 'google-microsoft-2026-12-22';
+    var AD_CONSENT_VERSION = 'google-microsoft-clarity-2026-12-25';
     var analyticsStarted = false;
     var analyticsDisabled = false;
     var uetStarted = false;
-    var tagManagerStarted = false;
+    var googleAdsStarted = false;
 
     function readConsent() {
         try {
@@ -71,21 +71,11 @@
         });
     }
 
-    function loadTagManager() {
-        if (tagManagerStarted || !canTrackAdvertising()) return;
-        tagManagerStarted = true;
-        defineGtag();
-
-        // Share the existing dataLayer and gtag('js') bootstrap with Analytics.
-        var script = document.createElement('script');
-        script.id = 'google-tag-manager';
-        script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(TAG_MANAGER_ID);
-        script.onerror = function () {
-            tagManagerStarted = false;
-            script.remove();
-        };
-        document.head.appendChild(script);
+    function loadGoogleAds() {
+        if (googleAdsStarted || !analyticsStarted || !canTrackAdvertising()) return;
+        googleAdsStarted = true;
+        // The Analytics gtag.js serves this second destination; no Tag Manager container.
+        window.gtag('config', GOOGLE_ADS_ID);
     }
 
     function getPageType() {
@@ -140,7 +130,7 @@
         return document.cookie.split(';').map(function (part) {
             return part.split('=')[0].trim();
         }).filter(function (name) {
-            return /^(_ga|_gid|_gat|_gcl_|_gac_)/.test(name) || /^_uet(?:vid|sid|msclkid)(?:_exp)?$/.test(name);
+            return /^(_ga|_gid|_gat|_gcl_|_gac_)/.test(name) || /^_uet(?:vid|sid|msclkid)(?:_exp)?$/.test(name) || /^_cl(?:ck|sk)$/.test(name);
         });
     }
 
@@ -174,9 +164,9 @@
     function grantConsent() {
         writeConsent('granted');
         analyticsDisabled = false;
-        if (analyticsStarted || tagManagerStarted) updateGoogleConsent();
+        if (analyticsStarted) updateGoogleConsent();
         loadAnalytics();
-        loadTagManager();
+        loadGoogleAds();
         if (uetStarted) window.uetq.push('consent', 'update', { ad_storage: 'granted' });
         loadUet();
         closeBanner();
@@ -187,7 +177,7 @@
         writeConsent('denied');
         analyticsDisabled = true;
 
-        if ((analyticsStarted || tagManagerStarted) && typeof window.gtag === 'function') {
+        if (analyticsStarted && typeof window.gtag === 'function') {
             window.gtag('consent', 'update', {
                 analytics_storage: 'denied',
                 ad_storage: 'denied',
@@ -219,6 +209,7 @@
         if (typeof window.gtag === 'function') {
             parameters = parameters || {};
             parameters.transport_type = 'beacon';
+            parameters.send_to = MEASUREMENT_ID;
             window.gtag('event', eventName, parameters);
         }
     }
@@ -273,6 +264,8 @@
 
             if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
             trackStoreLinkClick(url);
+            // GA4 creates ms_store_click from its own outbound click event; do not send a second one.
+            if (url.hostname === 'apps.microsoft.com') return;
 
             var sameOrigin = url.origin === window.location.origin;
             var path = url.pathname.toLowerCase();
@@ -289,9 +282,7 @@
                 return;
             }
 
-            if (url.hostname === 'apps.microsoft.com') {
-                sendAnalyticsEvent('store_click', parameters);
-            } else if (sameOrigin && /\/(batch[^/]*|key-rush)\.html$/.test(path)) {
+            if (sameOrigin && /\/(batch[^/]*|key-rush)\.html$/.test(path)) {
                 sendAnalyticsEvent('product_click', parameters);
             } else if (sameOrigin && (path === '/products/' || path.endsWith('/products/index.html'))) {
                 sendAnalyticsEvent('product_catalog_click', parameters);
@@ -317,7 +308,7 @@
         var consent = readConsent();
         if (consent === 'granted') {
             loadAnalytics();
-            loadTagManager();
+            loadGoogleAds();
             loadUet();
             if (readAdvertisingConsent() !== null) return;
         }
@@ -334,7 +325,7 @@
                 '<div class="border bg-black p-4 md:p-5 flex flex-col md:flex-row md:items-center gap-4" style="border-color: rgba(0,255,65,0.3);">' +
                     '<div class="flex-1">' +
                         '<span class="text-retro-green text-xs opacity-60 block mb-1">&gt; measurement_consent.prompt</span>' +
-                        '<p class="text-gray-400 text-xs leading-relaxed">We use Google Analytics for site usage, and Google Ads and Microsoft Advertising for ad measurement. We also measure clicks to Microsoft Store and Amazon. Accept to allow these tools and their cookies. Decline to use the site without them. <a href="/privacy.html" class="text-retro-amber hover:text-white transition-colors underline decoration-dotted underline-offset-2">privacy policy →</a></p>' +
+                        '<p class="text-gray-400 text-xs leading-relaxed">We use Google Analytics for site usage, Google Ads and Microsoft Advertising for ad measurement, and Microsoft Clarity to see how visitors interact with pages. We also measure clicks to Microsoft Store and Amazon. Accept to allow these tools and their cookies. Decline to use the site without them. <a href="/privacy.html" class="text-retro-amber hover:text-white transition-colors underline decoration-dotted underline-offset-2">privacy policy →</a></p>' +
                     '</div>' +
                     '<div class="flex gap-3 shrink-0">' +
                         '<button id="cookie-accept" class="border border-retro-green text-retro-green text-xs px-4 py-2 hover:bg-retro-green hover:text-black transition-colors duration-200">accept</button>' +
