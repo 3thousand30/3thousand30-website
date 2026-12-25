@@ -244,44 +244,60 @@ const products = [
     categories: ['music', 'video', 'social'],
     status: 'released',
     featured: true,
-    tagline: 'Make a background-music track for the video, podcast, product demo, or focus session in front of you.',
-    description: 'Create one background-music track at a time on Windows with your own AI provider, reusable music personas, editable job templates, in-app playback, and local MP3 or WAV output.',
-    intro: 'Background Music Generator with any AI keeps music creation focused on the project at hand. Choose the provider and model, start from a reusable direction for the job, shape the track, listen in the app, and keep the result on your PC.',
+    tagline: 'Turn text into original music for videos, podcasts, games, songwriting, and music practice.',
+    description: 'An AI music generator for Windows: make original background music with your own AI key, 29 sound kits, game and songwriting templates, a studio that shows every note, and exports to MIDI, MusicXML, and lyric timing.',
+    intro: 'Background Music Generator with any AI keeps music creation focused on the project at hand. Describe the track, pick a sound kit, and generate with the provider and model you choose. Then see the melody, harmony, and bass, export the notes to write lyrics or practice, and keep every track on your PC. Buy once, with no subscription.',
     logo: '/Logos/BMG.png',
+    heroImage: '/screenshots/bmg/hero.png',
+    heroImageAlt: 'Background Music Generator with any AI showing the studio, melody, harmony and bass, with buy-once access and separate AI provider costs',
+    trailer: {
+      src: '/videos/bmg/trailer.mp4',
+      poster: '/screenshots/bmg/hero.png',
+      title: 'Turn your ideas into music. See every note.'
+    },
     storeUrl: 'https://apps.microsoft.com/detail/9P6KHZWC9HNR',
     docsUrl: 'https://3thousand30.github.io/backgroundmusicgenerator-docs/',
     privacyLabel: 'BYO key · local outputs',
     privacyText: 'Your chosen provider receives the music-generation request. API keys are encrypted locally for your Windows account, and generated tracks are saved to your PC rather than a 3thousand30 cloud.',
     features: [
-      'Make one background-music track for a video, podcast, product demo, documentary, or focus session',
-      'Save named Music API Profiles for the providers and models you use',
-      'Reuse music personas to keep a familiar direction across recurring work',
-      'Start from editable templates for product demos, podcast intros, documentaries, focus content, and creator videos',
-      'Set duration, mood, genre, tempo, instruments, loop ending, format, and output folder',
-      'Add title, contributing artist, album, and track number to MP3 or WAV files',
-      'See generation progress, cancel in the app, and listen to the returned track before opening its local folder'
+      'Make original music for videos, podcasts, game cut-scenes and levels, songwriting, and music practice',
+      'Buy once with no app subscription: use your own AI key and pay your provider separately, for example about US$0.08 a song with Lyria 3 Pro',
+      'Choose from 29 sound kits or build your own band from more than 130 instruments, including soft wordless vocals',
+      'Start from editable templates for video, podcasts, game music, songwriting, and practice',
+      'See each track in the studio with its waveform, melody, harmony, and bass, then view the notes as a piano roll or sheet music',
+      'Export MIDI, MusicXML, and lyric timing (LRC, SRT) to write lyrics that fit the music',
+      'Make up to 3 takes of a brief, heart your favorites, and reuse any brief from Recent tracks',
+      'Save MP3 or WAV files with title, artist, and album details, locally on your PC'
     ],
     audiences: [
       'Video creators who need music that supports a voiceover or story',
       'Podcasters and small businesses making intros, demos, and spoken content',
+      'Indie game developers who need cut-scene, level, and menu music',
+      'Songwriters, musicians, and learners who want original music to write over and practice with',
       'Creators who want provider choice without another music-generation subscription'
     ],
     screenshotItems: screenshots('bmg', [
-      ['1.png', 'Background Music Generator music persona selection', 'Choose a reusable music direction.'],
-      ['2.png', 'Music API Profiles in Background Music Generator', 'Store multiple music API profiles.'],
-      ['3.png', 'Background Music Generator output controls', 'Tune the music for the job.'],
-      ['4.png', 'Completed track playback in Background Music Generator', 'Listen before you leave the app.'],
-      ['5.png', 'Instrument picker in Background Music Generator', 'Choose instruments for your track.'],
-      ['6.png', 'Generation progress and cancel control in Background Music Generator', 'Follow progress and cancel a generation.']
+      ["1.png", "The current BMG studio playing Playful Santoor Swing, with matching requested and returned lengths and coloured note lanes", "See your music: melody, harmony and bass."],
+      ["2.png", "BMG output controls including the length information button, tempo, format and track details", "Shape the track for the job."],
+      ["3.png", "BMG sound kits for game music and a choice of instruments", "29 sound kits, or build your own band."],
+      ["4.png", "Two genuine views of the BMG template picker, showing game and songwriting and practice templates", "Music for videos, podcasts, games and practice."],
+      ["5.png", "BMG piano roll with melody, harmony and bass notes following playback", "Follow every note as a piano roll."],
+      ["6.png", "BMG sheet music for melody and bass with a playback cursor", "Or read it as sheet music."],
+      ["7.png", "A liked track in BMG Recent tracks, ready to reopen or reuse", "Keep your favourites."],
+      ["8.png", "BMG Music API Profiles with an empty key field and the Get a key hint", "Your own AI key, set up in minutes."],
+      ["9.png", "Genuine BMG exports in File Explorer, including MIDI, MusicXML, LRC, SRT and timing files", "Export MIDI and lyric timing to write songs."]
     ]),
     faq: [
       { q: 'Does it include music-generation credits?', a: 'No. You bring your own provider key, choose the model, and pay the provider directly.' },
       { q: 'Can I listen before leaving the app?', a: 'Yes. When a provider returns a playable track, you can listen to it in the app and open the local output folder.' },
-      { q: 'Where are generated tracks saved?', a: 'Tracks are saved locally in the folder you choose. The default location is your Windows Music folder.' }
+      { q: 'Where are generated tracks saved?', a: 'Tracks are saved locally in the folder you choose. The default location is your Windows Music folder.' },
+      { q: 'Can I write lyrics or practice with the music?', a: 'Yes. Export notes saves MIDI, MusicXML, and lyric timing files, and Show notes displays the music as a piano roll or sheet music. The notes are worked out from the audio, so treat them as a close guide.' },
+      { q: 'Can I hear music made with it?', a: 'Yes. Moods, a 27-track instrumental album across nine emotions, was made with Background Music Generator and Lyria 3.5. Listen to it or download it free in the 3thousand30 Showcase.' },
+      { q: 'Can it make game music?', a: 'Yes. Game templates cover story and epic cut-scenes, exploration and battle levels, title menus, and retro chiptune, with WAV output and a loop setting.' }
     ],
     relatedProducts: ['BGT', 'BGI', 'BT'],
-    relatedUseCases: [],
-    lastmod: '2026-11-04'
+    relatedUseCases: ['prepare-a-narration-video-script-and-background-music', 'make-game-music-for-cut-scenes-and-levels', 'write-and-practice-new-songs-over-original-music'],
+    lastmod: '2026-12-25'
   },
   {
     code: 'BT',

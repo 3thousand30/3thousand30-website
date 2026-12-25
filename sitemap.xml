@@ -95,7 +95,7 @@
 
   <url>
     <loc>https://3thousand30.com/background-music-generator.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -261,6 +261,20 @@
     <priority>0.8</priority>
   </url>
 
+
+  <url>
+    <loc>https://3thousand30.com/use-cases/write-and-practice-new-songs-over-original-music.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://3thousand30.com/use-cases/make-game-music-for-cut-scenes-and-levels.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 
   <url>
     <loc>https://3thousand30.com/use-cases/organize-project-folders-with-colors-and-icons.html</loc>
@@ -523,7 +537,7 @@
 
   <url>
     <loc>https://3thousand30.com/use-cases/prepare-a-narration-video-script-and-background-music.html</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

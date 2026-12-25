@@ -16,6 +16,68 @@ function useCase(data) {
 
 module.exports = [
   useCase({
+    id: 44,
+    slug: 'write-and-practice-new-songs-over-original-music',
+    title: 'Write and Practice New Songs Over Original Music',
+    shortTitle: 'Songwriting and practice tracks',
+    category: 'social',
+    categoryLabel: 'Video & audio creation',
+    summary: 'Make an original instrumental, export its notes and timing, then write lyrics over it yourself or with an AI assistant, or use it to practice singing, piano, and other instruments.',
+    scenario: 'You want to write a song or practice an instrument, but the backing tracks you find are the same copyright-free loops everyone else uses, in the wrong key, tempo, or mood. Instead, you make a new instrumental for this idea, then use its notes, sections, and timing as the frame for your lyrics or your practice session.',
+    outcome: 'An original instrumental saved on your PC, with MIDI, MusicXML, and lyric timing files (LRC and SRT) beside it, ready for writing lyrics, singing over, playing along, or practicing from the notes.',
+    products: ['BMG'],
+    inputs: ['A song idea, theme, or practice goal in one sentence', 'A rough mood, tempo, and key feeling, such as hopeful at a relaxed walking pace', 'The instrument or voice you will practice with', 'A project folder for the track, its notes, and your lyric drafts', 'Optional: an AI assistant you already use for lyric writing'],
+    steps: [
+      { title: 'Pick a songwriting or practice template', body: 'In Background Music Generator with any AI, open the Songwriting & practice group. Songwriting Bed gives clear repeating parts with room for a voice. Sing-along Backing keeps steady chords with no lead melody. Piano Practice makes a simple, slow solo piano piece. Jam Track loops a chord groove to improvise over.' },
+      { title: 'Describe the song you want to write', body: 'Write a short brief about the feeling and story of the song, then adjust tempo, length, and instruments. Choose a sound kit or build your own band. Keep vocals off: the space is for your own voice or instrument. Choose 2 or 3 takes if you want versions to compare.' },
+      { title: 'Listen and read the structure', body: 'Each track opens in the studio with its waveform and its melody, harmony, and bass lanes, plus tempo, key, and sections such as Part A, Part B, and Part A2. Parts that share a letter sound alike, which makes them natural places for a repeated chorus or refrain.' },
+      { title: 'Export the notes and timing', body: 'Choose Export notes. BMG saves MIDI, MusicXML, LRC, SRT, a timing sheet, and a JSON file in a folder next to the track. The lyric timing suggests one line for each melody phrase, with a syllable count, so lines fit the music.' },
+      { title: 'Write the lyrics yourself or with AI', body: 'Write lines into the timing sheet by hand, or give the exported details to an AI assistant and ask for lyrics that match the sections, line counts, and syllables. Sing the draft over the track, then edit any line that feels rushed or empty.' },
+      { title: 'Practice and develop the song', body: 'Use Show notes to follow the music as a piano roll or sheet music while it plays. Play along on piano or another instrument, open the MIDI in your music software to change the key or arrangement, and heart the versions you want to keep in Recent tracks.' }
+    ],
+    review: ['Does each lyric line fit the phrase length and stress when sung aloud?', 'Do the repeated parts carry the chorus or refrain you intended?', 'Is the tempo comfortable for the voice or instrument you are practicing with?', 'Have you checked the notes by ear, since they are worked out from the audio?', 'Do the chosen provider\'s commercial-use terms fit how you plan to release the song?'],
+    limitation: 'BMG makes instrumental music and works out its notes by listening to the audio, so the sheet music and MIDI are a close guide rather than an exact score. It does not write or sing lyrics itself; you write them, by hand or with the AI assistant you choose.',
+    privacy: 'The music brief is sent only to the music provider you choose. Note reading and exports happen on your PC with no upload and no credits used. API keys are stored locally for the Windows account rather than in a 3thousand30 cloud.',
+    relatedUseCases: ['make-game-music-for-cut-scenes-and-levels', 'prepare-a-narration-video-script-and-background-music'],
+    faq: [
+      { q: 'Does Background Music Generator write the lyrics?', a: 'No. It makes the instrumental and exports its notes, sections, and lyric timing. You write the lyrics yourself or with an AI assistant, using those details as the frame.' },
+      { q: 'Can I use it for piano practice?', a: 'Yes. The Piano Practice template makes a simple, slow solo piano piece. Show notes displays it as a piano roll or sheet music that follows the music as it plays. Check the notes by ear, as they are worked out from the audio.' },
+      { q: 'Which files does Export notes create?', a: 'MIDI, MusicXML, LRC, SRT, a timing sheet, and a JSON file, saved in a folder named after the track, next to the audio file.' }
+    ],
+    lastmod: '2026-12-25'
+  }),
+  useCase({
+    id: 43,
+    slug: 'make-game-music-for-cut-scenes-and-levels',
+    title: 'Make Game Music for Cut-scenes and Levels',
+    shortTitle: 'Game cut-scene and level music',
+    category: 'social',
+    categoryLabel: 'Video & audio creation',
+    summary: 'Create original music for game cut-scenes, exploration levels, battles, and title menus, with loop-ready WAV files saved on your PC.',
+    scenario: 'You are building an indie game and need music for a story cut-scene, a calm exploration level, a battle, and the title menu. Stock tracks rarely match your world, and commissioning every piece is out of reach. You want original music shaped for each moment, ready to drop into your game engine.',
+    outcome: 'A set of original WAV tracks: cut-scene music with a clear start, build, and ending, plus level and menu music made to loop, each with its tempo, key, and sections visible in the studio.',
+    products: ['BMG'],
+    inputs: ['A list of the moments that need music: cut-scenes, levels, battles, menus', 'The mood and setting of each moment, such as a tense cave or a cozy village', 'The rough length of each cut-scene and whether each level track must loop', 'The audio format your game engine prefers', 'A project folder for music versions and notes'],
+    steps: [
+      { title: 'List each moment and its job', body: 'Write one line for every place that needs music: what the player sees, how it should feel, and whether the track plays once (a cut-scene) or loops (a level, battle, or menu). This list becomes your briefs.' },
+      { title: 'Start from a game template', body: 'In Background Music Generator with any AI, open Game cut-scenes or Game background music. Story and Epic Reveal shape a cut-scene with a beginning, a build, and an ending. Exploration, Battle, Title & Menu, and Retro are set to loop. Game templates default to WAV.' },
+      { title: 'Shape the sound of your world', body: 'Describe the scene in the brief, then pick a sound kit such as Epic Battle, Explorer, Haunted Halls, Fantasy Tavern, or Arcade, or build your own band from more than 130 instruments. Set the length and tempo to match the scene.' },
+      { title: 'Generate takes and audition in context', body: 'Choose 2 or 3 takes to compare versions. Each track opens in the studio with its waveform, note lanes, tempo, key, and sections. Play it against gameplay footage or the cut-scene, and heart the takes that fit.' },
+      { title: 'Check loops and endings', body: 'For level and menu music, listen across the loop point in your engine or audio editor. For cut-scenes, check that the ending lands where the scene ends. Regenerate or adjust the brief where a loop jumps or an ending runs long.' },
+      { title: 'Organize the approved tracks', body: 'Name the chosen files by scene, add title and album details in Track details, and keep the brief and settings in Recent tracks so you can make matching music later. Export notes if you want MIDI to rework a theme.' }
+    ],
+    review: ['Does each loop repeat without an audible jump?', 'Does each cut-scene track end where the scene ends?', 'Do the tracks sit under sound effects and dialogue at game volume?', 'Do the tracks across levels feel like they belong to the same game?', 'Do the chosen provider\'s commercial-use terms fit releasing the game?'],
+    limitation: 'Background Music Generator makes the music tracks; it does not add them to your game, mix them with sound effects, or guarantee a seamless loop. Loop quality and returned length depend on the provider and model, so check each file in your engine before release.',
+    privacy: 'The music brief is sent only to the music provider you choose. Tracks are saved locally in the folder you select, and API keys are stored locally for the Windows account rather than in a 3thousand30 cloud.',
+    relatedUseCases: ['write-and-practice-new-songs-over-original-music', 'prepare-a-narration-video-script-and-background-music'],
+    faq: [
+      { q: 'Can it make music that loops in a game?', a: 'Yes, the level, battle, menu, and retro templates ask for music made to loop and default to WAV. Loop quality depends on the provider and model, so check each loop point in your engine.' },
+      { q: 'Does it make sound effects?', a: 'No. It makes music for cut-scenes and backgrounds, not sound effects.' },
+      { q: 'Can I keep a consistent style across a game?', a: 'Yes. Use the same music persona and sound kit for related tracks, and reuse a brief and its settings from Recent tracks when you need matching music later.' }
+    ],
+    lastmod: '2026-12-25'
+  }),
+  useCase({
     id: 42,
     slug: 'organize-project-folders-with-colors-and-icons',
     title: 'Organize Project Folders With Colors and Icons',
@@ -1089,22 +1151,23 @@ module.exports = [
     steps: [
       { title: 'Define the cut before writing the script', body: 'Decide what the viewer should understand or feel by the end, then outline the opening hook, key beats, call to action, and any planned pauses. A narration script is written for breath, emphasis, and pictures—not for a page.' },
       { title: 'Draft and approve the narration', body: 'Use Batch Generate Text with any AI to explore a few structured script directions from your source material. Choose one, fact-check every claim, and read it aloud at a natural pace before treating its duration as real.' },
-      { title: 'Turn the cut into a music brief', body: 'In Background Music Generator with any AI, choose a reusable music persona and a template suited to the job, then describe the role the track should play. State that it is background music, whether vocals are unwanted, where narration needs space, and how the energy should move.' },
-      { title: 'Set the track controls for this edit', body: 'Use the Output controls to set the target duration, mood, genre, tempo, instruments, loop-friendly ending, and MP3 or WAV format. These current-track settings take priority over the template defaults, while the template direction and rules still guide the request.' },
-      { title: 'Generate and audition against spoken words', body: 'Listen to each returned track beside a rough narration recording, not in isolation. Reject music that crowds consonants, competes with the hook, changes mood at the wrong moment, or leaves an unusable ending. For Moods, candidates were reviewed and some regenerated for clearer emotion, continuity and endings.' },
-      { title: 'Package the approved assets for the edit', body: 'Save the final script, chosen track, provider/model note, actual returned duration, and any fade or loop instruction in one project folder. Record narration and assemble the visuals in your preferred video editor; these apps prepare the audio assets, not the finished video.' }
+      { title: 'Turn the cut into a music brief', body: 'In Background Music Generator with any AI, choose a reusable music persona and a template suited to the job, then describe the role the track should play. State that it is background music, whether vocals are unwanted, where narration needs space, and how the energy should move. Pick a sound kit such as Calm Focus or Chamber Story, or build your own band from more than 130 instruments.' },
+      { title: 'Set the track controls for this edit', body: 'Use the Output controls to set the target duration, mood, genre, tempo, instruments, loop-friendly ending, and MP3 or WAV format. These current-track settings take priority over the template defaults, while the template direction and rules still guide the request. Choose 2 or 3 takes to get versions to compare; each take is a separate provider request.' },
+      { title: 'Generate and audition against spoken words', body: 'Each track opens in the studio with its waveform, its melody, harmony and bass lanes, its sections with bar numbers, and the requested and returned length side by side. Listen beside a rough narration recording, not in isolation. Switch between takes, heart the ones worth keeping, and reject music that crowds consonants, competes with the hook, changes mood at the wrong moment, or leaves an unusable ending. For Moods, candidates were reviewed and some regenerated for clearer emotion, continuity and endings.' },
+      { title: 'Package the approved assets for the edit', body: 'Save the final script, chosen track, provider/model note, actual returned duration, and any fade or loop instruction in one project folder. Export notes adds a timing sheet of sections, bars and beats for cutting pictures to the music. Record narration and assemble the visuals in your preferred video editor; these apps prepare the audio assets, not the finished video.' }
     ],
     review: ['Are every factual claim, name, and call to action in the script checked against a source?', 'Does the read-aloud duration fit the planned cut with room for pauses?', 'Does the music leave the narration intelligible at the intended listening level?', 'Is the returned track duration and ending usable rather than merely the requested setting?', 'Do the chosen provider’s current commercial-use terms fit the planned publication?'],
     limitation: 'This workflow prepares the script and music assets; it does not record the narration, clear rights, mix the final audio, or assemble a finished video. Music providers can also return a duration or structure that differs from the request, so the actual file must be checked before editing around it.',
     privacy: 'The script material and music brief are sent only to the external AI providers you choose. Batch Generate Text and Background Music Generator save their outputs locally; API keys are stored locally for the Windows account rather than in a 3thousand30 cloud.',
     proofLinks: [{ label: 'Listen to or download Moods, the 27-track album', url: '/showcase/moods/' }],
     relatedWorks: ['moods'],
-    relatedUseCases: ['mass-create-social-media-content', 'batch-create-images-for-social-media', 'generate-product-descriptions-from-csv-with-ai'],
+    relatedUseCases: ['make-game-music-for-cut-scenes-and-levels', 'write-and-practice-new-songs-over-original-music', 'mass-create-social-media-content', 'batch-create-images-for-social-media'],
     faq: [
       { q: 'Does Background Music Generator create the narration or the video?', a: 'No. It creates the background-music track. Record or create the narration and assemble the video in the tools you choose.' },
+      { q: 'Can I compare several versions of the same brief?', a: 'Yes. Choose 2 or 3 takes before generating. Each take is a separate request to your provider and uses its own credits. Heart the takes you like to find them later in Recent tracks.' },
       { q: 'Will the generated music always match the requested duration?', a: 'No. Provider and model behaviour varies. Use the requested duration as a direction, then check the actual returned track before timing the final edit.' }
     ],
-    lastmod: '2026-11-05'
+    lastmod: '2026-12-24'
   }),
   useCase({
     id: 37,
