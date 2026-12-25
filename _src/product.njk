@@ -179,6 +179,23 @@ eleventyComputed:
     </div>
   </div>
 </section>
+{% endif %}{% if product.relatedWorks.length %}
+<section id="made-work" class="site-shell scroll-mt-24 pt-12 sm:pt-16" aria-labelledby="made-work-title">
+  <p class="eyebrow mb-3">finished_work</p>
+  <h2 id="made-work-title" class="section-heading">Made with this app</h2>
+  <div class="mt-6 grid gap-4 lg:grid-cols-2">
+    {% for work in works | filterWorksBySlugs(product.relatedWorks) %}{% set link = work.links[0] %}
+    <a href="{% if link.internal %}{{ link.url }}{% else %}/showcase/?focus={{ work.slug }}{% endif %}" class="panel group flex items-center gap-5 p-4 transition-colors hover:border-retro-green" data-analytics-event="works_click" data-analytics-name="{{ work.title }} from {{ product.name }}">
+      <img src="{{ work.thumb or work.image }}" alt="{{ work.imageAlt }}" class="h-20 w-20 shrink-0 object-contain" width="80" height="80" loading="lazy" decoding="async">
+      <div class="min-w-0">
+        <p class="text-[11px] leading-5 text-gray-500">{{ work.type }}</p>
+        <h3 class="mt-1 text-sm font-normal leading-6 text-white group-hover:text-retro-green">{{ work.title }}</h3>
+        <span class="mt-1 inline-block text-link text-xs">{% if link.internal %}{{ link.label }}{% else %}view in Showcase{% endif %} →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
 {% endif %}
 
 <section class="site-shell grid gap-6 py-12 sm:py-16 lg:grid-cols-2">

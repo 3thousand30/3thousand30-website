@@ -184,9 +184,10 @@ const products = [
       { q: 'Where are outputs stored?', a: 'Generated Markdown or text files are saved to the folder you choose on your Windows PC.' },
       { q: 'Is the whole workflow offline?', a: 'The app and saved outputs are local. Generation requires a connection to the external AI provider you selected.' }
     ],
+    relatedWorks: ['milo-goes-to-school'],
     relatedProducts: ['BGI', 'BT', 'BTP'],
     relatedUseCases: ['generate-product-descriptions-from-csv-with-ai', 'mass-create-social-media-content', 'create-short-stories-for-teaching', 'create-a-poetry-book', 'create-song-lyrics-for-inspiration'],
-    lastmod: '2026-08-08'
+    lastmod: '2026-12-25'
   },
   {
     code: 'BGI',
@@ -228,9 +229,10 @@ const products = [
       { q: 'Can it keep a whole series consistent?', a: 'Visual personas, styles, references, and reusable templates help, but you should still generate alternatives and review the set carefully.' },
       { q: 'Where are the generated images saved?', a: 'The files are saved locally in the output folder you choose.' }
     ],
+    relatedWorks: ['people-places-perspective'],
     relatedProducts: ['BGT', 'BEI', 'BRI'],
     relatedUseCases: ['create-a-photobook-with-ai-for-gifting', 'batch-create-images-for-social-media', 'create-a-colouring-book-for-children', 'create-posters-to-print-or-sell'],
-    lastmod: '2026-08-08'
+    lastmod: '2026-12-25'
   },
   {
     code: 'BMG',
@@ -297,6 +299,7 @@ const products = [
       { q: 'Can I hear music made with it?', a: 'Yes. Moods, a 27-track instrumental album across nine emotions, was made with Background Music Generator and Lyria 3.5. Listen to it or download it free in the 3thousand30 Showcase.' },
       { q: 'Can it make game music?', a: 'Yes. Game templates cover story and epic cut-scenes, exploration and battle levels, title menus, and retro chiptune, with WAV output and a loop setting.' }
     ],
+    relatedWorks: ['moods'],
     relatedProducts: ['BGT', 'BGI', 'BT'],
     relatedUseCases: ['prepare-a-narration-video-script-and-background-music', 'make-game-music-for-cut-scenes-and-levels', 'write-and-practice-new-songs-over-original-music'],
     lastmod: '2026-12-25'
@@ -334,9 +337,10 @@ const products = [
       { q: 'Does translation still need review?', a: 'Yes. Names, tone, formatting, terminology, and culturally sensitive wording need human review before publication.' },
       { q: 'Does 3thousand30 store my documents?', a: 'No. The selected AI provider receives the translation request; 3thousand30 does not add another cloud-storage layer.' }
     ],
+    relatedWorks: ['milo-goes-to-school'],
     relatedProducts: ['BGT', 'BTP', 'BMP'],
     relatedUseCases: ['translate-multiple-documents-with-ai', 'publish-content-in-different-languages', 'translate-a-book-for-new-markets'],
-    lastmod: '2026-08-08'
+    lastmod: '2026-12-25'
   },
   {
     code: 'BFO',
@@ -408,9 +412,10 @@ const products = [
       { q: 'Is it only for AI images?', a: 'No. It can prepare ordinary photos and digital artwork as well.' },
       { q: 'Does it upload images?', a: 'No. Processing is local.' }
     ],
+    relatedWorks: ['people-places-perspective'],
     relatedProducts: ['BGI', 'BRI', 'BTP'],
     relatedUseCases: ['upscale-a-folder-of-images-offline', 'enhance-images-for-printing', 'create-a-photobook-with-ai-for-gifting', 'create-posters-to-print-or-sell'],
-    lastmod: '2026-08-08'
+    lastmod: '2026-12-25'
   },
   {
     code: 'BRI',
@@ -696,9 +701,10 @@ const products = [
       { q: 'Can it add page numbers?', a: 'Yes. You can add fresh continuous page numbers across the merged output.' },
       { q: 'Are PDFs uploaded?', a: 'No. The merge runs locally.' }
     ],
+    relatedWorks: ['milo-goes-to-school', 'people-places-perspective'],
     relatedProducts: ['BSP', 'BTP', 'BT'],
     relatedUseCases: ['combine-markdown-chapters-into-one-book-pdf', 'merge-pdfs-without-using-the-internet', 'create-a-poetry-book', 'translate-a-book-for-new-markets'],
-    lastmod: '2026-08-08'
+    lastmod: '2026-12-25'
   },
   {
     code: 'BSP',
@@ -771,9 +777,10 @@ const products = [
       { q: 'Can it combine a whole folder?', a: 'Yes. Combined mode processes supported files in filename order and can add page numbers.' },
       { q: 'Does it need an AI service?', a: 'No. PDF conversion is local and does not require an AI provider.' }
     ],
+    relatedWorks: ['milo-goes-to-school', 'people-places-perspective'],
     relatedProducts: ['BMP', 'BSP', 'BGT'],
     relatedUseCases: ['convert-markdown-files-to-pdf-in-bulk', 'combine-markdown-chapters-into-one-book-pdf', 'batch-create-pdfs-from-text', 'create-a-colouring-book-for-children', 'create-a-poetry-book', 'create-short-stories-for-teaching'],
-    lastmod: '2026-08-09'
+    lastmod: '2026-12-25'
   },
   {
     code: 'BCP',

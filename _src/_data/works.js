@@ -4,6 +4,7 @@ module.exports = [
     title: 'Moods',
     type: 'Instrumental album · 27 tracks',
     image: '/works/moods-cover.png',
+    thumb: '/works/moods-cover-small.webp',
     imageAlt: 'Moods album cover',
     description: 'Nine emotions, 27 instrumental tracks. Background music for stories, videos and creative projects.',
     madeWith: ['BMG'],
