@@ -82,7 +82,19 @@
           { "@type": "ListItem", "position": 2, "name": {% if product.type == "game" %}"Games"{% elif product.type == "desktop" %}"Desktop"{% else %}"Products"{% endif %}, "item": {% if product.type == "game" %}"https://3thousand30.com/games/"{% elif product.type == "desktop" %}"https://3thousand30.com/desktop/"{% else %}"https://3thousand30.com/products/"{% endif %} },
           { "@type": "ListItem", "position": 3, "name": {{ product.name | json | safe }}, "item": {{ (site.url + product.url) | json | safe }} }
         ]
-      }{% if product.faq.length %},
+      }{% if product.trailer %},
+      {
+        "@type": "VideoObject",
+        "@id": {{ (site.url + product.url + "#trailer") | json | safe }},
+        "name": {{ (product.name + " trailer: " + product.trailer.title) | json | safe }},
+        "description": {{ product.description | json | safe }},
+        "thumbnailUrl": {{ (site.url + product.trailer.poster) | json | safe }},
+        "uploadDate": {{ product.trailer.uploadDate | json | safe }},
+        "duration": {{ product.trailer.duration | json | safe }},
+        "contentUrl": {{ (site.url + product.trailer.src) | json | safe }},
+        "about": { "@id": {{ (site.url + product.url + "#software") | json | safe }} },
+        "publisher": { "@id": "https://3thousand30.com/#organization" }
+      }{% endif %}{% if product.faq.length %},
       {
         "@type": "FAQPage",
         "mainEntity": [{% for item in product.faq %}{
@@ -144,7 +156,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/tailwind.min.css">
+  {% if pageType == 'product' and product.trailer %}<link rel="preload" as="image" href="{{ product.trailer.poster }}" fetchpriority="high">
+  {% endif %}<link rel="stylesheet" href="/tailwind.min.css">
 </head>
 <body class="min-h-screen overflow-x-hidden bg-black font-mono text-white antialiased" data-page-type="{{ analyticsPageType or pageType or 'page' }}">
   <a href="#main-content" class="fixed left-4 top-4 z-[70] -translate-y-24 bg-retro-green px-4 py-3 text-xs font-semibold text-black transition-transform focus:translate-y-0">skip to content</a>

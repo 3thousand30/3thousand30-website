@@ -84,6 +84,18 @@
         ]
       },
       {
+        "@type": "VideoObject",
+        "@id": "https://3thousand30.com/night-hunter-farm.html#trailer",
+        "name": "Night Hunter: Farm trailer: Rats, mice and wild boar after dark",
+        "description": "Clear rats, mice and wild boar from a farm at night. Each job has its own gear: air rifle and night-vision scope, air pistol and goggles, rifle and thermal scope. Story levels, timed modes and local top tens. Offline.",
+        "thumbnailUrl": "https://3thousand30.com/videos/nhfa/poster.png",
+        "uploadDate": "2026-12-18T00:00:00Z",
+        "duration": "PT30S",
+        "contentUrl": "https://3thousand30.com/videos/nhfa/trailer.mp4",
+        "about": { "@id": "https://3thousand30.com/night-hunter-farm.html#software" },
+        "publisher": { "@id": "https://3thousand30.com/#organization" }
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [{
           "@type": "Question",
@@ -111,6 +123,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="preload" as="image" href="/videos/nhfa/poster.png" fetchpriority="high">
   <link rel="stylesheet" href="/tailwind.min.css">
 </head>
 <body class="min-h-screen overflow-x-hidden bg-black font-mono text-white antialiased" data-page-type="product">
@@ -167,7 +180,7 @@
     <span class="text-gray-400">Night Hunter: Farm</span>
   </nav>
 
-  <div class="grid gap-10 lg:grid-cols-[1fr_360px] lg:items-start">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-10">
     <div>
       <div class="mb-6 flex flex-wrap gap-2">
         <span class="tag text-retro-amber">buy once</span>
@@ -175,20 +188,33 @@
         <span class="tag">Windows</span>
 
       </div>
-      <h1 class="max-w-4xl text-4xl font-light leading-tight text-white sm:text-6xl">Night Hunter: Farm</h1>
-      <p class="mt-6 max-w-3xl text-lg leading-8 text-retro-green">Rats, mice and wild boar after dark.</p>
-      <p class="mt-5 max-w-3xl text-sm leading-7 text-gray-400">When the lights go out on the farm, the night shift starts. Rats come out round the grain barn, mice creep across the farmhouse kitchen, and wild boar push out of the wood to root up the field. Take your place with the right gear for each job, wait for the right moment, steady your aim and take the shot.</p>
+      <h1 class="text-4xl font-light leading-tight text-white sm:text-5xl">Night Hunter: Farm</h1>
+      <p class="mt-5 text-lg leading-8 text-retro-green">Rats, mice and wild boar after dark.</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="https://apps.microsoft.com/detail/9NWQFGC2VS2J?cid=web-nhfa" target="_blank" rel="noopener" class="button-primary" data-analytics-event="store_click" data-analytics-name="Night Hunter: Farm Microsoft Store">Microsoft Store →</a>
         <a href="https://3thousand30.github.io/nighthunterfarm-docs/" target="_blank" rel="noopener" class="button-secondary" data-analytics-event="outbound_click" data-analytics-name="Night Hunter: Farm documentation">documentation</a>
-        <a href="#trailer" class="button-secondary">watch trailer</a>
       </div>
     </div>
 
-    <aside class="panel-green p-6 reveal-item" data-reveal aria-label="Product facts">
-      <img src="/Logos/NHFa.png" alt="Night Hunter: Farm logo" class="h-24 w-24 rounded-2xl object-cover" width="96" height="96">
-      <dl class="mt-6 space-y-5 text-xs">
-        <div class="border-b border-white/10 pb-4">
+    <div id="trailer" class="scroll-mt-24">
+      <div class="panel-green overflow-hidden">
+        <video controls playsinline preload="none" poster="/videos/nhfa/poster.png" width="1920" height="1080" class="block h-auto w-full" aria-labelledby="trailer-title">
+          <source src="/videos/nhfa/trailer.mp4" type="video/mp4">
+          <track kind="captions" src="/videos/nhfa/captions.vtt" srclang="en" label="English" default>
+          <a href="/videos/nhfa/trailer.mp4">Watch the Night Hunter: Farm trailer</a>.
+        </video>
+      </div>
+      <h2 id="trailer-title" class="mt-3 text-xs leading-5 text-gray-400"><span class="text-retro-green">trailer</span> · Rats, mice and wild boar after dark</h2>
+    </div>
+  </div>
+
+  <p class="mt-10 max-w-4xl text-sm leading-7 text-gray-400">When the lights go out on the farm, the night shift starts. Rats come out round the grain barn, mice creep across the farmhouse kitchen, and wild boar push out of the wood to root up the field. Take your place with the right gear for each job, wait for the right moment, steady your aim and take the shot.</p>
+
+  <aside class="panel-green mt-8 p-6" aria-label="Product facts">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+      <img src="/Logos/NHFa.png" alt="Night Hunter: Farm logo" class="h-24 w-24 shrink-0 rounded-2xl object-cover" width="96" height="96">
+      <dl class="grid flex-1 gap-6 text-xs md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto]">
+        <div>
           <dt class="text-gray-600">US Store price · buy once</dt>
           <dd class="mt-2 flex flex-wrap items-baseline gap-3">
             <strong class="text-2xl font-normal text-retro-green">$3.74</strong>
@@ -199,24 +225,20 @@
           </dd>
           <dd class="mt-2 leading-5 text-gray-600">USD price shown; Microsoft Store applies regional pricing.</dd>
         </div>
-        <div class="border-b border-white/10 pb-4">
+        <div>
           <dt class="text-gray-600">privacy boundary</dt>
-          <dd class="mt-1 text-retro-green">Offline · local scores</dd>
+          <dd class="mt-2 text-retro-green">Offline · local scores</dd>
         </div>
         <div>
           <dt class="text-gray-600">product code</dt>
-          <dd class="mt-1 text-white">NHFa</dd>
+          <dd class="mt-2 text-white">NHFa</dd>
         </div>
       </dl>
-    </aside>
-  </div>
+    </div>
+  </aside>
+
 </section>
 
-<section class="site-shell pb-4" aria-label="Night Hunter: Farm artwork">
-  <figure class="panel overflow-hidden">
-    <img src="/screenshots/nhfa/hero.png" alt="Night Hunter: Farm icon and title beside two scope views: a rat through the night-vision scope and a wild boar through the thermal scope" width="1920" height="1080" class="h-auto w-full" decoding="async" fetchpriority="high">
-  </figure>
-</section>
 <section class="site-shell py-12 sm:py-16">
   <div class="mb-8">
     <p class="eyebrow mb-3">what_it_does</p>
@@ -257,18 +279,10 @@
   </div>
 </section>
 
-<section id="trailer" class="site-shell scroll-mt-24 pb-12 sm:pb-16" aria-labelledby="trailer-title">
-  <div class="mb-8">
-    <p class="eyebrow mb-3">watch_the_trailer</p>
-    <h2 id="trailer-title" class="section-heading">Rats, mice and wild boar after dark</h2>
-  </div>
-  <div class="panel overflow-hidden">
-    <video controls playsinline preload="none" poster="/videos/nhfa/poster.png" width="1920" height="1080" class="block h-auto w-full" aria-labelledby="trailer-title">
-      <source src="/videos/nhfa/trailer.mp4" type="video/mp4">
-      <track kind="captions" src="/videos/nhfa/captions.vtt" srclang="en" label="English" default>
-      <a href="/videos/nhfa/trailer.mp4">Watch the Night Hunter: Farm trailer</a>.
-    </video>
-  </div>
+<section class="site-shell pb-12 sm:pb-16" aria-label="Night Hunter: Farm artwork">
+  <figure class="panel overflow-hidden">
+    <img src="/screenshots/nhfa/hero.png" alt="Night Hunter: Farm icon and title beside two scope views: a rat through the night-vision scope and a wild boar through the thermal scope" width="1920" height="1080" class="h-auto w-full" loading="lazy" decoding="async">
+  </figure>
 </section>
 
 

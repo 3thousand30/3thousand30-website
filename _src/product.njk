@@ -33,7 +33,63 @@ eleventyComputed:
     <span class="text-gray-400">{{ product.shortName }}</span>
   </nav>
 
-  <div class="grid gap-10 lg:grid-cols-[1fr_360px] lg:items-start">
+  {% if product.trailer %}  <div class="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-10">
+    <div>
+      <div class="mb-6 flex flex-wrap gap-2">
+        <span class="tag text-retro-amber">buy once</span>
+        <span class="tag">{{ product.typeLabel }}</span>
+        <span class="tag">Windows</span>
+        {% if product.status == 'release-candidate' %}<span class="tag">release candidate</span>{% elif product.status == 'coming-soon' %}<span class="tag text-retro-amber">Coming soon</span>{% endif %}
+      </div>
+      <h1 class="text-4xl font-light leading-tight text-white sm:text-5xl">{{ product.name }}</h1>
+      <p class="mt-5 text-lg leading-8 text-retro-green">{{ product.tagline }}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        {% if product.status == 'coming-soon' %}<span class="tag text-retro-amber self-center">Coming soon to Microsoft Store</span>{% else %}<a href="{{ product.storeUrl }}?cid=web-{{ product.code | lower }}" target="_blank" rel="noopener" class="button-primary" data-analytics-event="store_click" data-analytics-name="{{ product.name }} Microsoft Store">Microsoft Store →</a>{% endif %}
+        {% if product.docsUrl %}<a href="{{ product.docsUrl }}" target="_blank" rel="noopener" class="button-secondary" data-analytics-event="outbound_click" data-analytics-name="{{ product.name }} documentation">documentation</a>{% endif %}
+      </div>
+    </div>
+
+    <div id="trailer" class="scroll-mt-24">
+      <div class="panel-green overflow-hidden">
+        <video controls playsinline preload="none" poster="{{ product.trailer.poster }}" width="1920" height="1080" class="block h-auto w-full" aria-labelledby="trailer-title">
+          <source src="{{ product.trailer.src }}" type="video/mp4">
+          {% if product.trailer.captions %}<track kind="captions" src="{{ product.trailer.captions }}" srclang="en" label="English" default>{% endif %}
+          <a href="{{ product.trailer.src }}">Watch the {{ product.name }} trailer</a>.
+        </video>
+      </div>
+      <h2 id="trailer-title" class="mt-3 text-xs leading-5 text-gray-400"><span class="text-retro-green">trailer</span> · {{ product.trailer.title }}</h2>
+    </div>
+  </div>
+
+  <p class="mt-10 max-w-4xl text-sm leading-7 text-gray-400">{{ product.intro }}</p>
+
+  <aside class="panel-green mt-8 p-6" aria-label="Product facts">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+      <img src="{{ product.logo }}" alt="{{ product.name }} logo" class="h-24 w-24 shrink-0 rounded-2xl object-cover" width="96" height="96">
+      <dl class="grid flex-1 gap-6 text-xs md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto]">
+        <div>
+          <dt class="text-gray-600">{% if product.status == 'release-candidate' or product.status == 'coming-soon' %}Planned US launch price{% else %}US Store price{% endif %} · buy once</dt>
+          <dd class="mt-2 flex flex-wrap items-baseline gap-3">
+            <strong class="text-2xl font-normal text-retro-green">${{ product.price.current }}</strong>
+            {% if product.price.discountPercent > 0 %}
+            <span class="bg-retro-amber px-2 py-1 text-[10px] font-semibold text-black">-{{ product.price.discountPercent }}%</span>
+            <s class="text-gray-600">${{ product.price.original }}</s>
+            {% endif %}
+          </dd>
+          <dd class="mt-2 leading-5 text-gray-600">{% if product.status == 'coming-soon' %}Coming soon. {% elif product.status == 'release-candidate' %}Planned offer; Store availability and pricing are subject to publication. {% endif %}USD price shown; Microsoft Store applies regional pricing.</dd>
+        </div>
+        <div>
+          <dt class="text-gray-600">privacy boundary</dt>
+          <dd class="mt-2 text-retro-green">{{ product.privacyLabel }}</dd>
+        </div>
+        <div>
+          <dt class="text-gray-600">product code</dt>
+          <dd class="mt-2 text-white">{{ product.code }}</dd>
+        </div>
+      </dl>
+    </div>
+  </aside>
+  {% else %}<div class="grid gap-10 lg:grid-cols-[1fr_360px] lg:items-start">
     <div>
       <div class="mb-6 flex flex-wrap gap-2">
         <span class="tag text-retro-amber">buy once</span>
@@ -46,8 +102,7 @@ eleventyComputed:
       <p class="mt-5 max-w-3xl text-sm leading-7 text-gray-400">{{ product.intro }}</p>
       <div class="mt-8 flex flex-wrap gap-3">
         {% if product.status == 'coming-soon' %}<span class="tag text-retro-amber self-center">Coming soon to Microsoft Store</span>{% else %}<a href="{{ product.storeUrl }}?cid=web-{{ product.code | lower }}" target="_blank" rel="noopener" class="button-primary" data-analytics-event="store_click" data-analytics-name="{{ product.name }} Microsoft Store">Microsoft Store →</a>{% endif %}
-        {% if product.docsUrl %}<a href="{{ product.docsUrl }}" target="_blank" rel="noopener" class="button-secondary" data-analytics-event="outbound_click" data-analytics-name="{{ product.name }} documentation">documentation</a>{% endif %}{% if product.trailer %}
-        <a href="#trailer" class="button-secondary">watch trailer</a>{% endif %}
+        {% if product.docsUrl %}<a href="{{ product.docsUrl }}" target="_blank" rel="noopener" class="button-secondary" data-analytics-event="outbound_click" data-analytics-name="{{ product.name }} documentation">documentation</a>{% endif %}
       </div>
     </div>
 
@@ -76,9 +131,10 @@ eleventyComputed:
       </dl>
     </aside>
   </div>
+  {%- endif %}
 </section>
 
-{% if product.heroImage %}<section class="site-shell pb-4" aria-label="{{ product.name }} artwork">
+{% if product.heroImage and not product.trailer %}<section class="site-shell pb-4" aria-label="{{ product.name }} artwork">
   <figure class="panel overflow-hidden">
     <img src="{{ product.heroImage }}" alt="{{ product.heroImageAlt }}" width="1920" height="1080" class="h-auto w-full" decoding="async" fetchpriority="high">
   </figure>
@@ -98,18 +154,10 @@ eleventyComputed:
   </div>
 </section>
 
-{% if product.trailer %}<section id="trailer" class="site-shell scroll-mt-24 pb-12 sm:pb-16" aria-labelledby="trailer-title">
-  <div class="mb-8">
-    <p class="eyebrow mb-3">watch_the_trailer</p>
-    <h2 id="trailer-title" class="section-heading">{{ product.trailer.title }}</h2>
-  </div>
-  <div class="panel overflow-hidden">
-    <video controls playsinline preload="none" poster="{{ product.trailer.poster }}" width="1920" height="1080" class="block h-auto w-full" aria-labelledby="trailer-title">
-      <source src="{{ product.trailer.src }}" type="video/mp4">
-      {% if product.trailer.captions %}<track kind="captions" src="{{ product.trailer.captions }}" srclang="en" label="English" default>{% endif %}
-      <a href="{{ product.trailer.src }}">Watch the {{ product.name }} trailer</a>.
-    </video>
-  </div>
+{% if product.trailer and product.heroImage and product.heroImage != product.trailer.poster %}<section class="site-shell pb-12 sm:pb-16" aria-label="{{ product.name }} artwork">
+  <figure class="panel overflow-hidden">
+    <img src="{{ product.heroImage }}" alt="{{ product.heroImageAlt }}" width="1920" height="1080" class="h-auto w-full" loading="lazy" decoding="async">
+  </figure>
 </section>
 
 {% endif %}{% if product.screenshotItems.length %}

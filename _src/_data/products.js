@@ -252,6 +252,8 @@ const products = [
     heroImageAlt: 'Background Music Generator with any AI showing the studio, melody, harmony and bass, with buy-once access and separate AI provider costs',
     trailer: {
       src: '/videos/bmg/trailer.mp4',
+      duration: 'PT25S',
+      uploadDate: '2026-12-25T00:00:00Z',
       poster: '/screenshots/bmg/hero.png',
       title: 'Turn your ideas into music. See every note.'
     },
@@ -1103,6 +1105,8 @@ const products = [
     heroImageAlt: 'Desktop Snow and Rain logo with the 3030 wheel beside a snowy scene and a rainy scene',
     trailer: {
       src: '/videos/dsr/trailer.mp4',
+      duration: 'PT23S',
+      uploadDate: '2026-12-17T00:00:00Z',
       poster: '/videos/dsr/poster.png',
       captions: '/videos/dsr/captions.vtt',
       title: 'Snow, rain and thunderstorms on your desktop'
@@ -1141,7 +1145,7 @@ const products = [
     ],
     relatedProducts: ['BFCI', 'KR'],
     relatedUseCases: [],
-    lastmod: '2026-12-17'
+    lastmod: '2026-12-25'
   },
   {
     code: 'NHFa',
@@ -1163,6 +1167,8 @@ const products = [
     heroImageAlt: 'Night Hunter: Farm icon and title beside two scope views: a rat through the night-vision scope and a wild boar through the thermal scope',
     trailer: {
       src: '/videos/nhfa/trailer.mp4',
+      duration: 'PT30S',
+      uploadDate: '2026-12-18T00:00:00Z',
       poster: '/videos/nhfa/poster.png',
       captions: '/videos/nhfa/captions.vtt',
       title: 'Rats, mice and wild boar after dark'
@@ -1205,7 +1211,7 @@ const products = [
     ],
     relatedProducts: ['KR', 'CWAI'],
     relatedUseCases: [],
-    lastmod: '2026-12-18'
+    lastmod: '2026-12-25'
   },
   {
     code: 'NHFo',
@@ -1227,6 +1233,8 @@ const products = [
     heroImageAlt: 'Night Hunter: Forest with the approved tusked-boar icon beside genuine thermal boar and moonlit red deer gameplay',
     trailer: {
       src: '/videos/nhfo/trailer.mp4',
+      duration: 'PT30S',
+      uploadDate: '2026-12-22T00:00:00Z',
       poster: '/screenshots/nhfo/hero.png',
       captions: '/videos/nhfo/captions.vtt',
       title: 'Boar, foxes and red deer after dark'
@@ -1274,7 +1282,7 @@ const products = [
     ],
     relatedProducts: ['NHFa', 'KR', 'CWAI'],
     relatedUseCases: [],
-    lastmod: '2026-12-22'
+    lastmod: '2026-12-25'
   },
   {
     code: 'LDP',
@@ -1296,6 +1304,8 @@ const products = [
     heroImageAlt: 'Little Desktop Pals badge and title beside genuine desktop scenes showing a group of pixel pals and a dog being petted',
     trailer: {
       src: '/videos/ldp/trailer.mp4',
+      duration: 'PT30S',
+      uploadDate: '2026-12-20T00:00:00Z',
       poster: '/screenshots/ldp/hero.png',
       captions: '/videos/ldp/captions.vtt',
       title: 'Little pixel pals for your Windows desktop'
@@ -1341,7 +1351,7 @@ const products = [
     ],
     relatedProducts: ['DSR', 'BFCI'],
     relatedUseCases: [],
-    lastmod: '2026-12-19'
+    lastmod: '2026-12-25'
   }
 ];
 

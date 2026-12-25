@@ -84,6 +84,18 @@
         ]
       },
       {
+        "@type": "VideoObject",
+        "@id": "https://3thousand30.com/little-desktop-pals.html#trailer",
+        "name": "Little Desktop Pals trailer: Little pixel pals for your Windows desktop",
+        "description": "Little pixel pals walk your taskbar and windows. Pet them, pick them up, dress them and watch them dance to your music. Fifteen kinds, all included. Windows 11.",
+        "thumbnailUrl": "https://3thousand30.com/screenshots/ldp/hero.png",
+        "uploadDate": "2026-12-20T00:00:00Z",
+        "duration": "PT30S",
+        "contentUrl": "https://3thousand30.com/videos/ldp/trailer.mp4",
+        "about": { "@id": "https://3thousand30.com/little-desktop-pals.html#software" },
+        "publisher": { "@id": "https://3thousand30.com/#organization" }
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [{
           "@type": "Question",
@@ -115,6 +127,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="preload" as="image" href="/screenshots/ldp/hero.png" fetchpriority="high">
   <link rel="stylesheet" href="/tailwind.min.css">
 </head>
 <body class="min-h-screen overflow-x-hidden bg-black font-mono text-white antialiased" data-page-type="product">
@@ -171,7 +184,7 @@
     <span class="text-gray-400">Little Desktop Pals</span>
   </nav>
 
-  <div class="grid gap-10 lg:grid-cols-[1fr_360px] lg:items-start">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-10">
     <div>
       <div class="mb-6 flex flex-wrap gap-2">
         <span class="tag text-retro-amber">buy once</span>
@@ -179,20 +192,33 @@
         <span class="tag">Windows</span>
 
       </div>
-      <h1 class="max-w-4xl text-4xl font-light leading-tight text-white sm:text-6xl">Little Desktop Pals</h1>
-      <p class="mt-6 max-w-3xl text-lg leading-8 text-retro-green">A little company for the desktop you work at.</p>
-      <p class="mt-5 max-w-3xl text-sm leading-7 text-gray-400">A cat curls up on your taskbar. A dog rolls over for a belly rub on top of a window. A rabbit hangs from your pointer when you pick it up. Choose up to ten pals in any mix, give each a name, coat, outfit and personality, and let them keep you company while you work.</p>
+      <h1 class="text-4xl font-light leading-tight text-white sm:text-5xl">Little Desktop Pals</h1>
+      <p class="mt-5 text-lg leading-8 text-retro-green">A little company for the desktop you work at.</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="https://apps.microsoft.com/detail/9N97B3HMR2GG?cid=web-ldp" target="_blank" rel="noopener" class="button-primary" data-analytics-event="store_click" data-analytics-name="Little Desktop Pals Microsoft Store">Microsoft Store →</a>
         <a href="https://3thousand30.github.io/littledesktoppals-docs/" target="_blank" rel="noopener" class="button-secondary" data-analytics-event="outbound_click" data-analytics-name="Little Desktop Pals documentation">documentation</a>
-        <a href="#trailer" class="button-secondary">watch trailer</a>
       </div>
     </div>
 
-    <aside class="panel-green p-6 reveal-item" data-reveal aria-label="Product facts">
-      <img src="/Logos/LDP.png" alt="Little Desktop Pals logo" class="h-24 w-24 rounded-2xl object-cover" width="96" height="96">
-      <dl class="mt-6 space-y-5 text-xs">
-        <div class="border-b border-white/10 pb-4">
+    <div id="trailer" class="scroll-mt-24">
+      <div class="panel-green overflow-hidden">
+        <video controls playsinline preload="none" poster="/screenshots/ldp/hero.png" width="1920" height="1080" class="block h-auto w-full" aria-labelledby="trailer-title">
+          <source src="/videos/ldp/trailer.mp4" type="video/mp4">
+          <track kind="captions" src="/videos/ldp/captions.vtt" srclang="en" label="English" default>
+          <a href="/videos/ldp/trailer.mp4">Watch the Little Desktop Pals trailer</a>.
+        </video>
+      </div>
+      <h2 id="trailer-title" class="mt-3 text-xs leading-5 text-gray-400"><span class="text-retro-green">trailer</span> · Little pixel pals for your Windows desktop</h2>
+    </div>
+  </div>
+
+  <p class="mt-10 max-w-4xl text-sm leading-7 text-gray-400">A cat curls up on your taskbar. A dog rolls over for a belly rub on top of a window. A rabbit hangs from your pointer when you pick it up. Choose up to ten pals in any mix, give each a name, coat, outfit and personality, and let them keep you company while you work.</p>
+
+  <aside class="panel-green mt-8 p-6" aria-label="Product facts">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+      <img src="/Logos/LDP.png" alt="Little Desktop Pals logo" class="h-24 w-24 shrink-0 rounded-2xl object-cover" width="96" height="96">
+      <dl class="grid flex-1 gap-6 text-xs md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto]">
+        <div>
           <dt class="text-gray-600">US Store price · buy once</dt>
           <dd class="mt-2 flex flex-wrap items-baseline gap-3">
             <strong class="text-2xl font-normal text-retro-green">$2.24</strong>
@@ -203,24 +229,20 @@
           </dd>
           <dd class="mt-2 leading-5 text-gray-600">USD price shown; Microsoft Store applies regional pricing.</dd>
         </div>
-        <div class="border-b border-white/10 pb-4">
+        <div>
           <dt class="text-gray-600">privacy boundary</dt>
-          <dd class="mt-1 text-retro-green">Offline · no account needed</dd>
+          <dd class="mt-2 text-retro-green">Offline · no account needed</dd>
         </div>
         <div>
           <dt class="text-gray-600">product code</dt>
-          <dd class="mt-1 text-white">LDP</dd>
+          <dd class="mt-2 text-white">LDP</dd>
         </div>
       </dl>
-    </aside>
-  </div>
+    </div>
+  </aside>
+
 </section>
 
-<section class="site-shell pb-4" aria-label="Little Desktop Pals artwork">
-  <figure class="panel overflow-hidden">
-    <img src="/screenshots/ldp/hero.png" alt="Little Desktop Pals badge and title beside genuine desktop scenes showing a group of pixel pals and a dog being petted" width="1920" height="1080" class="h-auto w-full" decoding="async" fetchpriority="high">
-  </figure>
-</section>
 <section class="site-shell py-12 sm:py-16">
   <div class="mb-8">
     <p class="eyebrow mb-3">what_it_does</p>
@@ -268,20 +290,6 @@
       <p class="mt-3 text-sm leading-6 text-gray-300">Choose displays and Windows desktops, and start your pals with Windows</p>
     </div>
 
-  </div>
-</section>
-
-<section id="trailer" class="site-shell scroll-mt-24 pb-12 sm:pb-16" aria-labelledby="trailer-title">
-  <div class="mb-8">
-    <p class="eyebrow mb-3">watch_the_trailer</p>
-    <h2 id="trailer-title" class="section-heading">Little pixel pals for your Windows desktop</h2>
-  </div>
-  <div class="panel overflow-hidden">
-    <video controls playsinline preload="none" poster="/screenshots/ldp/hero.png" width="1920" height="1080" class="block h-auto w-full" aria-labelledby="trailer-title">
-      <source src="/videos/ldp/trailer.mp4" type="video/mp4">
-      <track kind="captions" src="/videos/ldp/captions.vtt" srclang="en" label="English" default>
-      <a href="/videos/ldp/trailer.mp4">Watch the Little Desktop Pals trailer</a>.
-    </video>
   </div>
 </section>
 
