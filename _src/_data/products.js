@@ -30,10 +30,10 @@ const usdPrices = {
   BCP: { current: '3.74', original: '4.99', discountPercent: 25 },
   BWP: { current: '3.74', original: '4.99', discountPercent: 25 },
   BPP: { current: '3.74', original: '4.99', discountPercent: 25 },
-  BESP: { current: '3.75', original: '5.00', discountPercent: 25 },
-  KR: { current: '3.74', original: '4.99', discountPercent: 25 },
-  CWAI: { current: '11.24', original: '14.99', discountPercent: 25 },
-  PW: { current: '7.49', original: '9.99', discountPercent: 25 },
+  BESP: { current: '3.74', original: '4.99', discountPercent: 25 },
+  KR: { current: '2.99', original: '3.99', discountPercent: 25 },
+  CWAI: { current: '5.61', original: '7.49', discountPercent: 25 },
+  PW: { current: '5.99', original: '7.99', discountPercent: 25 },
   NHFa: { current: '3.74', original: '4.99', discountPercent: 25 },
   NHFo: { current: '3.74', original: '4.99', discountPercent: 25 },
   LDP: { current: '2.24', original: '2.99', discountPercent: 25 }
@@ -947,7 +947,7 @@ const products = [
     ],
     relatedProducts: ['BPP', 'BWP', 'BCP'],
     relatedUseCases: ['apply-consistent-visual-signatures-to-pdf-batches'],
-    lastmod: '2026-10-22'
+    lastmod: '2026-12-26'
   },
   {
     code: 'PW',
@@ -1001,7 +1001,7 @@ const products = [
     ],
     relatedProducts: ['BFO', 'BPP', 'BGT'],
     relatedUseCases: [],
-    lastmod: '2026-09-30'
+    lastmod: '2026-12-26'
   },
   {
     code: 'KR',
@@ -1040,7 +1040,7 @@ const products = [
     ],
     relatedProducts: ['BGT', 'BFO'],
     relatedUseCases: [],
-    lastmod: '2026-08-08'
+    lastmod: '2026-12-26'
   },
   {
     code: 'CWAI',
@@ -1090,7 +1090,7 @@ const products = [
     ],
     relatedProducts: ['KR', 'BGT'],
     relatedUseCases: [],
-    lastmod: '2026-08-27'
+    lastmod: '2026-12-26'
   },
   {
     code: 'DSR',
@@ -1368,6 +1368,6 @@ module.exports = products.map((product) => ({
     ...usdPrices[product.code],
     currency: 'USD',
     region: 'US',
-    verifiedOn: product.code === 'NHFo' || product.code === 'BGV' ? '2026-12-26' : product.code === 'BFCI' ? '2026-12-15' : product.code === 'DSR' || product.code === 'NHFa' || product.code === 'LDP' || product.status === 'release-candidate' || product.status === 'coming-soon' ? null : '2026-08-08'
+    verifiedOn: ['NHFo', 'BGV', 'CWAI', 'PW', 'KR', 'BESP'].includes(product.code) ? '2026-12-26' : product.code === 'BFCI' ? '2026-12-15' : product.code === 'DSR' || product.code === 'NHFa' || product.code === 'LDP' || product.status === 'release-candidate' || product.status === 'coming-soon' ? null : '2026-08-08'
   }
 }));
