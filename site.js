@@ -1,4 +1,15 @@
 (function () {
+  // Ads link here with ?cid=ms-ads-... or ?cid=goog-ads-...; Store links on this page then carry that code.
+  function initAdCodes() {
+    var code = (new URLSearchParams(window.location.search).get('cid') || '').toLowerCase();
+    if (!/^(ms|goog)-ads-[a-z0-9-]{1,60}$/.test(code)) return;
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="https://apps.microsoft.com/detail/"]'), function (link) {
+      var url = new URL(link.href);
+      url.searchParams.set('cid', code);
+      link.href = url.href;
+    });
+  }
+
   function initMenu() {
     var toggle = document.querySelector('[data-menu-toggle]');
     var menu = document.querySelector('[data-mobile-menu]');
@@ -213,6 +224,7 @@
   window.updateConsentUI = updateConsentUI;
 
   function init() {
+    initAdCodes();
     initMenu();
     Array.prototype.forEach.call(document.querySelectorAll('[data-filter-catalog]'), initCatalog);
     initShareControls();
