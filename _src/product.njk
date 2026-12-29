@@ -53,7 +53,7 @@ eleventyComputed:
         <span>buy once</span>
       </p>
       <div class="mt-5 flex flex-wrap gap-3">
-        {% if product.status == 'coming-soon' %}<span class="tag text-retro-amber self-center">Coming soon to Microsoft Store</span>{% else %}<a href="{{ product.storeUrl }}?cid=web-{{ product.code | lower }}" target="_blank" rel="noopener" class="button-primary" data-analytics-event="store_click" data-analytics-name="{{ product.name }} Microsoft Store">Microsoft Store →</a>{% endif %}
+        {% if product.status == 'coming-soon' %}<span class="tag text-retro-amber self-center">Coming soon to Microsoft Store</span>{% else %}<a href="{{ product.storeUrl }}?cid=web-{{ product.code | lower }}" target="_blank" rel="noopener" class="button-primary" data-analytics-event="store_click" data-analytics-name="{{ product.name }} Microsoft Store">Get it on Microsoft Store →</a>{% endif %}
         {% if product.docsUrl %}<a href="{{ product.docsUrl }}" target="_blank" rel="noopener" class="button-secondary" data-analytics-event="outbound_click" data-analytics-name="{{ product.name }} documentation">documentation</a>{% endif %}
       </div>
     </div>
@@ -77,6 +77,38 @@ eleventyComputed:
   </aside>
 
   <p class="mt-8 max-w-4xl text-sm leading-7 text-gray-400">{{ product.intro }}</p>
+  {% if product.musicSample %}
+  <div class="panel-green mt-8 p-5 sm:p-6" data-music-sample>
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+      <div class="min-w-0">
+        <p class="eyebrow mb-2 text-retro-green">hear_it</p>
+        <h2 class="text-xl font-light text-white">Listen to a track made with this app</h2>
+        <p class="mt-2 text-sm text-gray-400" data-sample-title aria-live="polite">{{ moods.groups[0].tracks[0].title }}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs">
+        <button type="button" class="button-secondary" data-sample-next hidden>play another</button>
+        <a href="/showcase/moods/" class="text-link" data-analytics-event="works_click" data-analytics-name="Moods from {{ product.name }} sample">hear all 27 tracks →</a>
+      </div>
+    </div>
+    <audio controls preload="none" class="mt-4 h-10 w-full" aria-label="Track made with {{ product.name }}" src="{{ moods.groups[0].tracks[0].url }}" data-sample-audio></audio>
+    <p class="mt-3 text-xs text-red-300" role="status" data-sample-error hidden>This track did not load. Please try another.</p>
+    <script type="application/json" data-sample-tracks>[{% for group in moods.groups %}{% set outer = loop %}{% for track in group.tracks %}{{ { title: track.title, url: track.url } | json | safe }}{% if not (loop.last and outer.last) %},{% endif %}{% endfor %}{% endfor %}]</script>
+  </div>
+  <script src="/music-sample.js" defer></script>
+  {% endif %}{% if product.needs %}
+  <section class="mt-10" aria-labelledby="needs-title">
+    <p class="eyebrow mb-3">what_you_need</p>
+    <h2 id="needs-title" class="text-xl font-light text-white">Three things and you’re ready</h2>
+    <div class="mt-5 grid gap-4 md:grid-cols-3">
+      {% for need in product.needs %}
+      <div class="panel p-5">
+        <h3 class="text-sm font-normal text-white">{{ need.title }}</h3>
+        <p class="mt-2 text-sm leading-6 text-gray-400">{{ need.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
   {% else %}<div class="grid gap-10 lg:grid-cols-[1fr_360px] lg:items-start">
     <div>
       <div class="mb-6 flex flex-wrap gap-2">
@@ -89,7 +121,7 @@ eleventyComputed:
       <p class="mt-6 max-w-3xl text-lg leading-8 text-retro-green">{{ product.tagline }}</p>
       <p class="mt-5 max-w-3xl text-sm leading-7 text-gray-400">{{ product.intro }}</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        {% if product.status == 'coming-soon' %}<span class="tag text-retro-amber self-center">Coming soon to Microsoft Store</span>{% else %}<a href="{{ product.storeUrl }}?cid=web-{{ product.code | lower }}" target="_blank" rel="noopener" class="button-primary" data-analytics-event="store_click" data-analytics-name="{{ product.name }} Microsoft Store">Microsoft Store →</a>{% endif %}
+        {% if product.status == 'coming-soon' %}<span class="tag text-retro-amber self-center">Coming soon to Microsoft Store</span>{% else %}<a href="{{ product.storeUrl }}?cid=web-{{ product.code | lower }}" target="_blank" rel="noopener" class="button-primary" data-analytics-event="store_click" data-analytics-name="{{ product.name }} Microsoft Store">Get it on Microsoft Store →</a>{% endif %}
         {% if product.docsUrl %}<a href="{{ product.docsUrl }}" target="_blank" rel="noopener" class="button-secondary" data-analytics-event="outbound_click" data-analytics-name="{{ product.name }} documentation">documentation</a>{% endif %}
       </div>
     </div>

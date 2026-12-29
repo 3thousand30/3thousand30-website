@@ -248,7 +248,7 @@ const products = [
     featured: true,
     tagline: 'Turn text into original music for videos, podcasts, games, songwriting, and music practice.',
     description: 'An AI music generator for Windows: make original background music with your own AI key, 29 sound kits, game and songwriting templates, a studio that shows every note, and exports to MIDI, MusicXML, and lyric timing.',
-    intro: 'Background Music Generator with any AI keeps music creation focused on the project at hand. Describe the track, pick a sound kit, and generate with the provider and model you choose. Then see the melody, harmony, and bass, export the notes to write lyrics or practice, and keep every track on your PC. Buy once, with no subscription.',
+    intro: 'Describe the music you want, pick a sound, and get an original track for your video, podcast or game. See the melody as notes, export it, and keep every track on your PC. Buy the app once, with no monthly fee.',
     logo: '/Logos/BMG.png',
     heroImage: '/screenshots/bmg/hero.png',
     heroImageAlt: 'Background Music Generator with any AI showing the studio, melody, harmony and bass, with buy-once access and separate AI provider costs',
@@ -257,11 +257,17 @@ const products = [
       duration: 'PT25S',
       uploadDate: '2026-12-25T00:00:00Z',
       poster: '/screenshots/bmg/hero.png',
-      title: 'Turn your ideas into music. See every note.'
+      title: 'The music in this trailer was made with the app.'
     },
     storeUrl: 'https://apps.microsoft.com/detail/9P6KHZWC9HNR',
     docsUrl: 'https://3thousand30.github.io/backgroundmusicgenerator-docs/',
-    privacyLabel: 'BYO key · local outputs',
+    privacyLabel: 'Your own AI key · tracks saved on your PC',
+    musicSample: true,
+    needs: [
+      { title: 'A Windows PC', text: 'The app is a small download from the Microsoft Store.' },
+      { title: 'An AI music account', text: 'OpenRouter is one place to start. Add a little credit, click Get a key in the app, and paste the key. It takes a few minutes.' },
+      { title: 'About $0.08 a track', text: 'That is what a song costs with Lyria 3 Pro. You pay the AI provider only for what you make, and nothing extra to us.' }
+    ],
     privacyText: 'Your chosen provider receives the music-generation request. API keys are encrypted locally for your Windows account, and generated tracks are saved to your PC rather than a 3thousand30 cloud.',
     features: [
       'Make original music for videos, podcasts, game cut-scenes and levels, songwriting, and music practice',
@@ -292,6 +298,8 @@ const products = [
       ["9.png", "Genuine exports in File Explorer, including MIDI, MusicXML, LRC, SRT and timing files", "Export MIDI and lyric timing to write songs."]
     ]),
     faq: [
+      { q: 'Can I use the music on YouTube or in my game?', a: 'In most cases, yes. Most AI music providers allow commercial use, including YouTube videos and games. The details depend on your provider and plan, so have a quick look at their terms before you publish.' },
+      { q: 'What is an AI key, and how do I get one?', a: 'It is a private code that connects the app to your account with an AI music provider. Click Get a key in the app, sign in, add a little credit if asked, and paste the key. The app checks that it works, and the check is free.' },
       { q: 'Does it include music-generation credits?', a: 'No. You bring your own provider key, choose the model, and pay the provider directly.' },
       { q: 'Can I listen before leaving the app?', a: 'Yes. When a provider returns a playable track, you can listen to it in the app and open the local output folder.' },
       { q: 'Where are generated tracks saved?', a: 'Tracks are saved locally in the folder you choose. The default location is your Windows Music folder.' },
@@ -302,7 +310,7 @@ const products = [
     relatedWorks: ['moods'],
     relatedProducts: ['BGT', 'BGI', 'BT'],
     relatedUseCases: ['prepare-a-narration-video-script-and-background-music', 'make-game-music-for-cut-scenes-and-levels', 'write-and-practice-new-songs-over-original-music'],
-    lastmod: '2026-12-26'
+    lastmod: '2026-12-29'
   },
   {
     code: 'BT',

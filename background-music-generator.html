@@ -86,7 +86,7 @@
       {
         "@type": "VideoObject",
         "@id": "https://3thousand30.com/background-music-generator.html#trailer",
-        "name": "Background Music Generator with any AI trailer: Turn your ideas into music. See every note.",
+        "name": "Background Music Generator with any AI trailer: The music in this trailer was made with the app.",
         "description": "An AI music generator for Windows: make original background music with your own AI key, 29 sound kits, game and songwriting templates, a studio that shows every note, and exports to MIDI, MusicXML, and lyric timing.",
         "thumbnailUrl": "https://3thousand30.com/screenshots/bmg/hero.png",
         "uploadDate": "2026-12-25T00:00:00Z",
@@ -98,6 +98,14 @@
       {
         "@type": "FAQPage",
         "mainEntity": [{
+          "@type": "Question",
+          "name": "Can I use the music on YouTube or in my game?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In most cases, yes. Most AI music providers allow commercial use, including YouTube videos and games. The details depend on your provider and plan, so have a quick look at their terms before you publish." }
+        },{
+          "@type": "Question",
+          "name": "What is an AI key, and how do I get one?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It is a private code that connects the app to your account with an AI music provider. Click Get a key in the app, sign in, add a little credit if asked, and paste the key. The app checks that it works, and the check is free." }
+        },{
           "@type": "Question",
           "name": "Does it include music-generation credits?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. You bring your own provider key, choose the model, and pay the provider directly." }
@@ -207,7 +215,7 @@
         <span>buy once</span>
       </p>
       <div class="mt-5 flex flex-wrap gap-3">
-        <a href="https://apps.microsoft.com/detail/9P6KHZWC9HNR?cid=web-bmg" target="_blank" rel="noopener" class="button-primary" data-analytics-event="store_click" data-analytics-name="Background Music Generator with any AI Microsoft Store">Microsoft Store →</a>
+        <a href="https://apps.microsoft.com/detail/9P6KHZWC9HNR?cid=web-bmg" target="_blank" rel="noopener" class="button-primary" data-analytics-event="store_click" data-analytics-name="Background Music Generator with any AI Microsoft Store">Get it on Microsoft Store →</a>
         <a href="https://3thousand30.github.io/backgroundmusicgenerator-docs/" target="_blank" rel="noopener" class="button-secondary" data-analytics-event="outbound_click" data-analytics-name="Background Music Generator with any AI documentation">documentation</a>
       </div>
     </div>
@@ -220,17 +228,59 @@
           <a href="/videos/bmg/trailer.mp4">Watch the Background Music Generator with any AI trailer</a>.
         </video>
       </div>
-      <h2 id="trailer-title" class="mt-3 text-xs leading-5 text-gray-400"><span class="text-retro-green">trailer</span> · Turn your ideas into music. See every note.</h2>
+      <h2 id="trailer-title" class="mt-3 text-xs leading-5 text-gray-400"><span class="text-retro-green">trailer</span> · The music in this trailer was made with the app.</h2>
     </div>
   </div>
 
   <aside class="panel-green mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 text-xs" aria-label="Product facts">
     <img src="/Logos/BMG.png" alt="Background Music Generator with any AI logo" class="h-9 w-9 shrink-0 rounded-lg object-cover" width="36" height="36">
-    <p class="min-w-0 flex-1 text-retro-green sm:flex-none">BYO key · local outputs</p>
+    <p class="min-w-0 flex-1 text-retro-green sm:flex-none">Your own AI key · tracks saved on your PC</p>
     <p class="text-gray-500 lg:ml-auto">USD price shown; Microsoft Store applies regional pricing.</p>
   </aside>
 
-  <p class="mt-8 max-w-4xl text-sm leading-7 text-gray-400">Background Music Generator with any AI keeps music creation focused on the project at hand. Describe the track, pick a sound kit, and generate with the provider and model you choose. Then see the melody, harmony, and bass, export the notes to write lyrics or practice, and keep every track on your PC. Buy once, with no subscription.</p>
+  <p class="mt-8 max-w-4xl text-sm leading-7 text-gray-400">Describe the music you want, pick a sound, and get an original track for your video, podcast or game. See the melody as notes, export it, and keep every track on your PC. Buy the app once, with no monthly fee.</p>
+
+  <div class="panel-green mt-8 p-5 sm:p-6" data-music-sample>
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+      <div class="min-w-0">
+        <p class="eyebrow mb-2 text-retro-green">hear_it</p>
+        <h2 class="text-xl font-light text-white">Listen to a track made with this app</h2>
+        <p class="mt-2 text-sm text-gray-400" data-sample-title aria-live="polite">Love - Joyful Beginnings</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs">
+        <button type="button" class="button-secondary" data-sample-next hidden>play another</button>
+        <a href="/showcase/moods/" class="text-link" data-analytics-event="works_click" data-analytics-name="Moods from Background Music Generator with any AI sample">hear all 27 tracks →</a>
+      </div>
+    </div>
+    <audio controls preload="none" class="mt-4 h-10 w-full" aria-label="Track made with Background Music Generator with any AI" src="https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-01.mp3" data-sample-audio></audio>
+    <p class="mt-3 text-xs text-red-300" role="status" data-sample-error hidden>This track did not load. Please try another.</p>
+    <script type="application/json" data-sample-tracks>[{"title":"Love - Joyful Beginnings","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-01.mp3"},{"title":"Love - Tender Reverie","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-02.mp3"},{"title":"Love - Close to You","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-03.mp3"},{"title":"Humour - Playful Steps","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-04.mp3"},{"title":"Humour - Mischief in Motion","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-05.mp3"},{"title":"Humour - A Little Detour","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-06.mp3"},{"title":"Sorrow - A Quiet Goodbye","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-07.mp3"},{"title":"Sorrow - Echoes of Yesterday","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-08.mp3"},{"title":"Sorrow - After the Rain","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-09.mp3"},{"title":"Anger - Under Pressure","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-10.mp3"},{"title":"Anger - Fire Beneath","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-11.mp3"},{"title":"Anger - Controlled Fury","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-12.mp3"},{"title":"Courage - Rising","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-13.mp3"},{"title":"Courage - Quiet Resolve","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-14.mp3"},{"title":"Courage - Forward Together","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-15.mp3"},{"title":"Fear - In the Shadows","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-16.mp3"},{"title":"Fear - What Lies Ahead","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-17.mp3"},{"title":"Fear - Unseen Presence","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-18.mp3"},{"title":"Disgust - Uneasy Truth","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-19.mp3"},{"title":"Disgust - Crooked Smile","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-20.mp3"},{"title":"Disgust - Bitter Aftertaste","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-21.mp3"},{"title":"Wonder - First Discovery","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-22.mp3"},{"title":"Wonder - Beyond the Stars","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-23.mp3"},{"title":"Wonder - Endless Horizons","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-24.mp3"},{"title":"Peace - Still Waters","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-25.mp3"},{"title":"Peace - Quiet Moments","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-26.mp3"},{"title":"Peace - Gentle Flow","url":"https://github.com/3thousand30/3thousand30-website/releases/download/moods-audio-v1/moods-27.mp3"}]</script>
+  </div>
+  <script src="/music-sample.js" defer></script>
+
+  <section class="mt-10" aria-labelledby="needs-title">
+    <p class="eyebrow mb-3">what_you_need</p>
+    <h2 id="needs-title" class="text-xl font-light text-white">Three things and you’re ready</h2>
+    <div class="mt-5 grid gap-4 md:grid-cols-3">
+
+      <div class="panel p-5">
+        <h3 class="text-sm font-normal text-white">A Windows PC</h3>
+        <p class="mt-2 text-sm leading-6 text-gray-400">The app is a small download from the Microsoft Store.</p>
+      </div>
+
+      <div class="panel p-5">
+        <h3 class="text-sm font-normal text-white">An AI music account</h3>
+        <p class="mt-2 text-sm leading-6 text-gray-400">OpenRouter is one place to start. Add a little credit, click Get a key in the app, and paste the key. It takes a few minutes.</p>
+      </div>
+
+      <div class="panel p-5">
+        <h3 class="text-sm font-normal text-white">About $0.08 a track</h3>
+        <p class="mt-2 text-sm leading-6 text-gray-400">That is what a song costs with Lyria 3 Pro. You pay the AI provider only for what you make, and nothing extra to us.</p>
+      </div>
+
+    </div>
+  </section>
+
 
 </section>
 
@@ -387,7 +437,7 @@
   </div>
   <div class="panel-green p-6 sm:p-8 reveal-item" data-reveal>
     <p class="eyebrow mb-4">privacy_and_control</p>
-    <h2 class="text-xl font-light text-white">BYO key · local outputs</h2>
+    <h2 class="text-xl font-light text-white">Your own AI key · tracks saved on your PC</h2>
     <p class="mt-4 text-sm leading-7 text-gray-400">Your chosen provider receives the music-generation request. API keys are encrypted locally for your Windows account, and generated tracks are saved to your PC rather than a 3thousand30 cloud.</p>
   </div>
 </section>
@@ -460,6 +510,20 @@
   <p class="eyebrow mb-3">faq</p>
   <h2 class="section-heading mb-7">Straight answers</h2>
   <div class="space-y-3">
+
+    <details class="faq-item panel group">
+      <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 p-5 text-sm text-white">
+        <span>Can I use the music on YouTube or in my game?</span><span class="text-retro-green transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p class="border-t border-white/10 px-5 py-5 text-sm leading-7 text-gray-400">In most cases, yes. Most AI music providers allow commercial use, including YouTube videos and games. The details depend on your provider and plan, so have a quick look at their terms before you publish.</p>
+    </details>
+
+    <details class="faq-item panel group">
+      <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 p-5 text-sm text-white">
+        <span>What is an AI key, and how do I get one?</span><span class="text-retro-green transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p class="border-t border-white/10 px-5 py-5 text-sm leading-7 text-gray-400">It is a private code that connects the app to your account with an AI music provider. Click Get a key in the app, sign in, add a little credit if asked, and paste the key. The app checks that it works, and the check is free.</p>
+    </details>
 
     <details class="faq-item panel group">
       <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 p-5 text-sm text-white">
