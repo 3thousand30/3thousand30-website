@@ -218,6 +218,7 @@ for (const file of htmlFiles) {
   if (!html.includes('<script src="/site.js"></script>')) fail(`${relative}: site.js missing.`);
   if (!html.includes('<script src="/cookie-banner.js"></script>')) fail(`${relative}: analytics consent script missing.`);
   if (/googletagmanager\.com\/(?:gtag\/js|gtm\.js|ns\.html)/i.test(html)) fail(`${relative}: Google tag embedded before consent.`);
+  if (/fonts\.(?:googleapis|gstatic)\.com/i.test(html)) fail(`${relative}: fonts must load from this site, not Google.`);
   if (/bat\.bing\.(?:com|net)\/bat\.js/i.test(html)) fail(`${relative}: Microsoft UET embedded before consent.`);
   if (/max-h-\[72vh\]|overflow-y-auto[^"\n]*scrollbar-hide|auto-expand/i.test(html)) fail(`${relative}: legacy nested-scroll or auto-expand architecture found.`);
 

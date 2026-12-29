@@ -153,9 +153,8 @@
   </script>
   {% endif %}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
   {% if pageType == 'product' and product.trailer %}<link rel="preload" as="image" href="{{ product.trailer.poster }}" fetchpriority="high">
   {% endif %}<link rel="stylesheet" href="/tailwind.min.css">
 </head>
