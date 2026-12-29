@@ -73,7 +73,6 @@ eleventyComputed:
   <aside class="panel-green mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 text-xs" aria-label="Product facts">
     <img src="{{ product.logo }}" alt="{{ product.name }} logo" class="h-9 w-9 shrink-0 rounded-lg object-cover" width="36" height="36">
     <p class="min-w-0 flex-1 text-retro-green sm:flex-none">{{ product.privacyLabel }}</p>
-    <p class="text-gray-500">code <span class="text-white">{{ product.code }}</span></p>
     <p class="text-gray-500 lg:ml-auto">{% if product.status == 'coming-soon' %}Coming soon. {% elif product.status == 'release-candidate' %}Planned offer; Store availability and pricing are subject to publication. {% endif %}USD price shown; Microsoft Store applies regional pricing.</p>
   </aside>
 
@@ -109,13 +108,9 @@ eleventyComputed:
           </dd>
           <dd class="mt-2 leading-5 text-gray-600">{% if product.status == 'coming-soon' %}Coming soon. {% elif product.status == 'release-candidate' %}Planned offer; Store availability and pricing are subject to publication. {% endif %}USD price shown; Microsoft Store applies regional pricing.</dd>
         </div>
-        <div class="border-b border-white/10 pb-4">
+        <div>
           <dt class="text-gray-600">privacy boundary</dt>
           <dd class="mt-1 text-retro-green">{{ product.privacyLabel }}</dd>
-        </div>
-        <div>
-          <dt class="text-gray-600">product code</dt>
-          <dd class="mt-1 text-white">{{ product.code }}</dd>
         </div>
       </dl>
     </aside>

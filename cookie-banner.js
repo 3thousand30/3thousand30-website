@@ -5,8 +5,10 @@
     var AD_CONSENT_KEY = 'advertising_consent';
     var AD_CONSENT_VERSION_KEY = 'advertising_consent_version';
     var AD_CONSENT_VERSION = 'google-microsoft-clarity-2026-12-25';
+    // cookie_consent is the Google choice (Analytics and Ads); advertising_consent is the Microsoft choice (Ads and Clarity).
     var analyticsStarted = false;
-    var analyticsDisabled = false;
+    var googleDisabled = false;
+    var microsoftDisabled = false;
     var uetStarted = false;
     var googleAdsStarted = false;
 
@@ -18,10 +20,10 @@
         }
     }
 
-    function writeConsent(status) {
+    function writeConsent(google, microsoft) {
         try {
-            window.localStorage.setItem(CONSENT_KEY, status);
-            window.localStorage.setItem(AD_CONSENT_KEY, status);
+            window.localStorage.setItem(CONSENT_KEY, google ? 'granted' : 'denied');
+            window.localStorage.setItem(AD_CONSENT_KEY, microsoft ? 'granted' : 'denied');
             window.localStorage.setItem(AD_CONSENT_VERSION_KEY, AD_CONSENT_VERSION);
         } catch (e) {}
     }
@@ -38,12 +40,22 @@
         }
     }
 
-    function canTrackAdvertising() {
-        return !analyticsDisabled && readConsent() === 'granted' && readAdvertisingConsent() === 'granted';
+    function canUseMicrosoft() {
+        return !microsoftDisabled && readAdvertisingConsent() === 'granted';
+    }
+
+    // An old Analytics-only acceptance has no current version, so it never enables Google Ads.
+    function canUseGoogleAds() {
+        try {
+            return !googleDisabled && readConsent() === 'granted' &&
+                window.localStorage.getItem(AD_CONSENT_VERSION_KEY) === AD_CONSENT_VERSION;
+        } catch (e) {
+            return false;
+        }
     }
 
     function loadUet() {
-        if (uetStarted || !canTrackAdvertising()) return;
+        if (uetStarted || !canUseMicrosoft()) return;
         uetStarted = true;
         window.uetq = window.uetq || [];
         window.uetq.push('consent', 'default', { ad_storage: 'denied' });
@@ -64,15 +76,15 @@
 
     function updateGoogleConsent() {
         window.gtag('consent', 'update', {
-            analytics_storage: readConsent() === 'granted' && !analyticsDisabled ? 'granted' : 'denied',
-            ad_storage: canTrackAdvertising() ? 'granted' : 'denied',
-            ad_user_data: canTrackAdvertising() ? 'granted' : 'denied',
+            analytics_storage: readConsent() === 'granted' && !googleDisabled ? 'granted' : 'denied',
+            ad_storage: canUseGoogleAds() ? 'granted' : 'denied',
+            ad_user_data: canUseGoogleAds() ? 'granted' : 'denied',
             ad_personalization: 'denied'
         });
     }
 
     function loadGoogleAds() {
-        if (googleAdsStarted || !analyticsStarted || !canTrackAdvertising()) return;
+        if (googleAdsStarted || !analyticsStarted || !canUseGoogleAds()) return;
         googleAdsStarted = true;
         // The Analytics gtag.js serves this second destination; no Tag Manager container.
         window.gtag('config', GOOGLE_ADS_ID);
@@ -96,7 +108,7 @@
     }
 
     function loadAnalytics() {
-        if (analyticsStarted || analyticsDisabled || readConsent() !== 'granted') {
+        if (analyticsStarted || googleDisabled || readConsent() !== 'granted') {
             return;
         }
 
@@ -126,25 +138,27 @@
         document.head.appendChild(script);
     }
 
-    function analyticsCookieNames() {
+    function measurementCookieNames(google, microsoft) {
         return document.cookie.split(';').map(function (part) {
             return part.split('=')[0].trim();
         }).filter(function (name) {
-            return /^(_ga|_gid|_gat|_gcl_|_gac_)/.test(name) || /^_uet(?:vid|sid|msclkid)(?:_exp)?$/.test(name) || /^_cl(?:ck|sk)$/.test(name);
+            return (google && /^(_ga|_gid|_gat|_gcl_|_gac_)/.test(name)) ||
+                (microsoft && (/^_uet(?:vid|sid|msclkid)(?:_exp)?$/.test(name) || /^_cl(?:ck|sk)$/.test(name)));
         });
     }
 
-    function deleteAnalyticsCookies() {
+    function deleteMeasurementCookies(google, microsoft) {
         var host = window.location.hostname;
         var domains = ['', host, '.' + host, '3thousand30.com', '.3thousand30.com'];
 
-        analyticsCookieNames().forEach(function (name) {
+        measurementCookieNames(google, microsoft).forEach(function (name) {
             domains.forEach(function (domain) {
                 var cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; path=/; SameSite=Lax';
                 if (domain) cookie += '; domain=' + domain;
                 document.cookie = cookie;
             });
         });
+        if (!microsoft) return;
         ['_uetvid', '_uetvid_exp', '_uetsid', '_uetsid_exp', '_uetmsclkid', '_uetmsclkid_exp'].forEach(function (name) {
             try { window.localStorage.removeItem(name); } catch (e) {}
         });
@@ -161,32 +175,21 @@
         if (banner) banner.style.display = 'none';
     }
 
-    function grantConsent() {
-        writeConsent('granted');
-        analyticsDisabled = false;
+    function setConsent(google, microsoft) {
+        writeConsent(google, microsoft);
+        googleDisabled = !google;
+        microsoftDisabled = !microsoft;
+
+        // Google's own switch: stops tags already running on this page.
+        window['ga-disable-' + MEASUREMENT_ID] = !google;
         if (analyticsStarted) updateGoogleConsent();
         loadAnalytics();
         loadGoogleAds();
-        if (uetStarted) window.uetq.push('consent', 'update', { ad_storage: 'granted' });
-        loadUet();
-        closeBanner();
-        notifyConsentUI();
-    }
 
-    function denyConsent() {
-        writeConsent('denied');
-        analyticsDisabled = true;
-
-        if (analyticsStarted && typeof window.gtag === 'function') {
-            window.gtag('consent', 'update', {
-                analytics_storage: 'denied',
-                ad_storage: 'denied',
-                ad_user_data: 'denied',
-                ad_personalization: 'denied'
-            });
-        }
-
-        if (uetStarted) {
+        if (microsoft) {
+            if (uetStarted) window.uetq.push('consent', 'update', { ad_storage: 'granted' });
+            loadUet();
+        } else if (uetStarted) {
             // Drop unsent click events if consent is withdrawn while bat.js is loading.
             if (Array.isArray(window.uetq)) {
                 window.uetq.length = 0;
@@ -195,13 +198,21 @@
             window.uetq.push('consent', 'update', { ad_storage: 'denied' });
         }
 
-        deleteAnalyticsCookies();
+        deleteMeasurementCookies(!google, !microsoft);
         closeBanner();
         notifyConsentUI();
     }
 
+    function grantConsent() {
+        setConsent(true, true);
+    }
+
+    function denyConsent() {
+        setConsent(false, false);
+    }
+
     function sendAnalyticsEvent(eventName, parameters) {
-        if (analyticsDisabled || readConsent() !== 'granted') {
+        if (googleDisabled || readConsent() !== 'granted') {
             return;
         }
 
@@ -229,7 +240,7 @@
     }
 
     function trackStoreLinkClick(url) {
-        if (!canTrackAdvertising()) return;
+        if (!canUseMicrosoft()) return;
 
         var action;
         var product;
@@ -306,13 +317,12 @@
         initLinkTracking();
 
         var consent = readConsent();
-        if (consent === 'granted') {
-            loadAnalytics();
-            loadGoogleAds();
-            loadUet();
-            if (readAdvertisingConsent() !== null) return;
-        }
-        if (consent === 'denied' || document.getElementById('cookie-banner')) {
+        var microsoftConsent = readAdvertisingConsent();
+        loadAnalytics();
+        loadGoogleAds();
+        loadUet();
+        var decided = consent === 'denied' || (consent === 'granted' && microsoftConsent !== null);
+        if (decided || document.getElementById('cookie-banner')) {
             return;
         }
 
@@ -324,12 +334,13 @@
             '<div class="max-w-4xl mx-auto pointer-events-auto">' +
                 '<div class="border bg-black p-4 md:p-5 flex flex-col md:flex-row md:items-center gap-4" style="border-color: rgba(0,255,65,0.3);">' +
                     '<div class="flex-1">' +
-                        '<span class="text-retro-green text-xs opacity-60 block mb-1">&gt; measurement_consent.prompt</span>' +
-                        '<p class="text-gray-400 text-xs leading-relaxed">We use Google Analytics for site usage, Google Ads and Microsoft Advertising for ad measurement, and Microsoft Clarity to see how visitors interact with pages. We also measure clicks to Microsoft Store and Amazon. Accept to allow these tools and their cookies. Decline to use the site without them. <a href="/privacy.html" class="text-retro-amber hover:text-white transition-colors underline decoration-dotted underline-offset-2">privacy policy →</a></p>' +
+                        '<p class="text-white text-sm mb-1">Can we count your visit?</p>' +
+                        '<p class="text-gray-400 text-xs leading-relaxed">We use Google and Microsoft analytics, with cookies, to see which pages and ads work. We don\u2019t ask for your name or email, and the site works the same if you say no. <a href="/privacy.html" class="text-retro-amber hover:text-white transition-colors underline decoration-dotted underline-offset-2">Privacy details</a></p>' +
                     '</div>' +
-                    '<div class="flex gap-3 shrink-0">' +
-                        '<button id="cookie-accept" class="border border-retro-green text-retro-green text-xs px-4 py-2 hover:bg-retro-green hover:text-black transition-colors duration-200">accept</button>' +
-                        '<button id="cookie-decline" class="border text-gray-500 text-xs px-4 py-2 hover:border-gray-400 hover:text-gray-300 transition-colors duration-200" style="border-color: rgba(168,168,168,0.3);">decline</button>' +
+                    '<div class="flex flex-wrap items-center gap-3 shrink-0">' +
+                        '<button type="button" id="cookie-accept" class="border border-retro-green text-retro-green text-xs px-4 py-2 hover:bg-retro-green hover:text-black transition-colors duration-200">Yes, that\u2019s fine</button>' +
+                        '<button type="button" id="cookie-decline" class="border border-retro-green text-retro-green text-xs px-4 py-2 hover:bg-retro-green hover:text-black transition-colors duration-200">No thanks</button>' +
+                        '<a href="/privacy.html#manage-consent" class="text-gray-400 text-xs hover:text-white transition-colors underline decoration-dotted underline-offset-2">Choose</a>' +
                     '</div>' +
                 '</div>' +
             '</div>';
@@ -345,6 +356,7 @@
         getAdvertisingStatus: readAdvertisingConsent,
         grant: grantConsent,
         deny: denyConsent,
+        choose: setConsent,
         track: sendAnalyticsEvent
     };
 

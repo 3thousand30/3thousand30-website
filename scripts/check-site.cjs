@@ -304,7 +304,7 @@ for (const required of [
   "window.uetq.push('consent', 'update', { ad_storage: 'denied' })",
   "action = 'microsoft_store_click'",
   "action = 'amazon_click'",
-  'deleteAnalyticsCookies()',
+  'deleteMeasurementCookies(!google, !microsoft)',
   "if (url.hostname === 'apps.microsoft.com') return;"
 ]) {
   if (!analytics.includes(required)) fail(`cookie-banner.js: missing analytics safeguard ${required}.`);

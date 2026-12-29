@@ -281,15 +281,15 @@ const products = [
       'Creators who want provider choice without another music-generation subscription'
     ],
     screenshotItems: screenshots('bmg', [
-      ["1.png", "The current BMG studio playing Playful Santoor Swing, with matching requested and returned lengths and coloured note lanes", "See your music: melody, harmony and bass."],
-      ["2.png", "BMG output controls including the length information button, tempo, format and track details", "Shape the track for the job."],
-      ["3.png", "BMG sound kits for game music and a choice of instruments", "29 sound kits, or build your own band."],
-      ["4.png", "Two genuine views of the BMG template picker, showing game and songwriting and practice templates", "Music for videos, podcasts, games and practice."],
-      ["5.png", "BMG piano roll with melody, harmony and bass notes following playback", "Follow every note as a piano roll."],
-      ["6.png", "BMG sheet music for melody and bass with a playback cursor", "Or read it as sheet music."],
-      ["7.png", "A liked track in BMG Recent tracks, ready to reopen or reuse", "Keep your favourites."],
-      ["8.png", "BMG Music API Profiles with an empty key field and the Get a key hint", "Your own AI key, set up in minutes."],
-      ["9.png", "Genuine BMG exports in File Explorer, including MIDI, MusicXML, LRC, SRT and timing files", "Export MIDI and lyric timing to write songs."]
+      ["1.png", "The music studio playing Playful Santoor Swing, with matching requested and returned lengths and coloured note lanes", "See your music: melody, harmony and bass."],
+      ["2.png", "Output controls including the length information button, tempo, format and track details", "Shape the track for the job."],
+      ["3.png", "Sound kits for game music and a choice of instruments", "29 sound kits, or build your own band."],
+      ["4.png", "Two genuine views of the template picker, showing game and songwriting and practice templates", "Music for videos, podcasts, games and practice."],
+      ["5.png", "Piano roll with melody, harmony and bass notes following playback", "Follow every note as a piano roll."],
+      ["6.png", "Sheet music for melody and bass with a playback cursor", "Or read it as sheet music."],
+      ["7.png", "A liked track in Recent tracks, ready to reopen or reuse", "Keep your favourites."],
+      ["8.png", "Music API Profiles with an empty key field and the Get a key hint", "Your own AI key, set up in minutes."],
+      ["9.png", "Genuine exports in File Explorer, including MIDI, MusicXML, LRC, SRT and timing files", "Export MIDI and lyric timing to write songs."]
     ]),
     faq: [
       { q: 'Does it include music-generation credits?', a: 'No. You bring your own provider key, choose the model, and pay the provider directly.' },

@@ -19,7 +19,7 @@ eleventyComputed:
   <nav class="mb-8 text-[11px] text-gray-600" aria-label="Breadcrumb">
     <a href="/" class="hover:text-retro-green">home</a> /
     <a href="/use-cases/" class="hover:text-retro-green">use cases</a> /
-    <span class="text-gray-400">UC-{{ useCase.id }}</span>
+    <span class="text-gray-400">{{ useCase.title }}</span>
   </nav>
 
   <div class="max-w-5xl">
@@ -72,7 +72,6 @@ eleventyComputed:
       <a href="{{ item.url }}" class="panel group flex items-center gap-4 p-4 transition-colors hover:border-retro-green" data-analytics-event="product_click" data-analytics-name="{{ item.name }} from {{ useCase.title }}">
         <img src="{{ item.logo }}" alt="" class="h-11 w-11 rounded-lg object-cover" width="44" height="44" loading="lazy">
         <span>
-          <span class="block text-[10px] text-gray-600">{{ item.code }}</span>
           <span class="block text-xs text-white group-hover:text-retro-green">{{ item.shortName }}</span>
         </span>
       </a>

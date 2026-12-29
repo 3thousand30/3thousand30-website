@@ -200,11 +200,18 @@
   }
 
   function updateConsentUI() {
-    var status = window.analyticsConsent ? window.analyticsConsent.getStatus() : null;
-    var advertisingStatus = window.analyticsConsent ? window.analyticsConsent.getAdvertisingStatus() : null;
+    var google = window.analyticsConsent ? window.analyticsConsent.getStatus() : null;
+    var microsoft = window.analyticsConsent ? window.analyticsConsent.getAdvertisingStatus() : null;
+    var text = 'not chosen yet';
+    if (google === 'granted' && microsoft === 'granted') text = 'both on';
+    else if (google === 'granted') text = microsoft === 'denied' ? 'Google on, Microsoft off' : 'Google Analytics on, the rest not chosen yet';
+    else if (microsoft === 'granted') text = 'Google off, Microsoft on';
+    else if (google === 'denied') text = 'both off';
     Array.prototype.forEach.call(document.querySelectorAll('[data-consent-status]'), function (element) {
-      element.textContent = status === 'granted' ? (advertisingStatus === 'granted' ? 'accepted' : 'analytics accepted; ad measurement not chosen') : status === 'denied' ? 'declined' : 'not chosen';
+      element.textContent = text;
     });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-consent-google]'), function (box) { box.checked = google === 'granted'; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-consent-microsoft]'), function (box) { box.checked = microsoft === 'granted'; });
   }
 
   function initConsentControls() {
@@ -216,6 +223,13 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-consent-deny]'), function (button) {
       button.addEventListener('click', function () {
         if (window.analyticsConsent) window.analyticsConsent.deny();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-consent-save]'), function (button) {
+      button.addEventListener('click', function () {
+        var google = document.querySelector('[data-consent-google]');
+        var microsoft = document.querySelector('[data-consent-microsoft]');
+        if (window.analyticsConsent && google && microsoft) window.analyticsConsent.choose(google.checked, microsoft.checked);
       });
     });
     updateConsentUI();

@@ -37,6 +37,6 @@ module.exports = {
     { url: '/showcase/moods/', lastmod: '2026-11-05', priority: '0.7' },
     { url: '/use-cases/', lastmod: '2026-08-10', priority: '0.9' },
     { url: '/manifesto.html', lastmod: '2026-08-07', priority: '0.5' },
-    { url: '/privacy.html', lastmod: '2026-08-07', priority: '0.4' }
+    { url: '/privacy.html', lastmod: '2026-12-29', priority: '0.4' }
   ]
 };

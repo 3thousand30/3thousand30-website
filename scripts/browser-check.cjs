@@ -210,7 +210,7 @@ async function auditAccessibility(page, label) {
   requests.length = 0;
   await page.reload({ waitUntil: 'networkidle' });
   assert(!requests.some((url) => /googletagmanager\.com\/gtag|google-analytics\.com\/g\/collect/.test(url)), 'Analytics requested data after consent was denied and the page reloaded.');
-  assert((await page.locator('[data-consent-status]').textContent()).trim() === 'declined', 'Privacy page does not show declined status.');
+  assert((await page.locator('[data-consent-status]').textContent()).trim() === 'both off', 'Privacy page does not show declined status.');
   await auditAccessibility(page, 'Privacy page');
 
   await page.setViewportSize({ width: 1365, height: 650 });

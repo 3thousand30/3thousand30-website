@@ -35,7 +35,7 @@ analyticsPageType: works_index
         <p class="mt-4 max-w-3xl text-sm leading-7 text-gray-400">{{ work.description }}</p>
         <div class="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs text-gray-500">
           <span class="uppercase tracking-[0.12em] text-gray-600">Made with</span>
-          {% for product in madeWithProducts %}<a href="{{ product.url }}" class="text-link">{{ product.code }}</a>{% if not loop.last %}<span aria-hidden="true">·</span>{% endif %}{% endfor %}
+          {% for product in madeWithProducts %}<a href="{{ product.url }}" class="text-link">{{ product.name }}</a>{% if not loop.last %}<span aria-hidden="true">·</span>{% endif %}{% endfor %}
         </div>
         {% if work.links.length %}
         <div class="mt-6 flex flex-wrap gap-3">

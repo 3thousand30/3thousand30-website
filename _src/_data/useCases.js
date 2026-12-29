@@ -1,3 +1,5 @@
+const productsByCode = require('./productsByCode');
+
 function useCase(data) {
   const productGroups = [];
   if (data.products.some((code) => ['BTP', 'BMP', 'BSP', 'BCP', 'BWP', 'BPP', 'BESP'].includes(code))) productGroups.push('pdf-tools');
@@ -5,6 +7,7 @@ function useCase(data) {
   if (data.products.some((code) => ['BGV', 'BCV', 'BWV', 'BRV'].includes(code))) productGroups.push('video-tools');
 
   return Object.assign({
+    productNames: data.products.map((code) => productsByCode[code].name),
     status: 'published',
     lastmod: '2026-08-07',
     proofLinks: [],
@@ -31,12 +34,12 @@ module.exports = [
       { title: 'Pick a songwriting or practice template', body: 'In Background Music Generator with any AI, open the Songwriting & practice group. Songwriting Bed gives clear repeating parts with room for a voice. Sing-along Backing keeps steady chords with no lead melody. Piano Practice makes a simple, slow solo piano piece. Jam Track loops a chord groove to improvise over.' },
       { title: 'Describe the song you want to write', body: 'Write a short brief about the feeling and story of the song, then adjust tempo, length, and instruments. Choose a sound kit or build your own band. Keep vocals off: the space is for your own voice or instrument. Choose 2 or 3 takes if you want versions to compare.' },
       { title: 'Listen and read the structure', body: 'Each track opens in the studio with its waveform and its melody, harmony, and bass lanes, plus tempo, key, and sections such as Part A, Part B, and Part A2. Parts that share a letter sound alike, which makes them natural places for a repeated chorus or refrain.' },
-      { title: 'Export the notes and timing', body: 'Choose Export notes. BMG saves MIDI, MusicXML, LRC, SRT, a timing sheet, and a JSON file in a folder next to the track. The lyric timing suggests one line for each melody phrase, with a syllable count, so lines fit the music.' },
+      { title: 'Export the notes and timing', body: 'Choose Export notes. The app saves MIDI, MusicXML, LRC, SRT, a timing sheet, and a JSON file in a folder next to the track. The lyric timing suggests one line for each melody phrase, with a syllable count, so lines fit the music.' },
       { title: 'Write the lyrics yourself or with AI', body: 'Write lines into the timing sheet by hand, or give the exported details to an AI assistant and ask for lyrics that match the sections, line counts, and syllables. Sing the draft over the track, then edit any line that feels rushed or empty.' },
       { title: 'Practice and develop the song', body: 'Use Show notes to follow the music as a piano roll or sheet music while it plays. Play along on piano or another instrument, open the MIDI in your music software to change the key or arrangement, and heart the versions you want to keep in Recent tracks.' }
     ],
     review: ['Does each lyric line fit the phrase length and stress when sung aloud?', 'Do the repeated parts carry the chorus or refrain you intended?', 'Is the tempo comfortable for the voice or instrument you are practicing with?', 'Have you checked the notes by ear, since they are worked out from the audio?', 'Do the chosen provider\'s commercial-use terms fit how you plan to release the song?'],
-    limitation: 'BMG makes instrumental music and works out its notes by listening to the audio, so the sheet music and MIDI are a close guide rather than an exact score. It does not write or sing lyrics itself; you write them, by hand or with the AI assistant you choose.',
+    limitation: 'The app makes instrumental music and works out its notes by listening to the audio, so the sheet music and MIDI are a close guide rather than an exact score. It does not write or sing lyrics itself; you write them, by hand or with the AI assistant you choose.',
     privacy: 'The music brief is sent only to the music provider you choose. Note reading and exports happen on your PC with no upload and no credits used. API keys are stored locally for the Windows account rather than in a 3thousand30 cloud.',
     relatedUseCases: ['make-game-music-for-cut-scenes-and-levels', 'prepare-a-narration-video-script-and-background-music'],
     faq: [
