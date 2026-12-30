@@ -117,6 +117,15 @@
     border-color: rgb(var(--c-warm) / 0.32);
   }
 
+  /* beside a trailer the column is narrow: keep both buttons on one line */
+  @media (min-width: 1024px) {
+    .trailer-actions > * { padding-inline: 1rem; letter-spacing: 0.08em; white-space: nowrap; }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .trailer-actions > * { padding-inline: 0.7rem; letter-spacing: 0.03em; }
+  }
+
   .share-dialog {
     width: min(calc(100vw - 2rem), 34rem);
     margin: auto;

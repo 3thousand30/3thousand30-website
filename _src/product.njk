@@ -52,7 +52,7 @@ eleventyComputed:
         {% endif %}
         <span>buy once</span>
       </p>
-      <div class="mt-5 flex flex-wrap gap-3">
+      <div class="trailer-actions mt-5 flex flex-wrap gap-3 lg:flex-nowrap">
         {% if product.status == 'coming-soon' %}<span class="tag text-retro-amber self-center">Coming soon to Microsoft Store</span>{% else %}<a href="{{ product.storeUrl }}?cid=web-{{ product.code | lower }}" target="_blank" rel="noopener" class="button-primary" data-analytics-event="store_click" data-analytics-name="{{ product.name }} Microsoft Store">Get it on Microsoft Store →</a>{% endif %}
         {% if product.docsUrl %}<a href="{{ product.docsUrl }}" target="_blank" rel="noopener" class="button-secondary" data-analytics-event="outbound_click" data-analytics-name="{{ product.name }} documentation">documentation</a>{% endif %}
       </div>
