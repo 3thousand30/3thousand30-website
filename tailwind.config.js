@@ -1,3 +1,6 @@
+// Every colour comes from a variable in tailwind.input.css, so the light and dark themes share all classes, hovers included.
+const c = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -14,15 +17,24 @@ module.exports = {
         mono: ['JetBrains Mono', 'Space Mono', 'monospace'],
       },
       colors: {
-        'retro-green': '#00ff41',
-        'retro-amber': '#ffb000',
-        'warm-gray': '#a8a8a8',
+        white: c('white'),
+        black: c('black'),
+        'retro-green': c('green'),
+        'retro-amber': c('amber'),
+        'warm-gray': c('warm'),
         gray: {
-          500: '#8b949e',
-          600: '#7d8590',
-          700: '#737b86',
-          800: '#242a30',
+          200: c('gray-200'),
+          300: c('gray-300'),
+          400: c('gray-400'),
+          500: c('gray-500'),
+          600: c('gray-600'),
+          700: c('gray-700'),
+          800: c('gray-800'),
         },
+        red: { 300: c('red') },
+        cyan: { 400: c('cyan') },
+        purple: { 400: c('purple') },
+        sky: { 300: c('sky') },
       },
     },
   },

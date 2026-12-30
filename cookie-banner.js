@@ -332,7 +332,7 @@
         banner.setAttribute('aria-live', 'polite');
         banner.innerHTML =
             '<div class="max-w-4xl mx-auto pointer-events-auto">' +
-                '<div class="border bg-black p-4 md:p-5 flex flex-col md:flex-row md:items-center gap-4" style="border-color: rgba(0,255,65,0.3);">' +
+                '<div class="border border-retro-green/30 bg-black p-4 md:p-5 flex flex-col md:flex-row md:items-center gap-4">' +
                     '<div class="flex-1">' +
                         '<p class="text-white text-sm mb-1">Can we count your visit?</p>' +
                         '<p class="text-gray-400 text-xs leading-relaxed">We use Google and Microsoft analytics, with cookies, to see which pages and ads work. We don\u2019t ask for your name or email, and the site works the same if you say no. <a href="/privacy.html" class="text-retro-amber hover:text-white transition-colors underline decoration-dotted underline-offset-2">Privacy details</a></p>' +

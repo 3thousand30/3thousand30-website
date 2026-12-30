@@ -4,7 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050505">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    (function (root) {
+      var system = window.matchMedia('(prefers-color-scheme: light)');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      function chosen() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+      function apply() {
+        var light = (chosen() || (system.matches ? 'light' : 'dark')) === 'light';
+        root.classList.toggle('light', light);
+        meta.content = light ? '#f9fafb' : '#050505';
+        Array.prototype.forEach.call(document.querySelectorAll('[data-theme-toggle]'), function (button) {
+          button.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+          button.title = button.getAttribute('aria-label');
+        });
+      }
+      window.applyTheme = apply;
+      root.classList.add('js');
+      apply();
+      if (system.addEventListener) system.addEventListener('change', apply);
+      window.addEventListener('storage', apply);
+    }(document.documentElement));
+  </script>
   <title>3thousand30 — Buy-Once, Privacy-First Windows Apps</title>
   <meta name="description" content="Buy-once Windows apps for batch writing, image creation, translation, PDF workflows, file organisation, and offline play—without subscription lock-in.">
   <meta name="author" content="3thousand30">
@@ -47,7 +67,7 @@
 </head>
 <body class="min-h-screen overflow-x-hidden bg-black font-mono text-white antialiased" data-page-type="home">
   <a href="#main-content" class="fixed left-4 top-4 z-[70] -translate-y-24 bg-retro-green px-4 py-3 text-xs font-semibold text-black transition-transform focus:translate-y-0">skip to content</a>
-  <div class="pointer-events-none fixed inset-0 z-10 opacity-[0.035]" aria-hidden="true" style="background:repeating-linear-gradient(0deg,transparent,transparent 2px,#00ff41 2px,#00ff41 3px)"></div>
+  <div class="scan-lines pointer-events-none fixed inset-0 z-10 opacity-[0.035]" aria-hidden="true" style="background:repeating-linear-gradient(0deg,transparent,transparent 2px,#00ff41 2px,#00ff41 3px)"></div>
 
   <header class="site-header sticky top-0 z-50 border-b border-white/10 bg-black/95 backdrop-blur" data-site-header>
   <div class="site-shell flex min-h-16 items-center justify-between gap-4">
@@ -56,7 +76,7 @@
       <span class="hidden sm:block"><b>3thousand30</b><small>built with intent</small></span>
     </a>
 
-    <nav class="hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
+    <nav class="ml-auto hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
       <a href="/products/" class="text-xs transition-colors hover:text-retro-green text-gray-400"><span aria-hidden="true">./</span>products</a>
       <a href="/games/" class="text-xs transition-colors hover:text-retro-green text-gray-400"><span aria-hidden="true">./</span>games</a>
       <a href="/desktop/" class="text-xs transition-colors hover:text-retro-green text-gray-400"><span aria-hidden="true">./</span>desktop</a>
@@ -64,10 +84,15 @@
       <a href="/showcase/" class="text-xs transition-colors hover:text-retro-green text-gray-400"><span aria-hidden="true">./</span>showcase</a>
     </nav>
 
+    <div class="flex items-center gap-2.5">
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+    </button>
     <button type="button" class="inline-flex min-h-11 min-w-11 items-center justify-center border border-white/20 text-retro-green lg:hidden" aria-expanded="false" aria-controls="mobile-navigation" data-menu-toggle>
       <span class="sr-only">Open navigation</span>
       <span aria-hidden="true" data-menu-icon>☰</span>
     </button>
+    </div>
   </div>
 
   <nav id="mobile-navigation" class="site-shell hidden border-t border-white/10 py-4 lg:hidden" aria-label="Mobile navigation" data-mobile-menu>
@@ -89,26 +114,35 @@
 
 
 <section class="home-hero site-shell">
-  <div class="home-console reveal-item" data-reveal>
-    <div class="home-signal-rain" aria-hidden="true">
-      <span style="--signal-x: 5%; --signal-delay: -3s;">01001 OWN 3030 BUILD 10110 KEEP 01101</span>
-      <span style="--signal-x: 23%; --signal-delay: -11s;">CAPABLE 00101 LOCAL 11010 CHOOSE</span>
-      <span style="--signal-x: 52%; --signal-delay: -7s;">NO RENT 10101 NO LOCK-IN 3030</span>
-      <span style="--signal-x: 74%; --signal-delay: -15s;">PRIVACY 01110 TASTE 10011 CONTROL</span>
-      <span style="--signal-x: 92%; --signal-delay: -5s;">BUILD 3030 01010 INDEPENDENT 11001</span>
-    </div>
-
-    <div class="home-console-bar">
-      <span><i aria-hidden="true"></i> secure transmission // 3T30-0001</span>
-      <span class="hidden sm:inline">build horizon: 3030</span>
-    </div>
-
+  <div class="home-console">
     <div class="home-console-grid">
       <div class="home-hero-copy">
-        <p class="terminal-prompt"><span>root@3030</span>:~$ reject --dependency</p>
-        <p class="home-kicker">principles that still matter in 3030</p>
-        <h1>Useful Windows apps.<span>No software rent.</span></h1>
-        <p class="home-deck">Buy once. Keep your files. Choose your AI provider when a workflow needs one. Build without handing your work—or your judgment—to another black box.</p>
+        <div class="ty" role="img" aria-label="Not theirs. Yours." data-ty>
+          <span class="ty-clean"></span><span class="ty-wiped"></span><span class="ty-yours"></span><span class="ty-wheel"></span><span class="ty-logo"></span>
+        </div>
+        <script>
+          // The wheel rolls once when someone arrives here. Not on the way back from our own pages, and not with animations turned off.
+          (function () {
+            var ty = document.querySelector('[data-ty]');
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            if (!window.Promise || matchMedia('(prefers-reduced-motion: reduce)').matches || document.referrer.indexOf(location.origin + '/') === 0 || (nav && nav.type === 'back_forward')) return;
+            ty.classList.add('ty-wait');
+            var late = new Promise(function (resolve) { setTimeout(resolve, 4000, 'late'); });
+            window.addEventListener('DOMContentLoaded', function () {
+              var ready = Promise.all(Array.prototype.map.call(ty.children, function (part) {
+                var style = getComputedStyle(part);
+                var url = /url\("?([^")]+)/.exec(style.backgroundImage + (style.maskImage || style.webkitMaskImage));
+                return url && new Promise(function (resolve) { var image = new Image(); image.onload = image.onerror = resolve; image.src = url[1]; });
+              }));
+              Promise.race([ready, late]).then(function (result) {
+                if (result !== 'late') ty.classList.add('ty-roll');
+                ty.classList.remove('ty-wait');
+              });
+            });
+          }());
+        </script>
+        <h1>Useful Windows apps. <span>No software rent.</span></h1>
+        <p class="home-deck">Buy once. Every feature included. Keep your files. Choose your AI provider when a workflow needs one.</p>
         <div class="home-actions">
           <a href="/products/" class="button-primary" data-analytics-event="product_catalog_click">browse products →</a>
           <a href="/games/" class="button-secondary" data-analytics-event="game_catalog_click">explore games</a>
@@ -116,19 +150,18 @@
         </div>
       </div>
 
-      <aside class="home-doctrine" aria-label="3thousand30 operating doctrine">
-        <span class="home-doctrine-watermark" aria-hidden="true">3030</span>
-        <p class="home-doctrine-label">// operating_doctrine</p>
-        <p class="home-doctrine-opposition">Their model: <span>dependency.</span></p>
-        <p class="home-doctrine-answer">Our answer: <strong>capability.</strong></p>
-        <ul>
-          <li><span>01</span> people are capable</li>
-          <li><span>02</span> products should increase freedom</li>
-          <li><span>03</span> privacy is a principle</li>
-          <li><span>04</span> AI does not replace taste</li>
-        </ul>
-        <p class="home-doctrine-prompt">&gt; dependence is not the goal<span class="terminal-cursor" aria-hidden="true">_</span></p>
-      </aside>
+      <div class="home-doctrine">
+        <table class="ty-list">
+          <caption class="sr-only">How other software compares with 3thousand30</caption>
+          <thead><tr><th scope="col">Theirs</th><th scope="col">Yours</th></tr></thead>
+          <tbody>
+            <tr><td>Pay every month</td><td>Pay once</td></tr>
+            <tr><td>Their choice of AI</td><td>Your choice of AI</td></tr>
+            <tr><td>Watching what you do</td><td>No spying</td></tr>
+            <tr><td>AI decides</td><td>Your taste decides</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <div class="home-console-footer">

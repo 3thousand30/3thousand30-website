@@ -10,26 +10,35 @@ pageType: home
 {% set featuredUseCases = useCases | filterBySlugs(site.featuredUseCaseSlugs) %}
 
 <section class="home-hero site-shell">
-  <div class="home-console reveal-item" data-reveal>
-    <div class="home-signal-rain" aria-hidden="true">
-      <span style="--signal-x: 5%; --signal-delay: -3s;">01001 OWN 3030 BUILD 10110 KEEP 01101</span>
-      <span style="--signal-x: 23%; --signal-delay: -11s;">CAPABLE 00101 LOCAL 11010 CHOOSE</span>
-      <span style="--signal-x: 52%; --signal-delay: -7s;">NO RENT 10101 NO LOCK-IN 3030</span>
-      <span style="--signal-x: 74%; --signal-delay: -15s;">PRIVACY 01110 TASTE 10011 CONTROL</span>
-      <span style="--signal-x: 92%; --signal-delay: -5s;">BUILD 3030 01010 INDEPENDENT 11001</span>
-    </div>
-
-    <div class="home-console-bar">
-      <span><i aria-hidden="true"></i> secure transmission // 3T30-0001</span>
-      <span class="hidden sm:inline">build horizon: 3030</span>
-    </div>
-
+  <div class="home-console">
     <div class="home-console-grid">
       <div class="home-hero-copy">
-        <p class="terminal-prompt"><span>root@3030</span>:~$ reject --dependency</p>
-        <p class="home-kicker">principles that still matter in 3030</p>
-        <h1>Useful Windows apps.<span>No software rent.</span></h1>
-        <p class="home-deck">Buy once. Keep your files. Choose your AI provider when a workflow needs one. Build without handing your work—or your judgment—to another black box.</p>
+        <div class="ty" role="img" aria-label="Not theirs. Yours." data-ty>
+          <span class="ty-clean"></span><span class="ty-wiped"></span><span class="ty-yours"></span><span class="ty-wheel"></span><span class="ty-logo"></span>
+        </div>
+        <script>
+          // The wheel rolls once when someone arrives here. Not on the way back from our own pages, and not with animations turned off.
+          (function () {
+            var ty = document.querySelector('[data-ty]');
+            var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+            if (!window.Promise || matchMedia('(prefers-reduced-motion: reduce)').matches || document.referrer.indexOf(location.origin + '/') === 0 || (nav && nav.type === 'back_forward')) return;
+            ty.classList.add('ty-wait');
+            var late = new Promise(function (resolve) { setTimeout(resolve, 4000, 'late'); });
+            window.addEventListener('DOMContentLoaded', function () {
+              var ready = Promise.all(Array.prototype.map.call(ty.children, function (part) {
+                var style = getComputedStyle(part);
+                var url = /url\("?([^")]+)/.exec(style.backgroundImage + (style.maskImage || style.webkitMaskImage));
+                return url && new Promise(function (resolve) { var image = new Image(); image.onload = image.onerror = resolve; image.src = url[1]; });
+              }));
+              Promise.race([ready, late]).then(function (result) {
+                if (result !== 'late') ty.classList.add('ty-roll');
+                ty.classList.remove('ty-wait');
+              });
+            });
+          }());
+        </script>
+        <h1>Useful Windows apps. <span>No software rent.</span></h1>
+        <p class="home-deck">Buy once. Every feature included. Keep your files. Choose your AI provider when a workflow needs one.</p>
         <div class="home-actions">
           <a href="/products/" class="button-primary" data-analytics-event="product_catalog_click">browse products →</a>
           <a href="/games/" class="button-secondary" data-analytics-event="game_catalog_click">explore games</a>
@@ -37,19 +46,18 @@ pageType: home
         </div>
       </div>
 
-      <aside class="home-doctrine" aria-label="3thousand30 operating doctrine">
-        <span class="home-doctrine-watermark" aria-hidden="true">3030</span>
-        <p class="home-doctrine-label">// operating_doctrine</p>
-        <p class="home-doctrine-opposition">Their model: <span>dependency.</span></p>
-        <p class="home-doctrine-answer">Our answer: <strong>capability.</strong></p>
-        <ul>
-          <li><span>01</span> people are capable</li>
-          <li><span>02</span> products should increase freedom</li>
-          <li><span>03</span> privacy is a principle</li>
-          <li><span>04</span> AI does not replace taste</li>
-        </ul>
-        <p class="home-doctrine-prompt">&gt; dependence is not the goal<span class="terminal-cursor" aria-hidden="true">_</span></p>
-      </aside>
+      <div class="home-doctrine">
+        <table class="ty-list">
+          <caption class="sr-only">How other software compares with 3thousand30</caption>
+          <thead><tr><th scope="col">Theirs</th><th scope="col">Yours</th></tr></thead>
+          <tbody>
+            <tr><td>Pay every month</td><td>Pay once</td></tr>
+            <tr><td>Their choice of AI</td><td>Your choice of AI</td></tr>
+            <tr><td>Watching what you do</td><td>No spying</td></tr>
+            <tr><td>AI decides</td><td>Your taste decides</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <div class="home-console-footer">

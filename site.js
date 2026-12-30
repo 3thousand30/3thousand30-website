@@ -10,6 +10,24 @@
     });
   }
 
+  // The choice stays in this browser. Picking what the system already uses goes back to following the system.
+  function initTheme() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-toggle]'), function (button) {
+      button.addEventListener('click', function () {
+        var next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+        var system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        try {
+          if (next === system) localStorage.removeItem('theme');
+          else localStorage.setItem('theme', next);
+          window.applyTheme();
+        } catch (e) {
+          document.documentElement.classList.toggle('light', next === 'light');
+        }
+      });
+    });
+    window.applyTheme();
+  }
+
   function initMenu() {
     var toggle = document.querySelector('[data-menu-toggle]');
     var menu = document.querySelector('[data-mobile-menu]');
@@ -239,6 +257,7 @@
 
   function init() {
     initAdCodes();
+    initTheme();
     initMenu();
     Array.prototype.forEach.call(document.querySelectorAll('[data-filter-catalog]'), initCatalog);
     initShareControls();
