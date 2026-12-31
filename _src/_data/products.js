@@ -12,7 +12,7 @@ const usdPrices = {
   BGT: { current: '14.99', original: '19.99', discountPercent: 25 },
   BGV: { current: '14.99', original: '19.99', discountPercent: 25 },
   BGI: { current: '14.99', original: '19.99', discountPercent: 25 },
-  BMG: { current: '14.99', original: '19.99', discountPercent: 25 },
+  BMG: { current: '11.24', original: '14.99', discountPercent: 25 },
   BT: { current: '14.99', original: '19.99', discountPercent: 25 },
   BFO: { current: '3.74', original: '4.99', discountPercent: 25 },
   BFCI: { current: '2.99', original: '3.99', discountPercent: 25 },
