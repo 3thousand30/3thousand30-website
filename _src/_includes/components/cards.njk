@@ -8,7 +8,7 @@
       <span class="card-discount" aria-hidden="true">-{{ item.price.discountPercent }}%</span>
       <span class="card-price-values" aria-hidden="true"><s>${{ item.price.original }}</s><strong>${{ item.price.current }}</strong></span>
       {% else %}
-      <span class="sr-only">{% if item.status == 'coming-soon' %}Planned US launch price{% else %}Recommended US Store price{% endif %} ${{ item.price.current }}</span>
+      <span class="sr-only">{% if item.status == 'coming-soon' %}Planned US launch price{% else %}US Store price{% endif %} ${{ item.price.current }}</span>
       <span class="card-price-values" aria-hidden="true"><strong>${{ item.price.current }}</strong></span>
       {% endif %}
     </span>

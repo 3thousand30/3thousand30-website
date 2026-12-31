@@ -149,7 +149,8 @@ for (const product of products) {
   if (!titleSeparators.some((separator) => product.seoTitle.startsWith(officialTitle + separator))) fail(`${product.code}: SEO title must begin with the exact Store title.`);
   if (!/^\d+\.\d{2}$/.test(product.price?.current)) fail(`${product.code}: current US price is missing or malformed.`);
   if (!/^\d+\.\d{2}$/.test(product.price?.original)) fail(`${product.code}: original US price is missing or malformed.`);
-  const expectedDiscount = 25;
+  // The shown discount must follow from the two prices. 0 means no sale.
+  const expectedDiscount = Math.round((1 - Number(product.price?.current) / Number(product.price?.original)) * 100);
   if (product.price?.discountPercent !== expectedDiscount) fail(`${product.code}: expected a ${expectedDiscount}% Store discount.`);
   if (product.price?.currency !== 'USD' || product.price?.region !== 'US') fail(`${product.code}: price must identify the US Store and USD.`);
 
@@ -270,7 +271,7 @@ if (sitemapUrls.length !== expectedSitemapUrls.length) {
 if (sitemapUrls.includes('https://3thousand30.com/404.html')) fail('sitemap.xml: 404 page must not be included.');
 
 const btp = fs.readFileSync(path.join(root, 'batch-text-to-pdf.html'), 'utf8');
-for (const required of ['9NS1L0DK0FQL', '$3.74', '$4.99', '-25%', 'USD price shown']) {
+for (const required of ['9NS1L0DK0FQL', '$4.99', 'USD price shown']) {
   if (!btp.includes(required)) fail(`BTP page: missing required text ${required}.`);
 }
 if (/coming soon|certification|preparing for release/i.test(btp)) {
