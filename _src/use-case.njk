@@ -147,7 +147,7 @@ eleventyComputed:
       <p class="eyebrow mb-3">public_proof</p>
       <h2 class="section-heading">A real output from this kind of workflow</h2>
       <div class="mt-6 grid gap-3">
-        {% for link in useCase.proofLinks %}<a href="{{ link.url }}" target="_blank" rel="noopener" class="panel flex min-h-14 items-center justify-between gap-5 p-5 text-sm text-retro-amber transition-colors hover:border-retro-amber hover:text-white" data-analytics-event="outbound_click"><span>{{ link.label }}</span><span aria-hidden="true">↗</span></a>{% endfor %}
+        {% for link in useCase.proofLinks %}<a href="{{ link.url }}" target="_blank" rel="noopener" class="panel flex min-h-14 items-center justify-between gap-5 p-5 text-sm text-retro-amber transition-colors hover:border-retro-amber hover:text-white"><span>{{ link.label }}</span><span aria-hidden="true">↗</span></a>{% endfor %}
       </div>
     </section>
     {% endif %}
@@ -158,7 +158,7 @@ eleventyComputed:
       <h2 class="section-heading">A finished Work, not just a generated output</h2>
       <div class="mt-6 grid gap-4">
         {% for work in relatedWorks %}
-        <a href="/showcase/?focus={{ work.slug }}" class="work-preview group" data-analytics-event="works_click" data-analytics-name="{{ work.title }} from {{ useCase.title }}">
+        <a href="/showcase/?focus={{ work.slug }}" class="work-preview group">
           <div class="work-preview-image">
             {% if work.image %}<img src="{{ work.image }}" alt="{{ work.imageAlt }}" class="work-cover" loading="lazy" decoding="async">{% else %}<span class="work-monogram">{{ work.monogram }}</span>{% endif %}
           </div>

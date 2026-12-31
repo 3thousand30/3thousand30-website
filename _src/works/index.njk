@@ -39,7 +39,7 @@ analyticsPageType: works_index
         </div>
         {% if work.links.length %}
         <div class="mt-6 flex flex-wrap gap-3">
-          {% for link in work.links %}<a href="{{ link.url }}" {% if not link.internal %}target="_blank" rel="noopener" {% endif %}class="button-secondary" data-analytics-event="{% if link.internal %}showcase_click{% else %}outbound_click{% endif %}" data-analytics-name="{{ work.title }} {{ link.label }}">{{ link.label }} {% if link.internal %}→{% else %}↗{% endif %}</a>{% endfor %}
+          {% for link in work.links %}<a href="{{ link.url }}" {% if not link.internal %}target="_blank" rel="noopener" {% endif %}class="button-secondary" data-analytics-name="{{ work.title }} {{ link.label }}">{{ link.label }} {% if link.internal %}→{% else %}↗{% endif %}</a>{% endfor %}
         </div>
         {% else %}
         <p class="mt-6 text-xs leading-6 text-gray-600">English and German editions will be linked here soon.</p>

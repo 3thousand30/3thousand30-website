@@ -91,20 +91,7 @@
     }
 
     function getPageType() {
-        var bodyType = document.body && document.body.getAttribute('data-page-type');
-        if (bodyType) return bodyType;
-
-        var path = window.location.pathname.toLowerCase();
-
-        if (path === '/' || path === '/index.html') return 'home';
-        if (path === '/use-cases/' || path === '/use-cases/index.html') return 'use_case_index';
-        if (path.indexOf('/use-cases/') === 0) return 'use_case';
-        if (path === '/products/' || path === '/products/index.html') return 'product_index';
-        if (/\/(batch[^/]*|key-rush)\.html$/.test(path)) return 'product';
-        if (path.endsWith('/privacy.html')) return 'privacy';
-        if (path.endsWith('/manifesto.html')) return 'manifesto';
-        if (path.endsWith('/404.html')) return 'not_found';
-        return 'other';
+        return document.body.getAttribute('data-page-type') || 'other';
     }
 
     function loadAnalytics() {
@@ -263,8 +250,18 @@
     function initLinkTracking() {
         function trackLink(event) {
             if (event.defaultPrevented || (event.type === 'auxclick' ? event.button !== 1 : event.button !== 0)) return;
-            var link = event.target.closest && event.target.closest('a[href]');
+            var link = event.target.closest && event.target.closest('a[href], button[data-analytics-event]');
             if (!link) return;
+
+            if (link.tagName === 'BUTTON') {
+                if (event.type === 'click') {
+                    sendAnalyticsEvent(link.getAttribute('data-analytics-event'), {
+                        link_text: linkLabel(link),
+                        source_path: window.location.pathname
+                    });
+                }
+                return;
+            }
 
             var url;
             try {
@@ -275,11 +272,9 @@
 
             if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
             trackStoreLinkClick(url);
-            // GA4 creates ms_store_click from its own outbound click event; do not send a second one.
+            // GA4 creates ms_store_click from its own click event; never send a second one.
             if (url.hostname === 'apps.microsoft.com') return;
 
-            var sameOrigin = url.origin === window.location.origin;
-            var path = url.pathname.toLowerCase();
             var parameters = {
                 link_url: url.href,
                 link_text: linkLabel(link),
@@ -287,22 +282,17 @@
                 destination_host: url.hostname
             };
 
+            // GA4 counts every outbound link as click by itself.
+            // The site only adds what GA4 cannot tell: book links, and which link led to an app or workflow.
             var explicitEvent = link.getAttribute('data-analytics-event');
             if (explicitEvent) {
                 sendAnalyticsEvent(explicitEvent, parameters);
-                return;
-            }
-
-            if (sameOrigin && /\/(batch[^/]*|key-rush)\.html$/.test(path)) {
-                sendAnalyticsEvent('product_click', parameters);
-            } else if (sameOrigin && (path === '/products/' || path.endsWith('/products/index.html'))) {
-                sendAnalyticsEvent('product_catalog_click', parameters);
-            } else if (sameOrigin && path.indexOf('/use-cases/') === 0 && path !== '/use-cases/') {
-                sendAnalyticsEvent('use_case_click', parameters);
-            } else if (sameOrigin && (path === '/use-cases/' || path.endsWith('/use-cases/index.html'))) {
-                sendAnalyticsEvent('use_case_catalog_click', parameters);
-            } else if (!sameOrigin) {
-                sendAnalyticsEvent('outbound_click', parameters);
+            } else if (/^(www\.)?amazon\.(com|de)$/.test(url.hostname)) {
+                sendAnalyticsEvent('amazon_click', parameters);
+            } else if (url.origin === window.location.origin) {
+                // Links inside page text carry no label. Every other page in the root folder is an app or game.
+                if (/^\/use-cases\/(?!index\.html)[^/]+/.test(url.pathname)) sendAnalyticsEvent('use_case_click', parameters);
+                else if (/^\/(?!index|privacy|manifesto|404)[^/]+\.html$/.test(url.pathname)) sendAnalyticsEvent('product_click', parameters);
             }
         }
         document.addEventListener('click', trackLink);

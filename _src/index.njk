@@ -40,9 +40,9 @@ pageType: home
         <h1>Useful Windows apps. <span>No software rent.</span></h1>
         <p class="home-deck">Buy once. Every feature included. Keep your files. Choose your AI provider when a workflow needs one.</p>
         <div class="home-actions">
-          <a href="/products/" class="button-primary" data-analytics-event="product_catalog_click">browse products →</a>
-          <a href="/games/" class="button-secondary" data-analytics-event="game_catalog_click">explore games</a>
-          <a href="/use-cases/" class="button-secondary" data-analytics-event="use_case_catalog_click">explore workflows</a>
+          <a href="/products/" class="button-primary">browse products →</a>
+          <a href="/games/" class="button-secondary">explore games</a>
+          <a href="/use-cases/" class="button-secondary">explore workflows</a>
         </div>
       </div>
 
@@ -147,7 +147,7 @@ pageType: home
   </div>
   <div class="grid gap-4 sm:grid-cols-2">
     {% for work in works %}
-    <a href="/showcase/?focus={{ work.slug }}" class="work-preview group" data-analytics-event="works_click" data-analytics-name="{{ work.title }} homepage work">
+    <a href="/showcase/?focus={{ work.slug }}" class="work-preview group">
       <div class="work-preview-image">
         {% if work.image %}<img src="{{ work.image }}" alt="{{ work.imageAlt }}" class="work-cover" loading="lazy" decoding="async">{% else %}<span class="work-monogram">{{ work.monogram }}</span>{% endif %}
       </div>

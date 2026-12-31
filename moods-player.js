@@ -34,6 +34,10 @@
     });
   });
   audio.addEventListener('play', render);
+  // Once per page view: did this visitor listen?
+  audio.addEventListener('play', function () {
+    if (window.analyticsConsent) window.analyticsConsent.track('sample_play', { track_title: tracks[current].dataset.trackTitle, source_path: window.location.pathname });
+  }, { once: true });
   audio.addEventListener('pause', render);
   audio.addEventListener('error', function () { error.hidden = false; render(); });
   audio.addEventListener('ended', function () { if (current + 1 < tracks.length) play(current + 1); else render(); });

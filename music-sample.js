@@ -23,6 +23,10 @@
     var result = audio.play();
     if (result && result.catch) result.catch(function () {});
   });
+  // Once per page view: did this visitor listen?
+  audio.addEventListener('play', function () {
+    if (window.analyticsConsent) window.analyticsConsent.track('sample_play', { track_title: tracks[current].title, source_path: window.location.pathname });
+  }, { once: true });
   audio.addEventListener('error', function () { error.hidden = false; });
   next.hidden = false;
   pick();
