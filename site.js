@@ -1,8 +1,8 @@
 (function () {
-  // Ads link here with ?cid=ms-ads-... or ?cid=goog-ads-...; Store links on this page then carry that code.
+  // A campaign link can bring its own ?cid= code; Store links on this page then carry it.
   function initAdCodes() {
     var code = (new URLSearchParams(window.location.search).get('cid') || '').toLowerCase();
-    if (!/^(ms|goog)-ads-[a-z0-9-]{1,60}$/.test(code)) return;
+    if (!/^[md]ads-[a-z0-9-]{1,60}$/.test(code)) return;
     Array.prototype.forEach.call(document.querySelectorAll('a[href^="https://apps.microsoft.com/detail/"]'), function (link) {
       var url = new URL(link.href);
       url.searchParams.set('cid', code);
