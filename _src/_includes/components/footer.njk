@@ -1,9 +1,14 @@
 <footer class="relative z-20 mt-14 border-t border-white/10 bg-black">
-  <div class="site-shell grid gap-5 py-6 md:grid-cols-[1fr_auto] md:items-center">
+  <div class="site-shell grid gap-5 py-6 md:grid-cols-[1fr_auto_1fr] md:items-center">
     <div>
       <p class="text-xs leading-5 text-gray-600">Privacy-first Windows apps. Buy once.</p>
-      <p class="eyebrow mt-2"><span class="footer-copyright" aria-hidden="true">©</span><span>2026 3thousand30</span></p>
+      <p class="eyebrow mt-2"><span class="footer-copyright" aria-hidden="true">©</span><span>2027 3thousand30</span></p>
     </div>
+    <nav class="-mx-2 flex flex-wrap text-gray-500 md:mx-0 md:justify-center" aria-label="Social media">
+{%- for link in site.socialLinks %}
+      <a href="{{ link.url }}" target="_blank" rel="noopener" class="p-2.5 hover:text-white" aria-label="3thousand30 on {{ link.name }}" title="{{ link.name }}"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{ link.icon }}"/></svg></a>
+{%- endfor %}
+    </nav>
     <div class="grid gap-3 text-xs md:justify-items-end">
       <nav class="flex flex-wrap gap-x-5 gap-y-2 text-gray-500 md:justify-end" aria-label="Footer navigation">
         <a href="/manifesto.html" class="hover:text-white">manifesto</a>
@@ -11,7 +16,6 @@
       </nav>
       <div class="flex flex-wrap gap-x-6 gap-y-2">
         <a href="mailto:{{ site.email }}" class="text-link">{{ site.email }}</a>
-        <a href="{{ site.xUrl }}" target="_blank" rel="noopener" class="text-link">{{ site.xHandle }} on X</a>
       </div>
     </div>
   </div>
